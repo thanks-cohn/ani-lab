@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Places Between · Pixel Edition</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111;color:#e8e8e8;font:15px/1.6 system-ui,sans-serif}main{max-width:1000px;margin:0 auto;padding:clamp(16px,4vw,36px)}header{margin-bottom:20px}small,.muted{color:#a1a1a1}header small{font:11px monospace;letter-spacing:.18em}h1{font:650 clamp(25px,5vw,42px)/1.2 system-ui;margin:8px 0}p{margin:8px 0}a{color:#ccc}.stage{--ink:#242424;--shadow:#626262;--mid:#a4a4a4;--light:#e3e3e3;--bob-time:5s;--rotor-time:3s;--wind-time:4.5s;--bob:3px;--wind:7deg;border:1px solid #4a4a4a;overflow:hidden;background:var(--mid);border-radius:5px}.stage svg{width:100%;height:auto;display:block;shape-rendering:crispEdges}.i{fill:var(--ink)}.s{fill:var(--shadow)}.m{fill:var(--mid)}.l{fill:var(--light)}.stroke-i{stroke:var(--ink)}.stroke-s{stroke:var(--shadow)}.stroke-l{stroke:var(--light)}
+.float{animation:bob var(--bob-time) steps(12,end) infinite}.blade{transform-box:fill-box;transform-origin:center;animation:rotor var(--rotor-time) steps(12,end) infinite}.tuft{transform-box:fill-box;transform-origin:center bottom;animation:wind var(--wind-time) steps(4,end) infinite alternate;animation-delay:var(--delay,0s)}.glint{animation:shimmer 6s steps(2,end) infinite alternate;animation-delay:var(--delay,0s)}.paused .float,.paused .blade,.paused .tuft,.paused .glint{animation-play-state:paused}.still .float,.still .blade,.still .tuft,.still .glint{animation:none}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(calc(-1 * var(--bob)))}}@keyframes rotor{0%,50%,100%{transform:scaleX(1)}25%,75%{transform:scaleX(.12)}}@keyframes wind{0%{transform:skewX(calc(-1 * var(--wind)))}100%{transform:skewX(var(--wind))}}@keyframes shimmer{0%,25%{opacity:.2}75%,100%{opacity:1}}@media(prefers-reduced-motion:reduce){.float,.blade,.tuft,.glint{animation:none!important}}
+.panel{margin-top:14px;border:1px solid #333;background:#191919;padding:16px;border-radius:8px}.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}button,select{background:#252525;color:#eee;border:1px solid #626262;padding:8px 12px;border-radius:5px;font:inherit;cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #ddd;outline-offset:3px}.sliders{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:18px}label{display:block;font-size:13px}input[type=range]{width:100%;accent-color:#aaa}.swatches{display:flex}.swatches span{width:28px;height:28px;border:1px solid #555}.footer{margin-top:18px;font-size:12px;color:#9a9a9a}
+</style></head><body><main>
+<header><small>ANI-LAB / REDOWN / PROCEDURAL PIXEL STUDY</small><h1>The Places Between</h1><p class="muted">An empty coastal road. A forgotten station. A cloud with nowhere to hurry.</p></header>
+<div id="stage" class="stage"><svg id="scene" viewBox="0 0 320 180" role="img" aria-label="Monochrome pixel art of an abandoned coastal gas station, quiet sea and sleeping floating Cluddy">
+<defs><pattern id="dither" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="2" height="2" class="s"/><rect x="2" y="2" width="2" height="2" class="s"/></pattern><pattern id="fine" width="2" height="2" patternUnits="userSpaceOnUse"><rect width="1" height="1" class="l"/><rect x="1" y="1" width="1" height="1" class="l"/></pattern></defs>
+<!-- SKY AND DISTANT LIGHT -->
+<rect width="320" height="180" class="s"/><rect y="57" width="320" height="65" class="m"/>
+<path d="M0 44H320V65H0Z" fill="url(#dither)"/><rect y="90" width="320" height="31" class="l"/><rect y="83" width="320" height="12" fill="url(#fine)"/>
+<g id="sky"></g>
+<!-- The sun is drawn on the same integer grid as the scene. -->
+<g id="sun"></g><path d="M235 109H252V111H267V112H286V115H241V114H228V112H235Z" class="m"/>
+<!-- CLIFF AND RUINS -->
+<path d="M134 118V113H140V110H147V104H157V101H169V98H187V100H199V105H203V109H211V117H220V122H134Z" class="s"/>
+<path d="M143 112H153V108H165V104H181V105H193V110H201V116H208V120H151Z" class="m"/>
+<path d="M148 108H157V104H164V101H178V100H187V102H197V106H189V108H169V110H148Z" class="i"/>
+<path d="M158 103V94H161V91H168V94H171V103H167V96H162V103ZM176 102V88H179V85H188V88H191V102H186V91H181V102ZM195 105V96H198V94H204V96H207V110H202V99H199V105Z" class="i"/>
+<path d="M159 94H162V101H159ZM179 88H182V98H179ZM188 89H190V99H188ZM196 98H198V105H196Z" class="m"/>
+<g id="cliffdetail"></g>
+<!-- OCEAN AND BEACH -->
+<rect y="122" width="320" height="25" class="s"/><path d="M134 122H320V125H134Z" class="i"/><g id="sea"></g>
+<path d="M128 140H163V142H196V145H236V146H270V148H320V163H0V148H106V144H128Z" class="l"/>
+<path d="M128 141H163V143H196V146H236V147H270V149H320V151H268V150H234V149H195V147H161V145H128Z" class="m"/>
+<path d="M152 141L156 136H161L165 139V143H150Z M207 147L212 142H218L224 147Z M278 155L289 149H294L294 152L282 157Z" class="s"/><path d="M156 136H161L164 139H157Z M212 142H218L220 144H212Z" class="m"/>
+<g id="sand"></g>
+<!-- STATION: static, weathered facade and roof -->
+<path d="M0 153V91H9V84H61V76H113V85H129V91H141V96V104H132V153Z" class="i"/>
+<path d="M0 94H65V151H0Z" class="m"/><path d="M0 97H65V101H0Z M0 146H65V152H0Z" class="s"/>
+<path d="M4 79H15V85H4ZM0 86H69L88 78H116L139 87V92H0Z" class="s"/>
+<path d="M0 85H66L87 76H115L145 86V96H0Z" class="i"/>
+<path d="M0 87H67L88 78H115L143 87V92H0Z" class="l"/><path d="M0 92H143V95H0Z" class="s"/>
+<path d="M66 95H143L130 106H65Z" class="s"/><path d="M70 96H140L128 103H70Z" class="i"/>
+<path d="M87 99H111V101H87Z" class="l"/>
+<path d="M64 96H73V153H64Z M124 97H131V153H124Z" class="i"/><path d="M66 98H70V151H66Z M126 100H129V151H126Z" class="m"/><path d="M66 138H70V149H66Z M126 141H129V149H126Z" class="s"/>
+<!-- door and broken window -->
+<rect x="8" y="108" width="17" height="42" class="i"/><rect x="10" y="110" width="13" height="38" class="s"/><rect x="12" y="112" width="9" height="15" class="i"/><rect x="13" y="113" width="3" height="13" class="m"/><rect x="17" y="133" width="4" height="2" class="l"/>
+<rect x="30" y="108" width="28" height="24" class="i"/><rect x="32" y="110" width="24" height="20" class="s"/><path d="M40 110H41V130H40Z M48 110H49V130H48Z M32 119H56V120H32Z" class="m"/><path d="M37 112L44 119L41 120L35 126L42 121L45 128L44 121L53 115L45 118L46 111L43 117Z" class="l"/><rect x="29" y="132" width="30" height="2" class="l"/>
+<!-- sign -->
+<path d="M24 83V56H27V83Z M47 83V56H50V83Z" class="i"/><path d="M27 62H29V81H27Z M50 62H52V79H50Z" class="m"/>
+<path d="M15 29H49L56 35V60L51 65H14L10 61V34Z" class="i"/><path d="M15 32H48L53 36V59L49 62H15L13 59V35Z" class="l"/><path d="M18 36H46L49 39V58H17V39Z" class="s"/>
+<!-- Pixel-letter R -->
+<path d="M25 39H38V41H42V48H39V50H36L42 56H35L30 50H29V56H25ZM29 43V47H36V43Z" class="l" fill-rule="evenodd"/>
+<g id="wear"></g>
+<!-- fuel pumps, drawn as block sprites -->
+<g id="pump" transform="translate(81 112)"><path d="M0 39V12H3V8H15V12H18V39Z" class="i"/><path d="M2 14H16V37H2Z" class="m"/><path d="M2 29H16V37H2Z" class="s"/><rect x="5" y="16" width="8" height="8" class="i"/><rect x="6" y="17" width="6" height="5" class="l"/><path d="M0 17H-3V33H0V35H-5V15H0Z" class="i"/><path d="M4 0H13V2H16V8H13V11H4V9H1V2H4Z" class="i"/><path d="M5 2H12V4H14V7H12V9H5V7H3V4H5Z" class="l"/><path d="M8 3H10V5H13V6H10V8H7V6H4V5H8Z" class="s"/></g>
+<g transform="translate(23 0)"><use href="#pump"/></g>
+<path d="M57 151H137V154H142V157H57Z" class="i"/><path d="M58 152H135V154H58Z M59 155H140V156H59Z" class="m"/>
+<g id="vines"></g>
+<!-- FENCE, ROADSIDE AND EMPTY ROAD -->
+<path d="M156 151H247V156H156Z" class="i"/><path d="M157 152H245V154H157Z" class="m"/><g id="posts"></g>
+<path d="M0 160H320V180H0Z" class="i"/><path d="M0 161H320V164H0Z" class="s"/><path d="M0 164H320V178H0Z" class="s"/><path d="M0 178H320V180H0Z" class="i"/><g id="road"></g><g id="grass"></g>
+<!-- CLOUD: independent bob group, attached separate rotor -->
+<g transform="translate(271 19)"><g class="float">
+<g class="blade"><path d="M-4 -7H-10L-20 -10H-26V-8H-28V-4H-25V-2H-19L-5 -5H5L19 -2H25V-4H28V-8H26V-10H20L10 -7H4Z" class="i"/><path d="M-25 -8H-20L-5 -5H5L20 -8H25V-4H19L5 -6H-5L-19 -4H-25Z" class="l"/></g>
+<path d="M-4 -9H4V-7H6V-2H4V0H-4V-2H-6V-7H-4Z" class="i"/><path d="M-3 -7H3V-3H-3Z" class="m"/><path d="M-2 -2H2V3H-2Z" class="i"/>
+<path d="M-6 2H6V4H12V7H16V11H20V15H22V20H-22V15H-20V11H-16V7H-12V4H-6Z" class="i"/>
+<path d="M-5 4H5V6H11V9H15V13H18V17H-18V13H-15V9H-11V6H-5Z" class="m"/><path d="M-5 5H-2V17H-12V13H-9V9H-7V7H-5Z" class="l"/><path d="M3 5H6V7H10V11H13V17H5Z" class="s"/>
+<path d="M-20 16H20V18H24V23H20V25H-20V23H-24V18H-20Z" class="i"/><path d="M-20 18H20V20H22V22H-22V20H-20Z" class="s"/><path d="M-19 18H19V20H-19Z" class="l"/>
+<path d="M-19 24H-13V22H13V24H20V26H25V30H29V35H30V42H27V47H21V49H13V47H8V51H-5V49H-10V51H-20V48H-27V45H-30V38H-28V31H-25V27H-19Z" class="i"/>
+<path d="M-18 26H-12V24H12V26H20V28H24V32H27V36H28V42H25V46H21V47H14V45H8V49H-5V47H-10V49H-20V46H-26V43H-28V38H-26V32H-23V28H-18Z" class="l"/>
+<path d="M-26 39H-22V43H-17V45H-9V43H-5V47H8V44H14V45H21V43H25V37H28V42H25V46H21V47H14V45H8V49H-5V47H-10V49H-20V46H-26Z" class="m"/>
+<path d="M-15 32H-13V35H-8V32H-6V36H-8V38H-13V36H-15Z M6 32H8V35H13V32H15V36H13V38H8V36H6Z M-3 39H-1V41H2V39H4V42H2V43H-1V42H-3Z" class="i"/>
+<path d="M-21 36H-17V39H-21Z M17 36H21V39H17Z" class="m"/>
+<path d="M-19 44L24 33L25 36L-17 48Z" class="i"/><path d="M-17 44L23 34V36L-17 46Z" class="s"/>
+<path d="M-25 37L-12 40L-10 43L-13 53L-26 50L-29 47Z" class="i"/><path d="M-25 39L-13 42L-15 50L-25 48L-27 46Z" class="s"/><path d="M-25 39L-13 42L-16 45L-23 44L-27 42Z" class="m"/><rect x="-21" y="43" width="3" height="3" class="l"/><path d="M-4 42H4V49H-4Z" class="i"/><path d="M-3 43H3V48H-3Z" class="l"/><path d="M-1 44H1V47H-1Z" class="s"/>
+</g></g></svg></div>
+<section class="panel row"><button id="pause">Pause</button><button id="still" aria-pressed="false">Still frame</button><label>Atmosphere <select id="palette"><option value="gray">Monochrome</option><option value="gb">Classic Game Boy</option><option value="sepia">Cloudflare · Sepia</option><option value="blue">OneDrive · Blue</option><option value="green">Google · Meadow</option><option value="violet">Dropbox · Lavender</option></select></label><div class="swatches" id="swatches"></div></section>
+<section class="panel sliders"><label>Cloud bob height <input type="range" id="height" min="0" max="5" value="3" step="1"></label><label>Cloud cycle <input type="range" id="cycle" min="2" max="10" value="5" step=".5"></label><label>Rotor cycle <input type="range" id="rotor" min="1" max="8" value="3" step=".5"></label><label>Wind strength <input type="range" id="wind" min="0" max="15" value="7"></label><label>Wind cycle <input type="range" id="windcycle" min="2" max="10" value="4.5" step=".5"></label></section>
+<p class="footer">Built entirely from code on a 320 × 180 pixel grid. Four CSS tones. No image assets, no GIF, no animation loop. Artwork and motion are independent; offscreen and hidden-tab motion pauses automatically.</p></main>
+<script>
+"use strict";
+const NS="http://www.w3.org/2000/svg",$=id=>document.getElementById(id),stage=$("stage");
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);if(parent)parent.append(e);return e}
+function rect(parent,x,y,w,h,c){return el("rect",{x,y,width:w,height:h,class:c},parent)}
+let seed=1937;function rnd(n){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed/4294967296*n)}
+// Generate fixed, deterministic pixel clusters once. No requestAnimationFrame.
+const sky=$("sky");
+function cloudBank(x,y,w,h){for(let row=0;row<h;row++){const left=x+Math.floor((h-row)*.23)+rnd(4),right=x+w-Math.floor((h-row)*.15)-rnd(4);if(row>h*.52){rect(sky,left,y+row,Math.max(1,right-left),1,row>h*.8?"m":"l")}else{const peaks=[.17,.39,.62,.81];for(const p of peaks){const r=Math.floor(h*(.3+p*.17)),cy=h-r-2,dy=row-cy;if(Math.abs(dy)<r){const span=Math.floor(Math.sqrt(r*r-dy*dy));rect(sky,x+Math.floor(w*p)-span,y+row,2*span,1,"l")}}}}}
+cloudBank(0,7,112,26);cloudBank(57,26,109,20);cloudBank(143,14,88,10);cloudBank(197,65,123,12);cloudBank(114,50,102,9);cloudBank(0,56,94,8);
+for(let j=0;j<80;j++){const x=rnd(300),y=34+rnd(54);if(x<220||y>70)rect(sky,x,y,2+rnd(8),1,"m")}
+const sun=$("sun");for(let y=-17;y<=17;y++){const span=Math.floor(Math.sqrt(17*17-y*y));rect(sun,259-span,104+y,2*span+1,1,"l")}
+for(let j=0;j<32;j++){const x=146+rnd(60),y=110+rnd(10);rect($("cliffdetail"),x,y,2+rnd(4),1,j%3?"s":"i")}
+const sea=$("sea");for(let j=0;j<90;j++){const y=124+rnd(21),x=135+rnd(182),w=2+rnd(9);rect(sea,x,y,Math.min(320-x,w),1,j%3===0?"m":"i")}
+for(let j=0;j<26;j++){const y=123+rnd(22),spread=4+(y-123),x=259-spread+rnd(spread*2),w=2+rnd(10);const r=rect(sea,x,y,Math.min(320-x,w),1,"l glint");r.style.setProperty("--delay",(-rnd(60)/10)+"s")}
+for(let j=0;j<55;j++){const x=136+rnd(184),y=150+rnd(9);rect($("sand"),x,y,1+rnd(3),1,j%4===0?"s":"m")}
+const wear=$("wear");for(let j=0;j<52;j++){let x=rnd(64),y=99+rnd(50);if((x<6||x>26&&x<30||x>58||y<106||y>135&&x>27)){rect(wear,x,y,1+rnd(3),1+rnd(2),j%4?"s":"l")}}for(let j=0;j<32;j++){const x=2+rnd(137),y=88+rnd(4);rect(wear,x,y,1+rnd(3),1,j%2?"m":"s")}
+const vines=$("vines");for(const [x,y,n] of [[7,85,25],[11,29,20],[57,82,24],[112,87,12]]){for(let j=0;j<n;j++){const dx=rnd(5)-2;rect(vines,x+dx,y+j,2,2,"i");if(j%3===0){rect(vines,x+dx-2,y+j,3,2,"m");rect(vines,x+dx+1,y+j+1,3,2,"s")}}}
+for(const x of [157,190,222,246]){rect($("posts"),x,148,5,11,"i");rect($("posts"),x+1,149,3,8,"l");rect($("posts"),x+2,151,1,2,"s")}
+for(let x=17;x<320;x+=43)rect($("road"),x,170,19,1,"l");for(let j=0;j<28;j++)rect($("road"),rnd(320),164+rnd(14),1+rnd(4),1,"i");
+const grass=$("grass");function tuft(x,y,h,phase){const g=el("g",{transform:"translate("+x+" "+y+")"},grass),t=el("g",{class:"tuft"},g);t.style.setProperty("--delay",phase+"s");el("path",{d:"M-6 0L-8 -"+Math.floor(h*.7)+"L-3 -"+Math.floor(h*.4)+"L-4 -"+h+"L0 -"+Math.floor(h*.5)+"L2 -"+Math.floor(h*.9)+"L3 -"+Math.floor(h*.35)+"L7 -"+Math.floor(h*.75)+"L6 0Z",class:"i"},t);el("path",{d:"M-4 0L-4 -"+Math.floor(h*.65)+"L-1 -"+Math.floor(h*.3)+"L2 -"+Math.floor(h*.65)+"L2 0Z",class:"m"},t)}
+[3,12,25,37,50,59,137,145,153,168,179,199,213,233,250,261,298,310,318].forEach((x,i)=>tuft(x,160,5+rnd(7),-i*.37));[0,8,17,302,313,319].forEach((x,i)=>tuft(x,180,8+rnd(8),-i*.8));
+const palettes={gray:["#242424","#626262","#a4a4a4","#e3e3e3"],gb:["#183b29","#426b3e","#90b45f","#e6efab"],sepia:["#38251e","#896044","#c49a66","#f7e2b4"],blue:["#142b45","#426487","#8caece","#dcecff"],green:["#233e31","#597f5e","#a1bc83","#e6efd2"],violet:["#302740","#65577f","#a89ac6","#efe4ff"]};
+function palette(){const p=palettes[$("palette").value];$("swatches").replaceChildren();p.forEach((c,i)=>{stage.style.setProperty(["--ink","--shadow","--mid","--light"][i],c);const s=document.createElement("span");s.style.background=c;s.title=c;$("swatches").append(s)})}
+$("palette").onchange=palette;palette();let playing=true,visible=true,still=false;function sync(){stage.classList.toggle("paused",!playing||!visible||document.hidden);stage.classList.toggle("still",still);$("pause").textContent=playing?"Pause":"Play";$("still").setAttribute("aria-pressed",String(still));$("still").textContent=still?"Resume motion":"Still frame"}
+$("pause").onclick=()=>{playing=!playing;sync()};$("still").onclick=()=>{still=!still;sync()};document.addEventListener("visibilitychange",sync);if("IntersectionObserver" in window)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync()}).observe(stage);
+[["height","--bob","px"],["cycle","--bob-time","s"],["rotor","--rotor-time","s"],["wind","--wind","deg"],["windcycle","--wind-time","s"]].forEach(([id,prop,unit])=>$(id).oninput=()=>stage.style.setProperty(prop,$(id).value+unit));sync();
+</script></body></html>
