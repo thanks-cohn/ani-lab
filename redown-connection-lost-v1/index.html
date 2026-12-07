@@ -8,13 +8,14 @@
 /* Separate transforms: entrance on the art wrapper, intermittent shake on the PNG. */
 .headline .word{display:inline-block;white-space:nowrap}
 .headline .letter{display:inline-block;transform-origin:50% 85%}
-.notice.play .letter{animation:goofy-letter .62s cubic-bezier(.22,.7,.3,1) both;animation-delay:calc(.16s + var(--i)*.075s)}
-@keyframes goofy-letter{0%{opacity:0;transform:translateY(8px) scale(.35) rotate(-11deg)}42%{opacity:1;transform:translateY(-7px) scale(1.28,1.36) rotate(7deg)}68%{opacity:1;transform:translateY(2px) scale(1.07,.88) rotate(-4deg)}84%{transform:translateY(-2px) scale(.98,1.08) rotate(2deg)}100%{opacity:1;transform:none}}
-.notice.play .art img:not([hidden]){transform-origin:center;animation:cluddy-shake 4.8s .85s infinite}
-@keyframes cluddy-shake{0%,86%,100%{transform:none}88%{transform:translateX(-4px) rotate(-3deg)}90%{transform:translateX(5px) rotate(3deg)}92%{transform:translateX(-4px) rotate(-2deg)}94%{transform:translateX(3px) rotate(2deg)}96%{transform:translateX(-1px) rotate(-1deg)}98%{transform:none}}
+.notice.play .letter{animation:goofy-letter 3s linear infinite;animation-delay:calc(var(--i) * 90ms)}
+@keyframes goofy-letter{0%,27%,100%{transform:none}7%{transform:translateY(-10px) scale(1.65,1.85) rotate(-9deg)}13%{transform:translateY(-3px) scale(1.36,1.48) rotate(8deg)}19%{transform:translateY(2px) scale(.87,.79) rotate(-4deg)}23%{transform:translateY(-2px) scale(1.12,1.18)}}
+.notice.play .art img:not([hidden]){transform-origin:center;animation:cluddy-shake 2.8s infinite}
+@keyframes cluddy-shake{0%,22%,100%{transform:none}4%{transform:translateX(-10px) rotate(-6deg)}8%{transform:translateX(10px) rotate(6deg)}12%{transform:translateX(-8px) rotate(-5deg)}16%{transform:translateX(7px) rotate(4deg)}19%{transform:translateX(-3px) rotate(-2deg)}}
 @media(prefers-reduced-motion:reduce){.notice.play .letter,.notice.play .art img:not([hidden]){animation:none}}
+.notice-body{grid-template-areas:"art copy";grid-template-columns:minmax(0,40%) minmax(0,1fr)}.art{grid-area:art;justify-self:start}.message{grid-area:copy}.headline{padding-top:13px;padding-bottom:4px;line-height:1.25}.headline .letter{will-change:auto}.notice.play .art{animation:none}.notice.play{animation:none}@media(max-width:380px){.notice-body{grid-template-columns:minmax(0,38%) minmax(0,1fr)}.headline{padding-top:12px}} 
 </style></head><body>
-<a href="../">← ani-lab</a><h1>ReDown — Connection interrupted</h1><p>SNES-inspired notification prototype · Cloudflare orange · lightweight, staggered lettering and intermittent mascot motion. Lab only.</p>
+<a href="../">← ani-lab</a><h1>ReDown — Connection interrupted</h1><p>SNES-inspired notification prototype · Cloudflare orange · looping letter growth and intermittent mascot shake · Start / Stop controls. Lab only.</p>
 <div class="stage"><section id="notice" class="notice" aria-labelledby="headline">
 <button id="close" class="close" aria-label="Dismiss notification">×</button>
 <div class="notice-body"><div class="art"><div id="placeholder" class="placeholder">Cluddy PNG<br>awaiting artwork</div><img id="mascot" alt="Cluddy with orange paint on his face" width="180" height="132" hidden></div>
@@ -23,12 +24,13 @@
 <button id="reconnect" class="reconnect">RECONNECT</button>
 </div></div>
 </section><div id="empty" class="empty" hidden>Notification dismissed. Replay to preview again.</div></div>
-<div class="toolbar"><button id="replay">↻ Replay animation</button><label>Preview PNG locally <input id="file" type="file" accept="image/png"></label></div><p id="feedback" class="feedback" aria-live="polite">No provider connection is attempted in this preview.</p>
+<div class="toolbar"><button id="replay">▶ Start / replay loop</button><button id="stop">■ Stop animation</button><label>Preview PNG locally <input id="file" type="file" accept="image/png"></label></div><p id="feedback" class="feedback" aria-live="polite">No provider connection is attempted in this preview.</p>
 <script>
 (()=>{const $=id=>document.getElementById(id),notice=$('notice'),art=$('mascot'),placeholder=$('placeholder'),empty=$('empty'),feedback=$('feedback');let objectURL;
 art.onload=()=>{art.hidden=false;placeholder.hidden=true};art.onerror=()=>{art.hidden=true;placeholder.hidden=false};
 art.src='./cloud-mascot-connection-lost.png';
 function replay(){notice.hidden=false;empty.hidden=true;notice.classList.remove('play');void notice.offsetWidth;notice.classList.add('play');feedback.textContent='Preview only — no connection attempted.'}
-function dismiss(){notice.hidden=true;notice.classList.remove('play');empty.hidden=false}
-$('close').onclick=dismiss;$('replay').onclick=replay;$('reconnect').onclick=()=>{feedback.textContent='Reconnect selected (lab simulation only).';dismiss()};$('file').onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.type!=='image/png'&&!f.name.toLowerCase().endsWith('.png')){feedback.textContent='Choose a PNG file.';return}if(objectURL)URL.revokeObjectURL(objectURL);objectURL=URL.createObjectURL(f);art.src=objectURL;replay()};document.addEventListener('keydown',e=>{if(e.key==='Escape')dismiss()});window.addEventListener('pagehide',()=>{if(objectURL)URL.revokeObjectURL(objectURL)});replay()})();
+function stop(){notice.classList.remove('play');feedback.textContent='Animation stopped. Artwork remains visible.'}
+function dismiss(){stop();notice.hidden=true;empty.hidden=false}
+$('close').onclick=dismiss;$('replay').onclick=replay;$('stop').onclick=stop;$('reconnect').onclick=()=>{dismiss();feedback.textContent='Reconnect selected (lab simulation only).'};$('file').onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.type!=='image/png'&&!f.name.toLowerCase().endsWith('.png')){feedback.textContent='Choose a PNG file.';return}if(objectURL)URL.revokeObjectURL(objectURL);objectURL=URL.createObjectURL(f);art.src=objectURL;replay()};document.addEventListener('keydown',e=>{if(e.key==='Escape')dismiss()});window.addEventListener('pagehide',()=>{if(objectURL)URL.revokeObjectURL(objectURL)});replay()})();
 </script></body></html>
