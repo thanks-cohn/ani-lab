@@ -8,18 +8,24 @@
 /* Separate transforms: entrance on the art wrapper, intermittent shake on the PNG. */
 .headline .word{display:inline-block;white-space:nowrap}
 .headline .letter{display:inline-block;transform-origin:50% 85%}
-.notice.play .letter{animation:goofy-letter 3s linear infinite;animation-delay:calc(var(--i) * 90ms)}
-@keyframes goofy-letter{0%,27%,100%{transform:none}7%{transform:translateY(-10px) scale(1.65,1.85) rotate(-9deg)}13%{transform:translateY(-3px) scale(1.36,1.48) rotate(8deg)}19%{transform:translateY(2px) scale(.87,.79) rotate(-4deg)}23%{transform:translateY(-2px) scale(1.12,1.18)}}
+.notice.play .letter{animation:goofy-letter 3.2s ease-in-out infinite;animation-delay:calc(var(--i) * 135ms)}
+@keyframes goofy-letter{0%,34%,100%{transform:scale(1)}10%{transform:translateY(-8px) scale(1.55,1.9) rotate(-7deg)}17%{transform:translateY(-7px) scale(1.48,1.78) rotate(5deg)}25%{transform:scale(.95,.85)}29%{transform:translateY(-2px) scale(1.1,1.14)}}
 .notice.play .art img:not([hidden]){transform-origin:center;animation:cluddy-shake 2.8s infinite}
 @keyframes cluddy-shake{0%,22%,100%{transform:none}4%{transform:translateX(-10px) rotate(-6deg)}8%{transform:translateX(10px) rotate(6deg)}12%{transform:translateX(-8px) rotate(-5deg)}16%{transform:translateX(7px) rotate(4deg)}19%{transform:translateX(-3px) rotate(-2deg)}}
 @media(prefers-reduced-motion:reduce){.notice.play .letter,.notice.play .art img:not([hidden]){animation:none}}
 .notice-body{grid-template-areas:"art copy";grid-template-columns:minmax(0,40%) minmax(0,1fr)}.art{grid-area:art;justify-self:start}.message{grid-area:copy}.headline{padding-top:13px;padding-bottom:4px;line-height:1.25}.headline .letter{will-change:auto}.notice.play .art{animation:none}.notice.play{animation:none}@media(max-width:380px){.notice-body{grid-template-columns:minmax(0,38%) minmax(0,1fr)}.headline{padding-top:12px}} 
+
+/* Paint each glyph independently: purple extruded back, yellow border, orange face. */
+.headline{color:#ff6900;-webkit-text-stroke:0;text-shadow:none}
+.headline .letter{position:relative;isolation:isolate;color:#ff6900;-webkit-text-fill-color:#ff6900;-webkit-text-stroke:2.5px #ffff00;paint-order:stroke fill;text-shadow:none}
+.headline .letter:before{content:attr(data-letter);position:absolute;inset:0;transform:translateY(4px);z-index:-1;color:#6a267e;-webkit-text-fill-color:#6a267e;-webkit-text-stroke:4px #6a267e;paint-order:stroke fill;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.notice.play.motion-opt-in .letter{animation:goofy-letter 3.2s ease-in-out infinite;animation-delay:calc(var(--i) * 135ms)}.notice.play.motion-opt-in .art img:not([hidden]){animation:cluddy-shake 2.8s infinite}}
 </style></head><body>
-<a href="../">← ani-lab</a><h1>ReDown — Connection interrupted</h1><p>SNES-inspired notification prototype · Cloudflare orange · looping letter growth and intermittent mascot shake · Start / Stop controls. Lab only.</p>
+<a href="../">← ani-lab</a><h1>ReDown — Connection interrupted</h1><p>SNES-inspired notification prototype · Cloudflare orange · looping letter growth and intermittent mascot shake · Start / Stop controls. Lab only. <strong>Revision 6 — orange / yellow / purple.</strong></p>
 <div class="stage"><section id="notice" class="notice" aria-labelledby="headline">
 <button id="close" class="close" aria-label="Dismiss notification">×</button>
 <div class="notice-body"><div class="art"><div id="placeholder" class="placeholder">Cluddy PNG<br>awaiting artwork</div><img id="mascot" alt="Cluddy with orange paint on his face" width="180" height="132" hidden></div>
-<div class="message"><h2 class="headline" id="headline" aria-label="OH, CLOUD!"><span class="word" aria-hidden="true"><span class="letter" style="--i:0">O</span><span class="letter" style="--i:1">H</span><span class="letter" style="--i:2">,</span></span> <span class="word" aria-hidden="true"><span class="letter" style="--i:3">C</span><span class="letter" style="--i:4">L</span><span class="letter" style="--i:5">O</span><span class="letter" style="--i:6">U</span><span class="letter" style="--i:7">D</span><span class="letter" style="--i:8">!</span></span></h2>
+<div class="message"><h2 class="headline" id="headline" aria-label="OH, CLOUD!"><span class="word" aria-hidden="true"><span class="letter" style="--i:0" data-letter="O">O</span><span class="letter" style="--i:1" data-letter="H">H</span><span class="letter" style="--i:2" data-letter=",">,</span></span> <span class="word" aria-hidden="true"><span class="letter" style="--i:3" data-letter="C">C</span><span class="letter" style="--i:4" data-letter="L">L</span><span class="letter" style="--i:5" data-letter="O">O</span><span class="letter" style="--i:6" data-letter="U">U</span><span class="letter" style="--i:7" data-letter="D">D</span><span class="letter" style="--i:8" data-letter="!">!</span></span></h2>
 <p class="sub">Connection interrupted.<br>Your saved locations are safe.</p>
 <button id="reconnect" class="reconnect">RECONNECT</button>
 </div></div>
@@ -29,8 +35,8 @@
 (()=>{const $=id=>document.getElementById(id),notice=$('notice'),art=$('mascot'),placeholder=$('placeholder'),empty=$('empty'),feedback=$('feedback');let objectURL;
 art.onload=()=>{art.hidden=false;placeholder.hidden=true};art.onerror=()=>{art.hidden=true;placeholder.hidden=false};
 art.src='./cloud-mascot-connection-lost.png';
-function replay(){notice.hidden=false;empty.hidden=true;notice.classList.remove('play');void notice.offsetWidth;notice.classList.add('play');feedback.textContent='Preview only — no connection attempted.'}
+function replay(explicit=false){notice.classList.toggle('motion-opt-in',explicit===true);notice.hidden=false;empty.hidden=true;notice.classList.remove('play');void notice.offsetWidth;notice.classList.add('play');feedback.textContent=matchMedia('(prefers-reduced-motion: reduce)').matches&&!notice.classList.contains('motion-opt-in')?'Reduced motion is enabled. Press Start to preview animation.':'Preview only — animations repeat until Stop.'}
 function stop(){notice.classList.remove('play');feedback.textContent='Animation stopped. Artwork remains visible.'}
 function dismiss(){stop();notice.hidden=true;empty.hidden=false}
-$('close').onclick=dismiss;$('replay').onclick=replay;$('stop').onclick=stop;$('reconnect').onclick=()=>{dismiss();feedback.textContent='Reconnect selected (lab simulation only).'};$('file').onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.type!=='image/png'&&!f.name.toLowerCase().endsWith('.png')){feedback.textContent='Choose a PNG file.';return}if(objectURL)URL.revokeObjectURL(objectURL);objectURL=URL.createObjectURL(f);art.src=objectURL;replay()};document.addEventListener('keydown',e=>{if(e.key==='Escape')dismiss()});window.addEventListener('pagehide',()=>{if(objectURL)URL.revokeObjectURL(objectURL)});replay()})();
+$('close').onclick=dismiss;$('replay').onclick=()=>replay(true);$('stop').onclick=stop;$('reconnect').onclick=()=>{dismiss();feedback.textContent='Reconnect selected (lab simulation only).'};$('file').onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.type!=='image/png'&&!f.name.toLowerCase().endsWith('.png')){feedback.textContent='Choose a PNG file.';return}if(objectURL)URL.revokeObjectURL(objectURL);objectURL=URL.createObjectURL(f);art.src=objectURL;replay()};document.addEventListener('keydown',e=>{if(e.key==='Escape')dismiss()});window.addEventListener('pagehide',()=>{if(objectURL)URL.revokeObjectURL(objectURL)});replay()})();
 </script></body></html>
