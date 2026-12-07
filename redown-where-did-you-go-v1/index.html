@@ -34,7 +34,7 @@
 <script>
 (()=>{const $=id=>document.getElementById(id),notice=$('notice'),art=$('mascot'),placeholder=$('placeholder'),empty=$('empty'),feedback=$('feedback');let objectURL;
 art.onload=()=>{art.hidden=false;placeholder.hidden=true};art.onerror=()=>{art.hidden=true;placeholder.hidden=false};
-art.src='../redown-connection-lost-v1/cloud-mascot-connection-lost.png';
+art.src='./ac6b1290-2c83-4633-ba3f-4b462eb63f50.png';
 function replay(explicit=false){notice.classList.toggle('motion-opt-in',explicit===true);notice.hidden=false;empty.hidden=true;notice.classList.remove('play');void notice.offsetWidth;notice.classList.add('play');feedback.textContent=matchMedia('(prefers-reduced-motion: reduce)').matches&&!notice.classList.contains('motion-opt-in')?'Reduced motion is enabled. Press Start to preview animation.':'Preview only — animations repeat until Stop.'}
 function stop(){notice.classList.remove('play');feedback.textContent='Animation stopped. Artwork remains visible.'}
 function dismiss(){stop();notice.hidden=true;empty.hidden=false}
