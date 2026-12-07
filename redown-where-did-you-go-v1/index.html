@@ -29,12 +29,28 @@
 @keyframes cluddy-sad-bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(5px) rotate(-2deg)}}
 @keyframes sad-letter{0%,100%{transform:translateY(0) scale(1)}45%,55%{transform:translateY(2px) scale(.98,.94)}}
 @media(prefers-reduced-motion:reduce){.notice.play .letter,.notice.play .art img:not([hidden]){animation:none}.notice.play.motion-opt-in .letter{animation:sad-letter 6.4s ease-in-out infinite;animation-delay:calc(var(--i) * 160ms)}.notice.play.motion-opt-in .art img:not([hidden]){animation:cluddy-sad-bob 5.8s ease-in-out infinite}}
+
+/* Each glyph drifts independently, with small asymmetric paths and no bouncing. */
+.notice.play .headline .letter{
+ animation:lonely-drift var(--drift-time,8.7s) ease-in-out infinite;
+ animation-delay:var(--drift-delay,0s);
+}
+@keyframes lonely-drift{
+ 0%,100%{transform:translate(0,0) rotate(0)}
+ 23%{transform:translate(var(--dx,1px),var(--dy,-3px)) rotate(var(--tilt,-3deg))}
+ 57%{transform:translate(var(--dx2,-1px),var(--dy2,3px)) rotate(var(--tilt2,2deg))}
+ 81%{transform:translate(calc(var(--dx,1px) * -.4),calc(var(--dy,-3px) * .5)) rotate(calc(var(--tilt,-3deg) * -.5))}
+}
+@media(prefers-reduced-motion:reduce){
+ .notice.play .headline .letter{animation:none}
+ .notice.play.motion-opt-in .headline .letter{animation:lonely-drift var(--drift-time,8.7s) ease-in-out infinite;animation-delay:var(--drift-delay,0s)}
+}
 </style></head><body>
 <a href="../">← ani-lab</a><h1>ReDown — Where did you go?</h1><p>SNES-inspired notification prototype · Cloudflare orange · slow melancholy letter motion and gentle mascot bob · Start / Stop controls. Lab only. <strong>Provider reconnect concept — orange / yellow / purple.</strong></p>
 <div class="stage"><section id="notice" class="notice" aria-labelledby="headline">
 <button id="close" class="close" aria-label="Dismiss notification">×</button>
 <div class="notice-body"><div class="art"><div id="placeholder" class="placeholder">Cluddy PNG<br>awaiting artwork</div><img id="mascot" alt="Cluddy with orange paint on his face" width="180" height="132" hidden></div>
-<div class="message"><h2 class="headline" id="headline" aria-label="Where did you go?"><span class="word" aria-hidden="true"><span class="letter" style="--i:0" data-letter="W">W</span><span class="letter" style="--i:1" data-letter="h">h</span><span class="letter" style="--i:2" data-letter="e">e</span><span class="letter" style="--i:3" data-letter="r">r</span><span class="letter" style="--i:4" data-letter="e">e</span></span> <span class="word" aria-hidden="true"><span class="letter" style="--i:5" data-letter="d">d</span><span class="letter" style="--i:6" data-letter="i">i</span><span class="letter" style="--i:7" data-letter="d">d</span></span> <span class="word" aria-hidden="true"><span class="letter" style="--i:8" data-letter="y">y</span><span class="letter" style="--i:9" data-letter="o">o</span><span class="letter" style="--i:10" data-letter="u">u</span></span> <span class="word" aria-hidden="true"><span class="letter" style="--i:11" data-letter="g">g</span><span class="letter" style="--i:12" data-letter="o">o</span><span class="letter" style="--i:13" data-letter="?">?</span></span></h2>
+<div class="message"><h2 class="headline" id="headline" aria-label="Where did you go?"><span class="word" aria-hidden="true"><span class="letter" style="--i:0;--dx:-2px;--dy:-4px;--dx2:1px;--dy2:3px;--tilt:-4deg;--tilt2:2deg;--drift-time:7.20s;--drift-delay:-0.00s" data-letter="W">W</span><span class="letter" style="--i:1;--dx:1px;--dy:3px;--dx2:-2px;--dy2:-2px;--tilt:2deg;--tilt2:-3deg;--drift-time:8.57s;--drift-delay:-2.13s" data-letter="h">h</span><span class="letter" style="--i:2;--dx:2px;--dy:-2px;--dx2:0px;--dy2:4px;--tilt:3deg;--tilt2:1deg;--drift-time:9.94s;--drift-delay:-4.26s" data-letter="e">e</span><span class="letter" style="--i:3;--dx:-1px;--dy:5px;--dx2:2px;--dy2:-3px;--tilt:-2deg;--tilt2:4deg;--drift-time:11.31s;--drift-delay:-6.39s" data-letter="r">r</span><span class="letter" style="--i:4;--dx:0px;--dy:-3px;--dx2:-1px;--dy2:2px;--tilt:1deg;--tilt2:-2deg;--drift-time:8.08s;--drift-delay:-8.52s" data-letter="e">e</span></span> <span class="word" aria-hidden="true"><span class="letter" style="--i:5;--dx:-2px;--dy:1px;--dx2:1px;--dy2:-4px;--tilt:-4deg;--tilt2:2deg;--drift-time:9.45s;--drift-delay:-1.65s" data-letter="d">d</span><span class="letter" style="--i:6;--dx:1px;--dy:-4px;--dx2:-2px;--dy2:3px;--tilt:2deg;--tilt2:-3deg;--drift-time:10.82s;--drift-delay:-3.78s" data-letter="i">i</span><span class="letter" style="--i:7;--dx:2px;--dy:3px;--dx2:0px;--dy2:-2px;--tilt:3deg;--tilt2:1deg;--drift-time:7.59s;--drift-delay:-5.91s" data-letter="d">d</span></span> <span class="word" aria-hidden="true"><span class="letter" style="--i:8;--dx:-1px;--dy:-2px;--dx2:2px;--dy2:4px;--tilt:-2deg;--tilt2:4deg;--drift-time:8.96s;--drift-delay:-8.04s" data-letter="y">y</span><span class="letter" style="--i:9;--dx:0px;--dy:5px;--dx2:-1px;--dy2:-3px;--tilt:1deg;--tilt2:-2deg;--drift-time:10.33s;--drift-delay:-1.17s" data-letter="o">o</span><span class="letter" style="--i:10;--dx:-2px;--dy:-3px;--dx2:1px;--dy2:2px;--tilt:-4deg;--tilt2:2deg;--drift-time:11.70s;--drift-delay:-3.30s" data-letter="u">u</span></span> <span class="word" aria-hidden="true"><span class="letter" style="--i:11;--dx:1px;--dy:1px;--dx2:-2px;--dy2:-4px;--tilt:2deg;--tilt2:-3deg;--drift-time:8.47s;--drift-delay:-5.43s" data-letter="g">g</span><span class="letter" style="--i:12;--dx:2px;--dy:-4px;--dx2:0px;--dy2:3px;--tilt:3deg;--tilt2:1deg;--drift-time:9.84s;--drift-delay:-7.56s" data-letter="o">o</span><span class="letter" style="--i:13;--dx:-1px;--dy:3px;--dx2:2px;--dy2:-2px;--tilt:-2deg;--tilt2:4deg;--drift-time:11.21s;--drift-delay:-0.69s" data-letter="?">?</span></span></h2>
 
 <button id="reconnect" class="reconnect">RECONNECT</button></div></div>
 </section><div id="empty" class="empty" hidden>Notification dismissed. Replay to preview again.</div></div>
