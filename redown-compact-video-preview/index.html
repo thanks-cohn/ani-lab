@@ -27,15 +27,62 @@ body{background:#e7e8ed}
 .shelf:not(.old) .footer .btn span{font-size:13px;margin-right:3px}
 @media(prefers-reduced-motion:no-preference){.shelf:not(.old) .btn{transition:background .15s,color .15s}}
 
-</style></head><body><main><h1>ReDown .12 · Compact preview / Onyx</h1><p>Layout study only. Expanded mode and production playback are out of scope.</p><div class="toolbar"><label>Layout <select id="layout"><option value="new">Onyx / SNES edition</option><option value="old">Current (approximation)</option></select></label><label>Media <select id="ratio"><option value="portrait">Portrait 9:16</option><option value="landscape">Landscape 16:9</option></select></label><label>Shelf <input id="width" type="range" min="280" max="520" value="360"><output id="widthLabel">360 px</output></label><label>Try your video <input id="file" type="file" accept="video/*"></label></div>
-<div class="stage"><div class="shelf portrait" id="shelf"><div class="nav"><span class="brand">R</span> Files　 Providers　 Queue　 History</div><div class="ghost" aria-hidden="true"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div><div class="veil" id="veil"><section class="modal" aria-label="Compact video preview"><header class="header"><span class="filename" id="filename">1794664210508811.mp4</span><button class="btn close" id="close" aria-label="Close preview">×</button></header><div class="media"><div class="frame" id="frame"><svg viewBox="0 0 160 280" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustrative mountain landscape placeholder"><defs><linearGradient id="sky" x2=".2" y2="1"><stop stop-color="#1e3c65"/><stop offset="1" stop-color="#d1a5a0"/></linearGradient><linearGradient id="water" x2="0" y2="1"><stop stop-color="#325775"/><stop offset="1" stop-color="#101d30"/></linearGradient></defs><path fill="url(#sky)" d="M0 0h160v280H0z"/><circle cx="109" cy="65" r="23" fill="#f9e1be"/><path d="M0 155 41 88 82 150 117 105 160 152V280H0Z" fill="#344a62"/><path d="M0 170 30 122 62 160 100 133 160 174V280H0Z" fill="#1f344a"/><path fill="url(#water)" d="M0 178h160v102H0z"/><path d="M25 190h88m-64 15h93M9 226h103m-52 22h83" stroke="#8facb7" opacity=".4" stroke-width="2"/></svg><span class="play" aria-hidden="true">▶</span><span class="media-label">Sample frame</span><video id="video" controls playsinline preload="metadata"></video></div></div><footer class="footer"><div class="actions"><button class="btn" data-demo="Expand video"><span aria-hidden="true">⛶</span>Expand</button><button class="btn" aria-label="Download video" data-demo="Download"><span aria-hidden="true">↓</span>Save</button></div><div class="arrows"><button class="btn arrow" data-demo="Previous" aria-label="Previous video">‹</button><button class="btn arrow" data-demo="Next" aria-label="Next video">›</button></div></footer></section></div></div></div>
-<div class="note">Onyx console edition: restrained violet trim, a content-sized modal, taller portrait viewport, and integrated controls. Sample artwork is illustrative; choose a local video to test real playback. No upload or external requests. Expand/download/navigation are visual placeholders, not production implementations.</div><div class="status" id="status" role="status"></div><button class="btn" id="reopen">Reopen preview</button></main>
+
+/* Comparison: the .12 graphite / blue graft and its slogan-led alternative. */
+.shelf:is(.blue,.warm){
+ --surface:#191b22;--card:#292c34;--rail:#242730;--chip:#253b4d;--ink:#91c9ed;
+ --highlight:#365c78;--highlight-ink:#b1deff;
+ background:var(--surface);padding:10px;color:#edf0f5;
+}
+.shelf.warm{--highlight:#494034;--highlight-ink:#ffe5a0}
+.shelf:is(.blue,.warm) .nav{gap:6px;background:var(--rail);border:0;padding:8px 7px;border-radius:5px;flex-wrap:wrap;align-items:center}
+.shelf:is(.blue,.warm) .nav .brand{flex:none}
+.nav-tabs{display:flex;gap:4px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:thin}
+.nav-tabs button,.manage-demo{font:600 11px/1.3 system-ui;white-space:nowrap;border:0;border-radius:2px;padding:6px;background:transparent;color:inherit;cursor:pointer}
+.shelf:is(.blue,.warm) :is(.nav-tabs button,.manage-demo){background:var(--chip);color:var(--ink);box-shadow:none}
+.shelf:is(.blue,.warm) :is(.nav-tabs button[aria-current=page],.nav-tabs button:hover,.manage-demo:hover,.manage-demo[aria-pressed=true]){background:var(--highlight);color:var(--highlight-ink)}
+.shelf:is(.blue,.warm) :is(.nav-tabs button,.manage-demo):focus-visible{outline:2px solid var(--highlight-ink);outline-offset:-2px}
+.demo-slogan{display:none}
+.shelf:is(.blue,.warm) .demo-slogan{display:block;text-align:center;margin:15px 0 10px;line-height:1.1;font-weight:900;letter-spacing:-.03em;color:#fff0ac;-webkit-text-stroke:1px #6141bd;paint-order:stroke fill;text-shadow:1px 2px #1744a8}
+.demo-slogan small{display:block;font-size:13px}.demo-slogan strong{display:block;font-size:24px}
+.shelf:is(.blue,.warm) .ghost{opacity:1;padding:4px 0;gap:8px}
+.shelf:is(.blue,.warm) .ghost div{background:var(--card);height:64px;box-shadow:0 2px 4px #0003;border-radius:7px}
+.shelf:is(.blue,.warm) .ghost div:nth-child(n+7){display:none}
+.demo-bottom{display:none}
+.shelf:is(.blue,.warm) .demo-bottom{display:flex;margin-top:auto;padding:8px 0 0}
+.shelf:is(.blue,.warm) .veil{inset:0;background:#08090e8c;backdrop-filter:none;padding:14px}
+.shelf:is(.blue,.warm) .modal{background:#292c34;border:0;border-radius:12px;box-shadow:0 24px 54px #0009,0 5px 14px #0005,0 1px 0 #ffffff12 inset;max-width:390px}
+.shelf:is(.blue,.warm) .header{background:#30333c;padding:12px 14px 10px;gap:8px}
+.shelf:is(.blue,.warm) .header:before{content:none}
+.shelf:is(.blue,.warm) .filename{font:600 12px/1.3 system-ui;color:#c8cdd8}
+.shelf:is(.blue,.warm) .close{color:#a9b1bf}
+.shelf:is(.blue,.warm) .media{background:#202229;padding:10px 10px 8px}
+.shelf:is(.blue,.warm) .frame{border:0;border-radius:5px;box-shadow:0 5px 15px #0007;background:#111216}
+.shelf:is(.blue,.warm).portrait .frame{width:min(100%,228px);max-height:405px}
+.shelf:is(.blue,.warm) .play{border:0;border-radius:50%;background:#161820cf;color:#eceef3;box-shadow:0 3px 12px #0006;width:42px;height:42px}
+.shelf:is(.blue,.warm) .footer{background:#30333c;padding:10px;gap:4px;flex-wrap:wrap}
+.shelf:is(.blue,.warm) .footer:after{content:none}
+.shelf:is(.blue,.warm) .footer .btn{border:0;background:transparent;color:var(--ink);box-shadow:none}
+.shelf:is(.blue,.warm) .footer .btn[data-demo="Expand video"]{border:0;background:var(--chip);color:var(--ink);border-radius:3px;padding:7px 9px}
+.shelf:is(.blue,.warm) .footer .btn:hover{background:var(--highlight);color:var(--highlight-ink)}
+.shelf:is(.blue,.warm) .arrows{border-left:1px solid #454953}
+.shelf:is(.blue,.warm) .footer .arrow{color:var(--ink)}
+.shelf:is(.blue,.warm) .btn:focus-visible{outline-color:var(--highlight-ink)}
+/* Keep the navigation palette visible while evaluating the viewer, with a separate shelf view toggle. */
+.shelf:is(.blue,.warm) .veil{inset-block-start:57px;inset-block-end:38px;padding:8px 12px}
+.shelf:is(.blue,.warm).portrait .frame{width:min(100%,202px);max-height:360px}
+.shelf:is(.blue,.warm) .demo-bottom{z-index:1}
+@media(max-width:340px){.demo-slogan strong{font-size:20px}}
+
+</style></head><body><main><h1>ReDown .12 · Compact preview / palette comparison</h1><p>Layout study only. Expanded mode and production playback are out of scope.</p><div class="toolbar"><label>Layout <select id="layout"><option value="blue">Current graft — baby blue</option><option value="warm" selected>Proposed — slogan gold / Imgur</option><option value="new">Onyx / SNES edition</option><option value="old">Current (approximation)</option></select></label><label>Surface <select id="surface"><option value="preview">Compact preview</option><option value="shelf">Shelf / slogans</option></select></label><label>Media <select id="ratio"><option value="portrait">Portrait 9:16</option><option value="landscape">Landscape 16:9</option></select></label><label>Shelf <input id="width" type="range" min="280" max="520" value="360"><output id="widthLabel">360 px</output></label><label>Try your video <input id="file" type="file" accept="video/*"></label></div>
+<div class="stage"><div class="shelf portrait" id="shelf"><div class="nav"><span class="brand">R</span><div class="nav-tabs" aria-label="Demo navigation"><button aria-current="page">Files</button><button>Providers</button><button>Queue</button><button>History</button></div></div><div class="demo-slogan"><small>The Future Is Now</small><strong>True Remote Is Here</strong></div><div class="ghost" aria-hidden="true"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div><div class="demo-bottom"><button class="manage-demo" aria-pressed="false">⊞ Manage Destinations</button></div><div class="veil" id="veil"><section class="modal" aria-label="Compact video preview"><header class="header"><span class="filename" id="filename">1794664210508811.mp4</span><button class="btn close" id="close" aria-label="Close preview">×</button></header><div class="media"><div class="frame" id="frame"><svg viewBox="0 0 160 280" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustrative mountain landscape placeholder"><defs><linearGradient id="sky" x2=".2" y2="1"><stop stop-color="#1e3c65"/><stop offset="1" stop-color="#d1a5a0"/></linearGradient><linearGradient id="water" x2="0" y2="1"><stop stop-color="#325775"/><stop offset="1" stop-color="#101d30"/></linearGradient></defs><path fill="url(#sky)" d="M0 0h160v280H0z"/><circle cx="109" cy="65" r="23" fill="#f9e1be"/><path d="M0 155 41 88 82 150 117 105 160 152V280H0Z" fill="#344a62"/><path d="M0 170 30 122 62 160 100 133 160 174V280H0Z" fill="#1f344a"/><path fill="url(#water)" d="M0 178h160v102H0z"/><path d="M25 190h88m-64 15h93M9 226h103m-52 22h83" stroke="#8facb7" opacity=".4" stroke-width="2"/></svg><span class="play" aria-hidden="true">▶</span><span class="media-label">Sample frame</span><video id="video" controls playsinline preload="metadata"></video></div></div><footer class="footer"><div class="actions"><button class="btn" data-demo="Expand video"><span aria-hidden="true">⛶</span>Expand</button><button class="btn" aria-label="Download video" data-demo="Download"><span aria-hidden="true">↓</span>Save</button></div><div class="arrows"><button class="btn arrow" data-demo="Previous" aria-label="Previous video">‹</button><button class="btn arrow" data-demo="Next" aria-label="Next video">›</button></div></footer></section></div></div></div>
+<div class="note">Compare the current baby-blue graft palette with the proposed muted amber highlight. Both comparison options share a layered Imgur-inspired compact viewer so the palette change is isolated. Switch Surface to Shelf / slogans to compare the full navigation and Manage Destinations, or switch to the historical Onyx and original layout options. Sample artwork is illustrative; choose a local video to test real playback. No upload or external requests. Expand/download/navigation are visual placeholders, not production implementations.</div><div class="status" id="status" role="status"></div><button class="btn" id="reopen">Reopen preview</button></main>
 <script>
 const $=id=>document.getElementById(id),shelf=$('shelf'),video=$('video'),frame=$('frame');let url=null;
-function apply(){shelf.className='shelf '+$('ratio').value+($('layout').value==='old'?' old':'');shelf.style.setProperty('--shelf',$('width').value+'px');$('widthLabel').value=$('width').value+' px'}
-['layout','ratio','width'].forEach(id=>$(id).addEventListener('input',apply));apply();
+function apply(){shelf.className='shelf '+$('ratio').value+' '+$('layout').value;shelf.style.setProperty('--shelf',$('width').value+'px');$('widthLabel').value=$('width').value+' px'}
+$('surface').addEventListener('change',()=>{if($('surface').value==='shelf')video.pause();$('veil').style.display=$('surface').value==='shelf'?'none':'flex'});document.querySelectorAll('.nav-tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.nav-tabs button').forEach(t=>t.removeAttribute('aria-current'));b.setAttribute('aria-current','page')}));const manage=document.querySelector('.manage-demo');manage.addEventListener('click',()=>manage.setAttribute('aria-pressed',manage.getAttribute('aria-pressed')==='true'?'false':'true'));['layout','ratio','width'].forEach(id=>$(id).addEventListener('input',apply));apply();
 $('file').addEventListener('change',()=>{const f=$('file').files[0];if(!f)return;video.pause();if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(f);video.src=url;frame.classList.add('loaded');$('filename').textContent=f.name;});
 video.addEventListener('loadedmetadata',()=>{$('ratio').value=video.videoHeight>video.videoWidth?'portrait':'landscape';apply()});
-$('close').onclick=()=>{video.pause();$('veil').style.display='none'};$('reopen').onclick=()=>{$('veil').style.display='flex'};
+$('close').onclick=()=>{video.pause();$('veil').style.display='none';$('surface').value='shelf'};$('reopen').onclick=()=>{$('veil').style.display='flex';$('surface').value='preview'};
 document.querySelectorAll('[data-demo]').forEach(b=>b.onclick=()=>{$('status').textContent=b.dataset.demo+' — layout-only control; production behavior unchanged.'});
 </script></body></html>
