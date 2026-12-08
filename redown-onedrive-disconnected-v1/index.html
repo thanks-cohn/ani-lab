@@ -2,21 +2,39 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ReDown — OneDrive Disconnected · ani-lab</title>
 <style>
-*{box-sizing:border-box}body{margin:44px auto;padding:20px;max-width:720px;background:#171319;color:#eee;font:15px system-ui,sans-serif}a{color:#c58aff}h1{font-size:24px}p{color:#bbb;line-height:1.5}.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0}.controls button,.controls select{background:#242127;color:#eee;border:1px solid #777;border-radius:6px;padding:8px;font:inherit}.controls button{cursor:pointer}.notice{--width:338px;position:fixed;right:8px;bottom:12px;width:min(var(--width),calc(100vw - 16px));z-index:10;background:#101b2f;color:#eef7ff;border:2px solid #70c9ff;outline:2px solid #314a83;border-radius:12px;padding:13px;box-shadow:0 5px 0 #091323,0 10px 20px #0004;overflow:hidden}.notice[data-size=small]{--width:253px;padding:10px}.notice[data-size=large]{--width:422px;padding:16px}.notice[data-position=center]{right:auto;bottom:auto;left:50%;top:50%;transform:translate(-50%,-50%)}.body{display:grid;grid-template-columns:36% minmax(0,1fr);gap:8px;align-items:center;min-height:95px}.art-track{position:relative;display:flex;align-items:center;min-width:0;overflow:hidden;min-height:112px}.notice[data-size=small] .art-track{min-height:92px}.notice[data-size=large] .art-track{min-height:132px}.art{position:absolute;left:0;top:0;display:block;width:60%;height:auto;max-height:115px;object-fit:contain;transform-origin:center;offset-path:ellipse(14% 14% at 50% 50%);offset-path:shape(from 38% 37%, curve to 65% 47% with 48% 29% / 66% 34%, curve to 53% 63% with 64% 60% / 63% 64%, curve to 35% 51% with 43% 62% / 36% 61%, curve to 38% 37% with 34% 41% / 28% 45%, close);offset-anchor:center;offset-rotate:0deg;offset-distance:0%;transform:rotate(5deg)}.message{min-width:0;text-align:center;padding-right:8px}.headline{margin:0;padding-right:0;font:900 clamp(17px,5vw,23px)/1.12 system-ui,sans-serif;letter-spacing:-.7px;color:#a9e1ff;text-shadow:0 2px #183e76}.headline .provider,.headline .disconnected{display:block}.headline .provider{font-size:1.12em}.headline .disconnected{font-size:.70em;font-weight:750;letter-spacing:0;margin-top:4px;color:#d4edff}.notice[data-size=small] .headline{font-size:17px}.notice[data-size=large] .headline{font-size:27px}.close{position:absolute;top:2px;right:4px;width:28px;height:28px;z-index:2;background:none;border:0;color:#b4d6f2;font:22px system-ui;cursor:pointer}.reconnect{display:block;margin:9px auto 0;padding:6px 18px;border:1px solid #a9e1ff;border-radius:6px;background:#214f88;color:#fff;font:bold 13px system-ui;cursor:pointer;box-shadow:0 2px #102d59}.reconnect:active{transform:translateY(1px)}button:focus-visible,select:focus-visible{outline:2px solid #fff;outline-offset:3px}.notice.play .art{animation:skid-path 5.2s cubic-bezier(.42,.18,.58,.82) infinite,skid-torque 5.2s infinite}.notice.play .headline{animation:arrival .35s ease-out both}/* One closed, asymmetric circuit with matched tangent directions at the four
-   cubic joins. The positive, equal endpoint speed of the easing curve keeps
-   the car moving through the loop seam; there are no holds or reversals.
-   The broad downhill arc tightens into a skid before the sweeping return. */
+*{box-sizing:border-box}body{margin:44px auto;padding:20px;max-width:720px;background:#171319;color:#eee;font:15px system-ui,sans-serif}a{color:#c58aff}h1{font-size:24px}p{color:#bbb;line-height:1.5}.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0}.controls button,.controls select{background:#242127;color:#eee;border:1px solid #777;border-radius:6px;padding:8px;font:inherit}.controls button{cursor:pointer}.notice{--width:338px;position:fixed;right:8px;bottom:12px;width:min(var(--width),calc(100vw - 16px));z-index:10;background:#101b2f;color:#eef7ff;border:2px solid #70c9ff;outline:2px solid #314a83;border-radius:12px;padding:13px;box-shadow:0 5px 0 #091323,0 10px 20px #0004;overflow:hidden}.notice[data-size=small]{--width:253px;padding:10px}.notice[data-size=large]{--width:422px;padding:16px}.notice[data-position=center]{right:auto;bottom:auto;left:50%;top:50%;transform:translate(-50%,-50%)}.body{display:grid;grid-template-columns:36% minmax(0,1fr);gap:8px;align-items:center;min-height:95px}.art-track{position:relative;display:flex;align-items:center;min-width:0;overflow:hidden;min-height:112px}.notice[data-size=small] .art-track{min-height:92px}.notice[data-size=large] .art-track{min-height:132px}.art{position:absolute;left:0;top:0;display:block;width:58%;height:auto;max-height:115px;object-fit:contain;transform-origin:center;offset-path:ellipse(19% 19% at 50% 50%);offset-path:shape(from 39% 32%, curve to 69% 48% with 51% 24% / 69% 34%, curve to 53% 69% with 69% 61% / 64% 69%, curve to 31% 50% with 42% 69% / 31% 61%, curve to 39% 32% with 31% 39% / 30% 38%, close);offset-anchor:center;offset-rotate:0deg;offset-distance:0%;transform:rotate(5deg)}.message{min-width:0;text-align:center;padding-right:8px}.headline{margin:0;padding-right:0;font:900 clamp(17px,5vw,23px)/1.12 system-ui,sans-serif;letter-spacing:-.7px;color:#a9e1ff;text-shadow:0 2px #183e76}.headline .provider,.headline .disconnected{display:block}.headline .provider{font-size:1.12em}.headline .disconnected{font-size:.70em;font-weight:750;letter-spacing:0;margin-top:4px;color:#d4edff}.notice[data-size=small] .headline{font-size:17px}.notice[data-size=large] .headline{font-size:27px}.close{position:absolute;top:2px;right:4px;width:28px;height:28px;z-index:2;background:none;border:0;color:#b4d6f2;font:22px system-ui;cursor:pointer}.reconnect{display:block;margin:9px auto 0;padding:6px 18px;border:1px solid #a9e1ff;border-radius:6px;background:#214f88;color:#fff;font:bold 13px system-ui;cursor:pointer;box-shadow:0 2px #102d59}.reconnect:active{transform:translateY(1px)}button:focus-visible,select:focus-visible{outline:2px solid #fff;outline-offset:3px}.notice.play .art{animation:skid-path 5.2s infinite,skid-torque 5.2s infinite,edge-impact 5.2s infinite}.notice.play .headline{animation:arrival .35s ease-out both}/* Wider asymmetric circuit reaches the lane edges. Every segment
+   has a positive endpoint speed: impacts slow the kart, never stop it. */
 @keyframes skid-path{
-  from{offset-distance:0%}
-  to{offset-distance:100%}
+  0%{offset-distance:0%;animation-timing-function:cubic-bezier(.38,.20,.62,.80)}
+  33%{offset-distance:33%;animation-timing-function:cubic-bezier(.38,.20,.62,.80)}
+  57%{offset-distance:57%;animation-timing-function:cubic-bezier(.38,.20,.62,.80)}
+  83%{offset-distance:83%;animation-timing-function:cubic-bezier(.38,.20,.62,.80)}
+  100%{offset-distance:100%}
 }
-/* Continuous weight transfer and countersteer, with gentle angular extrema. */
+/* Rotation continues through each edge contact, then briefly overcorrects. */
 @keyframes skid-torque{
   0%{transform:rotate(5deg);animation-timing-function:ease-in-out}
-  23%{transform:rotate(19deg);animation-timing-function:ease-in-out}
-  51%{transform:rotate(-22deg);animation-timing-function:ease-in-out}
-  81%{transform:rotate(11deg);animation-timing-function:ease-in-out}
+  28%{transform:rotate(19deg);animation-timing-function:ease-out}
+  36%{transform:rotate(-22deg);animation-timing-function:ease-in-out}
+  52%{transform:rotate(-9deg);animation-timing-function:ease-in-out}
+  60%{transform:rotate(18deg);animation-timing-function:ease-out}
+  78%{transform:rotate(11deg);animation-timing-function:ease-in-out}
+  86%{transform:rotate(-13deg);animation-timing-function:ease-out}
   100%{transform:rotate(5deg)}
+}
+/* Brief squash and damped shudder layered on the curved trajectory.
+   Use the independent scale/translate properties so the path never resets. */
+@keyframes edge-impact{
+  0%,32%,41%,56%,65%,82%,91%,100%{scale:1;translate:0 0;animation-timing-function:ease-in-out}
+  34%{scale:.90 1.04;translate:-2px 0;animation-timing-function:ease-out}
+  36%{scale:1.04 .98;translate:-4px 1px;animation-timing-function:ease-in-out}
+  38%{scale:.98 1.02;translate:-1px -1px;animation-timing-function:ease-out}
+  58%{scale:1.04 .91;translate:0 -2px;animation-timing-function:ease-out}
+  60%{scale:.98 1.04;translate:1px -4px;animation-timing-function:ease-in-out}
+  62%{scale:1.01 .98;translate:-1px -1px;animation-timing-function:ease-out}
+  84%{scale:.91 1.04;translate:2px 0;animation-timing-function:ease-out}
+  86%{scale:1.03 .98;translate:4px -1px;animation-timing-function:ease-in-out}
+  88%{scale:.98 1.01;translate:1px 1px;animation-timing-function:ease-out}
 }
 @keyframes arrival{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.notice.play .art,.notice.play .headline{animation:none}}[hidden]{display:none!important}
 </style></head><body>
