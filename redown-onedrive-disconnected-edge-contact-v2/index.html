@@ -38,15 +38,18 @@
 }
 @keyframes arrival{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.notice.play .art,.notice.play .headline{animation:none}}[hidden]{display:none!important}
 
-/* Only this variant extends the art lane to the inner top, bottom and left
-   edges of the notice. The right boundary stays beside the copy. */
+/* The track is anchored directly to the card's inner border, rather than
+   being a grid item with negative margins. The text stays in column two. */
 .notice{--pad:13px}
 .notice[data-size=small]{--pad:10px}
 .notice[data-size=large]{--pad:16px}
-.art-track{align-self:stretch;margin-left:calc(-1 * var(--pad));margin-block:calc(-1 * var(--pad));min-height:calc(112px + 2 * var(--pad))}
-.notice[data-size=small] .art-track{min-height:calc(92px + 2 * var(--pad))}
-.notice[data-size=large] .art-track{min-height:calc(132px + 2 * var(--pad))}
-.art{width:58%;left:0;top:0;offset-path:none;transform:translate(25%,15%);transform-origin:50% 50%}
+.body{min-height:112px}
+.notice[data-size=small] .body{min-height:92px}
+.notice[data-size=large] .body{min-height:132px}
+.message{grid-column:2}
+.notice .art-track{position:absolute;inset:0 auto 0 0;width:39%;height:100%;min-height:0;margin:0;overflow:hidden;display:block}
+.notice[data-size=small] .art-track,.notice[data-size=large] .art-track{min-height:0}
+.art{width:58%;height:auto;left:0;top:0;offset-path:none;transform:translate(25%,15%);transform-origin:50% 50%}
 .notice.play .art{animation:none}
 </style></head><body>
 <a href="../">← ani-lab</a><h1>OneDrive Disconnected — Edge Contact</h1><p>ReDown notification prototype. Preview the same small, standard and large widths and corner/center placement as the existing success-notice reference. Lab only. <a href="../redown-onedrive-disconnected-v1/">Original drift</a> remains unchanged.</p>
@@ -71,52 +74,83 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
 </script>
 <script>
 (()=>{
- const notice=document.getElementById('notice'), lane=notice.querySelector('.art-track'), art=lane.querySelector('.art');
- const reduced=matchMedia('(prefers-reduced-motion: reduce)');
- let anim=null, silhouette=null, ready=false;
- const knots=[
-  [0,[.32,0],[.54,0],[1,.18],[1,.45]],
-  [.33,[1,.45],[1,.71],[.85,1],[.60,1]],
-  [.57,[.60,1],[.35,1],[0,.74],[0,.48]],
-  [.83,[0,.48],[0,.22],[.10,0],[.32,0]]
- ];
- const times=[0,.33,.57,.83,1];
- const rotation=[[0,5],[.28,19],[.36,-22],[.52,-9],[.60,18],[.78,11],[.86,-13],[1,5]];
- // Impact only AFTER contact. Top contact wraps continuously across the loop.
- const impacts=[
-  [0,1,1,0,0],[.01,1.04,.92,0,2],[.03,.98,1.03,1,4],[.05,1.01,.99,-1,1],[.08,1,1,0,0],
-  [.33,1,1,0,0],[.34,.90,1.04,-2,0],[.36,1.04,.98,-4,1],[.38,.98,1.02,-1,-1],[.41,1,1,0,0],
-  [.57,1,1,0,0],[.58,1.04,.91,0,-2],[.60,.98,1.04,1,-4],[.62,1.01,.98,-1,-1],[.65,1,1,0,0],
-  [.83,1,1,0,0],[.84,.91,1.04,2,0],[.86,1.03,.98,4,-1],[.88,.98,1.01,1,1],[.91,1,1,0,0],[1,1,1,0,0]
- ];
- const clamp=(x,lo,hi)=>Math.max(lo,Math.min(hi,x));
- const smooth=u=>u*u*(3-2*u);
- function cubic(a,b,c,d,u){const v=1-u;return v*v*v*a+3*v*v*u*b+3*v*u*u*c+u*u*u*d}
- function speed(t){let l=0,h=1;for(let i=0;i<22;i++){const m=(l+h)/2;if(cubic(0,.38,.62,1,m)<t)l=m;else h=m}return cubic(0,.20,.80,1,(l+h)/2)}
- function trajectory(t){let i=times.findIndex((end,j)=>j>0&&t<=end)-1;if(i<0)i=3;const k=knots[i],u=t===times[i]?0:t===times[i+1]?1:speed((t-times[i])/(times[i+1]-times[i]));return [0,1].map(j=>cubic(k[1][j],k[2][j],k[3][j],k[4][j],u))}
- function interpolate(list,t){let i=list.findIndex((v,j)=>j>0&&t<=v[0]);if(i<1)i=list.length-1;const a=list[i-1],b=list[i],u=smooth(clamp((t-a[0])/(b[0]-a[0]),0,1));return a.slice(1).map((x,j)=>x+(b[j+1]-x)*u)}
- // Find the actual visible silhouette rather than the transparent image box.
- // The two outermost opaque pixels of each row suffice for affine extrema.
- function readSilhouette(){const canvas=document.createElement('canvas');canvas.width=art.naturalWidth;canvas.height=art.naturalHeight;const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(art,0,0);const {width:w,height:h}=canvas,data=ctx.getImageData(0,0,w,h).data,points=[];for(let y=0;y<h;y++){let lo=w,hi=-1;for(let x=0;x<w;x++){if(data[(y*w+x)*4+3]>=96){lo=Math.min(lo,x);hi=x}}if(hi>=0){for(const xx of [lo,hi+1])for(const yy of [y,y+1])points.push([xx/w-.5,yy/h-.5])}}return points.length?points:[[-.5,-.5],[.5,-.5],[-.5,.5],[.5,.5]]}
- function frame(t,W,H,w,h){const [u,v]=trajectory(t),[angle]=interpolate(rotation,t),[sx,sy,dx,dy]=interpolate(impacts,t),rad=angle*Math.PI/180,co=Math.cos(rad),si=Math.sin(rad);let minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity;
+const notice=document.getElementById('notice'),lane=notice.querySelector('.art-track'),art=lane.querySelector('.art');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let anim=null,silhouette=null;
+
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const smooth=t=>t*t*(3-2*t);
+const curves=[
+ [[.32,0],[.50,.25],[.70,.22],[1,.45]],
+ [[1,.45],[.75,.56],[.86,.75],[.60,1]],
+ [[.60,1],[.43,.76],[.27,.79],[0,.48]],
+ [[0,.48],[.24,.36],[.18,.16],[.32,0]]
+];
+const normals=[[0,1],[-1,0],[0,-1],[1,0]];
+const angles=[5,19,-17,12,5];
+function buildLoop(W,H,w,h,silhouette){
+ const duration=5200;
+ function pose(i,u,shock){
+  const curve=curves[i],v=1-u;
+  const uv=[0,1].map(j=>v*v*v*curve[0][j]+3*v*v*u*curve[1][j]+3*v*u*u*curve[2][j]+u*u*u*curve[3][j]);
+  const [nx,ny]=normals[i],q=clamp(shock,0,1);
+  // Pulse starts at zero at the precise collision. First compress, then
+  // rebound and damp through two small oscillations, all while moving onward.
+  const wave=q>=1?0:Math.sin(5*Math.PI*q)*(1-q)**2;
+  const kick=q>=1?0:Math.sin(Math.PI*q)*(1-q)**1.4;
+  const angle=angles[i]+(angles[i+1]-angles[i])*smooth(u)+(i%2?-1:1)*30*wave;
+  const sx=1+(Math.abs(ny)?1:-1)*.14*wave,sy=1+(Math.abs(nx)?1:-1)*.14*wave;
+  const a=angle*Math.PI/180,co=Math.cos(a),si=Math.sin(a);
+  let minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity;
   for(const [px,py] of silhouette){const x=px*w*sx,y=py*h*sy,rx=x*co-y*si,ry=x*si+y*co;minX=Math.min(minX,rx);maxX=Math.max(maxX,rx);minY=Math.min(minY,ry);maxY=Math.max(maxY,ry)}
-  const left=-minX,right=W-maxX,top=-minY,bottom=H-maxY;
-  const x=right>=left?clamp(left+u*(right-left)+dx,left,right):W/2;
-  const y=bottom>=top?clamp(top+v*(bottom-top)+dy,top,bottom):H/2;
-  return {offset:t,transform:'translate('+(x-w/2)+'px,'+(y-h/2)+'px) rotate('+angle+'deg) scale('+sx+','+sy+')'};
+  const loX=-minX,hiX=W-maxX,loY=-minY,hiY=H-maxY;
+  const x=hiX>=loX?clamp(loX+uv[0]*(hiX-loX)+nx*7*kick,loX,hiX):W/2;
+  const y=hiY>=loY?clamp(loY+uv[1]*(hiY-loY)+ny*7*kick,loY,hiY):H/2;
+  return {x,y,angle,sx,sy,gaps:[y+minY,W-x-maxX,H-y-maxY,x+minX]};
  }
- function sync(){const phase=anim?.currentTime;anim?.cancel();anim=null;if(!ready||notice.hidden||!notice.classList.contains('play')||reduced.matches)return;const W=lane.clientWidth,H=lane.clientHeight,w=art.offsetWidth,h=art.offsetHeight;if(!W||!H||!w||!h)return;
-  // Sampling includes each exact contact at 0%, 33%, 57% and 83%.
-  // Every sample is constrained to the rotated, scaled visible artwork.
-  const frames=Array.from({length:501},(_,i)=>frame(i/500,W,H,w,h));anim=art.animate(frames,{duration:5200,iterations:Infinity,easing:'linear'});if(typeof phase==='number')anim.currentTime=phase;
+ // Measure arc length in actual screen pixels, not normalized percentages.
+ // Timing is derived from travel distance; each run accelerates all the way
+ // into its contact, with reduced but nonzero speed after the rebound.
+ const tables=curves.map((_,i)=>{
+   const samples=[{u:0,d:0}];let last=pose(i,0,1),d=0;
+   for(let j=1;j<=180;j++){const u=j/180,p=pose(i,u,1);d+=Math.hypot(p.x-last.x,p.y-last.y);samples.push({u,d});last=p}
+   return {samples,d};
+ });
+ const total=tables.reduce((s,t)=>s+t.d,0)||1;
+ function atDistance(table,d){let lo=0,hi=table.samples.length-1;while(hi-lo>1){const m=(hi+lo)>>1;if(table.samples[m].d<d)lo=m;else hi=m}const a=table.samples[lo],b=table.samples[hi];return a.u+(b.u-a.u)*clamp((d-a.d)/(b.d-a.d||1),0,1)}
+ const frames=[],contacts=[],speeds=[];
+ let elapsed=0;
+ for(let i=0;i<4;i++){
+  const table=tables[i],ms=duration*table.d/total;
+  const steps=Math.max(60,Math.ceil(ms/8));
+  // distance(t) = length*(.24*t+.76*t²).
+  // speed starts at .24× average, finishes at 1.76× average.
+  speeds.push([.24*table.d/ms,1.76*table.d/ms]);
+  const impactMs=Math.min(300,ms*.30);
+  for(let j=0;j<steps;j++){
+   const t=j/steps,s=.24*t+.76*t*t,u=j===0?0:atDistance(table,table.d*s);
+   const p=pose(i,u,clamp(t*ms/impactMs,0,1));
+   if(j===0)contacts.push({edge:["top","right","bottom","left"][i],time:elapsed,gap:p.gaps[i],pose:p});
+   frames.push({offset:elapsed/duration+t*ms/duration,transform:'translate('+(p.x-w/2)+'px,'+(p.y-h/2)+'px) rotate('+p.angle+'deg) scale('+p.sx+','+p.sy+')'});
+  }
+  elapsed+=ms;
  }
- function init(){try{silhouette=readSilhouette()}catch{silhouette=[[-.5,-.5],[.5,-.5],[-.5,.5],[.5,.5]]}ready=true;sync()}
- if(art.complete&&art.naturalWidth)init();else art.addEventListener('load',init,{once:true});
- new ResizeObserver(sync).observe(lane);
- new MutationObserver(records=>{if(records.some(r=>r.attributeName==='hidden'||r.attributeName==='class'))sync()}).observe(notice,{attributes:true,attributeFilter:['class','hidden']});
- reduced.addEventListener('change',sync);
- document.getElementById('start').addEventListener('click',()=>{if(anim)anim.currentTime=0});
- window.addEventListener('pagehide',()=>anim?.cancel());
+ frames.push({...frames[0],offset:1});
+ return {frames,contacts,speeds,duration};
+}
+
+function readSilhouette(){const canvas=document.createElement('canvas');canvas.width=art.naturalWidth;canvas.height=art.naturalHeight;const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(art,0,0);const {width:w,height:h}=canvas,data=ctx.getImageData(0,0,w,h).data,points=[];for(let y=0;y<h;y++){let lo=w,hi=-1;for(let x=0;x<w;x++){if(data[(y*w+x)*4+3]>=96){lo=Math.min(lo,x);hi=x}}if(hi>=0){for(const xx of [lo,hi+1])for(const yy of [y,y+1])points.push([xx/w-.5,yy/h-.5])}}return points.length?points:[[-.5,-.5],[.5,-.5],[.5,.5],[-.5,.5]]}
+function sync(){const phase=anim?.currentTime;anim?.cancel();anim=null;if(!silhouette||notice.hidden||!notice.classList.contains('play')||reduced.matches)return;
+const W=lane.clientWidth,H=lane.clientHeight,w=art.offsetWidth,h=art.offsetHeight;if(!W||!H||!w||!h)return;
+const loop=buildLoop(W,H,w,h,silhouette);anim=art.animate(loop.frames,{duration:loop.duration,iterations:Infinity,easing:'linear'});if(typeof phase==='number')anim.currentTime=phase;
+}
+function init(){try{silhouette=readSilhouette()}catch{silhouette=[[-.5,-.5],[.5,-.5],[.5,.5],[-.5,.5]]}sync()}
+if(art.complete&&art.naturalWidth)init();else art.addEventListener('load',init,{once:true});
+new ResizeObserver(sync).observe(lane);
+new MutationObserver(sync).observe(notice,{attributes:true,attributeFilter:['class','hidden']});
+reduced.addEventListener('change',sync);
+document.getElementById('start').addEventListener('click',()=>{if(anim)anim.currentTime=0});
+window.addEventListener('pagehide',()=>anim?.cancel());
 })();
 </script>
 </body></html>
