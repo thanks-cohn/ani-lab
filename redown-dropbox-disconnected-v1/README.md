@@ -1,6 +1,6 @@
 # Dropbox Disconnected — ani-lab v1
 
-Upload the transparent mascot PNG in this directory as `dropbox-mascot.png`. The preview loads it automatically on refresh. Without the PNG it shows an explicit placeholder.
+Upload the transparent mascot PNG in this directory as `dropbox.png`. The preview loads it automatically on refresh. Without the PNG it shows an explicit placeholder.
 
 Matches the OneDrive lab's 253/338/422 px size options and bottom-right/center position. Artwork is static with a brief reduced-motion-aware entrance.
 
