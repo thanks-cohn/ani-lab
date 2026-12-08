@@ -2,6 +2,18 @@
   "version": 1,
   "eligible": [
     {
+      "id": "09692cdf-3990-4dd8-902b-d0fb4dd0af20",
+      "name": "09692cdf-3990-4dd8-902b-d0fb4dd0af20.png"
+    },
+    {
+      "id": "30c7ff4d-12ef-4306-9f5e-7b876a83f08c",
+      "name": "30c7ff4d-12ef-4306-9f5e-7b876a83f08c.png"
+    },
+    {
+      "id": "64262719-5116-443f-b529-c309855cc9e0",
+      "name": "64262719-5116-443f-b529-c309855cc9e0.png"
+    },
+    {
       "id": "994c9229-de35-493c-8382-d9e86b7020ac",
       "name": "994c9229-de35-493c-8382-d9e86b7020ac.png"
     },
@@ -14,12 +26,28 @@
       "name": "cloudy-chibi.png"
     },
     {
+      "id": "cloudy-really (1)",
+      "name": "cloudy-really (1).png"
+    },
+    {
       "id": "cute",
       "name": "cute.png"
     },
     {
+      "id": "d77ce24d-d003-41d1-9817-69733c75414d",
+      "name": "d77ce24d-d003-41d1-9817-69733c75414d.png"
+    },
+    {
+      "id": "dropbox",
+      "name": "dropbox.png"
+    },
+    {
       "id": "dumbface",
       "name": "dumbface.png"
+    },
+    {
+      "id": "e449f267-932f-4d7f-b54d-ec28b7637ec4",
+      "name": "e449f267-932f-4d7f-b54d-ec28b7637ec4.png"
     },
     {
       "id": "fc84912d-defa-4672-b7dd-95e5e5cd81a5",
@@ -28,6 +56,10 @@
     {
       "id": "new-welcome",
       "name": "new-welcome.png"
+    },
+    {
+      "id": "welcome-mascot",
+      "name": "welcome-mascot.png"
     },
     {
       "id": "wow",
