@@ -1,9 +1,41 @@
 [
   {
+    "id": "30c7ff4d-12ef-4306-9f5e-7b876a83f08c",
+    "name": "30c7ff4d-12ef-4306-9f5e-7b876a83f08c.png",
+    "original": "originals/30c7ff4d-12ef-4306-9f5e-7b876a83f08c.png",
+    "outline": "outlines/30c7ff4d-12ef-4306-9f5e-7b876a83f08c.png",
+    "category": "unclassified",
+    "reviewed": false
+  },
+  {
+    "id": "994c9229-de35-493c-8382-d9e86b7020ac",
+    "name": "994c9229-de35-493c-8382-d9e86b7020ac.png",
+    "original": "originals/994c9229-de35-493c-8382-d9e86b7020ac.png",
+    "outline": "outlines/994c9229-de35-493c-8382-d9e86b7020ac.png",
+    "category": "unclassified",
+    "reviewed": false
+  },
+  {
     "id": "ac6b1290-2c83-4633-ba3f-4b462eb63f50",
     "name": "ac6b1290-2c83-4633-ba3f-4b462eb63f50.png",
     "original": "originals/ac6b1290-2c83-4633-ba3f-4b462eb63f50.png",
     "outline": "outlines/ac6b1290-2c83-4633-ba3f-4b462eb63f50.png",
+    "category": "unclassified",
+    "reviewed": false
+  },
+  {
+    "id": "cloudy-chibi",
+    "name": "cloudy-chibi.png",
+    "original": "originals/cloudy-chibi.png",
+    "outline": "outlines/cloudy-chibi.png",
+    "category": "unclassified",
+    "reviewed": false
+  },
+  {
+    "id": "cloudy-really (1)",
+    "name": "cloudy-really (1).png",
+    "original": "originals/cloudy-really (1).png",
+    "outline": "outlines/cloudy-really (1).png",
     "category": "unclassified",
     "reviewed": false
   },
@@ -40,10 +72,34 @@
     "reviewed": false
   },
   {
+    "id": "ef0af1cc-6b8c-4dae-a48a-845864382451",
+    "name": "ef0af1cc-6b8c-4dae-a48a-845864382451.png",
+    "original": "originals/ef0af1cc-6b8c-4dae-a48a-845864382451.png",
+    "outline": "outlines/ef0af1cc-6b8c-4dae-a48a-845864382451.png",
+    "category": "unclassified",
+    "reviewed": false
+  },
+  {
     "id": "fc84912d-defa-4672-b7dd-95e5e5cd81a5",
     "name": "fc84912d-defa-4672-b7dd-95e5e5cd81a5.png",
     "original": "originals/fc84912d-defa-4672-b7dd-95e5e5cd81a5.png",
     "outline": "outlines/fc84912d-defa-4672-b7dd-95e5e5cd81a5.png",
+    "category": "unclassified",
+    "reviewed": false
+  },
+  {
+    "id": "new-welcome",
+    "name": "new-welcome.png",
+    "original": "originals/new-welcome.png",
+    "outline": "outlines/new-welcome.png",
+    "category": "unclassified",
+    "reviewed": false
+  },
+  {
+    "id": "welcome-mascot",
+    "name": "welcome-mascot.png",
+    "original": "originals/welcome-mascot.png",
+    "outline": "outlines/welcome-mascot.png",
     "category": "unclassified",
     "reviewed": false
   },
