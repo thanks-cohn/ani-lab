@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ReDown · Cluddy Camera Shine</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#14161a;color:#eee;font:14px/1.5 system-ui}main{max-width:570px;margin:36px auto;padding:20px}a{color:#b9c3cc}h1{font-size:23px;font-weight:600;letter-spacing:-.4px}p{color:#aeb4be}.shelf{width:min(100%,380px);margin:26px auto;background:#181b21;border:1px solid #424c59;border-radius:9px;padding:16px}.heading{display:flex;justify-content:center;align-items:center;position:relative;min-height:68px;padding:0 48px 0 0}.heading h2{font-size:23px;line-height:1.1;letter-spacing:-.7px;margin:0;text-align:center;color:#f0f0f0}.heading small{display:block;font-size:15px;margin-top:5px;letter-spacing:0}.mascot{position:absolute;top:4px;right:0;width:48px;height:48px;image-rendering:pixelated;opacity:0;pointer-events:none}.provider{display:flex;align-items:center;gap:10px;border:1px solid #475463;border-radius:9px;background:#252a33;padding:12px;margin-top:12px}.provider strong{flex:1}.provider small{display:block;color:#aab4be;font-weight:400}.camera{background:transparent;border:1px solid #64717e;border-radius:6px;color:#d7dee6;display:grid;place-items:center;width:38px;height:36px;cursor:pointer}.camera[aria-pressed=true]{border-color:#dce4ec;color:#fff;background:#3a434d}.camera:focus-visible{outline:2px solid white;outline-offset:3px}.camera svg{width:20px;height:20px} .status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.note{font-size:12px;text-align:center;color:#9ea5af}
+</style></head><body><main><a href="../">← Ani-Lab</a><h1>Cluddy · Camera Shine</h1><p>Inline confirmation study. Click a camera to select a simulated default screenshot destination. Watch Cluddy beside the Clouds heading.</p><section class="shelf" aria-label="ReDown provider interface prototype"><header class="heading"><h2>All Your Clouds<small>One Place</small></h2><canvas class="mascot" id="cluddy" width="40" height="40" aria-hidden="true"></canvas></header><div id="providers"></div><span class="status" role="status" id="status"></span></section><p class="note">Monochrome · one top-to-bottom shine · no popup or visible debug text · no cloud activity</p></main>
+<script>
+const canvas=document.getElementById('cluddy'), ctx=canvas.getContext('2d'), W=40,H=40;
+const sprite=document.createElement('canvas');sprite.width=W;sprite.height=H;const g=sprite.getContext('2d');
+const ink='#171717',white='#ededed',gray='#a2a2a2',dark='#575757';
+function poly(points,color){g.fillStyle=color;for(let y=0;y<H;y++)for(let x=0;x<W;x++){let inside=false;for(let i=0,j=points.length-1;i<points.length;j=i++){const [a,b]=points[i],[c,d]=points[j];if((b>y+.5)!=(d>y+.5)&&x+.5<(c-a)*(y+.5-b)/(d-b)+a)inside=!inside;}if(inside)g.fillRect(x,y,1,1);}}
+function rect(x,y,w,h,c){g.fillStyle=c;g.fillRect(x,y,w,h)}
+// Hand-drawn pixel silhouette: propeller, beanie, cloud cheeks and satchel.
+poly([[3,3],[5,1],[10,1],[18,4],[22,4],[30,1],[35,1],[38,3],[38,6],[35,8],[31,8],[23,6],[17,6],[9,8],[5,8],[3,6]],white);
+poly([[5,3],[10,3],[18,5],[10,6],[5,6]],gray);poly([[22,5],[31,3],[35,3],[36,5],[34,6],[31,6]],gray);
+rect(18,3,5,5,white);rect(19,6,3,4,gray);
+poly([[9,17],[9,13],[11,10],[15,8],[25,8],[29,10],[32,13],[33,17],[31,19],[10,19]],white);
+poly([[11,16],[12,12],[15,10],[18,10],[17,16]],dark);poly([[18,16],[19,10],[23,10],[25,16]],gray);poly([[26,16],[25,10],[28,11],[30,13],[31,16]],dark);
+poly([[8,17],[12,15],[28,15],[33,17],[33,20],[31,21],[27,19],[14,19],[10,21],[8,20]],ink);
+poly([[9,17],[15,16],[26,16],[32,17],[32,19],[27,18],[14,18],[9,19]],gray);
+poly([[9,19],[13,19],[15,18],[26,18],[28,19],[33,19],[36,22],[36,25],[39,27],[39,32],[36,35],[33,35],[31,37],[26,38],[23,37],[20,39],[15,39],[12,37],[8,38],[4,36],[2,33],[2,30],[0,28],[0,25],[3,22],[7,22]],white);
+poly([[2,29],[5,32],[9,33],[13,32],[17,35],[21,35],[24,33],[29,34],[34,31],[38,29],[38,32],[36,34],[33,34],[31,36],[26,37],[23,36],[20,38],[15,38],[12,36],[8,37],[4,35]],gray);
+// Happy closed eyes, eyebrows, smile and tiny droplet.
+poly([[11,25],[12,23],[15,22],[17,23],[16,24],[14,24],[12,26]],ink);poly([[23,23],[25,22],[28,23],[30,25],[29,26],[27,24],[24,24]],ink);
+poly([[15,27],[18,28],[24,28],[28,27],[27,30],[24,32],[19,32],[16,30]],ink);rect(24,31,2,3,dark);rect(25,32,1,2,white);rect(25,34,1,1,dark);
+rect(6,26,3,2,gray);rect(32,26,3,2,gray);
+// Cross-body strap and tiny bag.
+poly([[9,31],[16,33],[23,33],[30,31],[34,28],[35,29],[33,32],[28,34],[22,35],[15,35],[9,34]],ink);
+poly([[12,33],[18,34],[23,34],[29,32],[32,31],[30,33],[23,35],[17,35]],dark);
+poly([[4,29],[8,28],[13,30],[15,33],[13,37],[8,39],[3,37],[2,34]],ink);
+poly([[4,30],[8,29],[13,31],[13,34],[11,37],[7,38],[3,36],[3,33]],dark);
+poly([[4,30],[8,29],[13,31],[11,34],[7,33],[4,32]],gray);rect(7,31,2,2,white);
+rect(19,33,4,3,white);rect(20,34,2,1,ink);
+const pixels=g.getImageData(0,0,W,H), frame=ctx.createImageData(W,H);let request=0,epoch=0;
+function paint(center){for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=(y*W+x)*4,v=pixels.data[i],a=pixels.data[i+3];const distance=Math.abs(y-center);const lift=distance<=1?100:distance<=3?50:0;const value=v<40?v:Math.min(255,Math.round(v*.82)+lift);frame.data[i]=frame.data[i+1]=frame.data[i+2]=value;frame.data[i+3]=a;}ctx.putImageData(frame,0,0)}
+function replay(){cancelAnimationFrame(request);const id=++epoch;canvas.style.opacity='1';const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;const t0=performance.now();function tick(t){if(id!==epoch)return;const elapsed=t-t0;if(elapsed>=1600){canvas.style.opacity='0';request=0;return;}paint(reduced?100:Math.floor(-5+Math.min(1,elapsed/780)*50));canvas.style.opacity=String(elapsed<1200?1:1-(elapsed-1200)/400);request=requestAnimationFrame(tick)}request=requestAnimationFrame(tick);}
+const names=['Google Drive','OneDrive','Dropbox','Cloudflare R2'];const root=document.getElementById('providers');for(const name of names){const row=document.createElement('div');row.className='provider';const title=document.createElement('strong');title.textContent=name;const small=document.createElement('small');small.textContent='Connected · demo';title.append(small);const btn=document.createElement('button');btn.className='camera';btn.type='button';btn.setAttribute('aria-label','Set '+name+' as default screenshot destination');btn.setAttribute('aria-pressed','false');btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h4l2-3h4l2 3h4a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="3.5"/></svg>';btn.onclick=()=>{root.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));document.getElementById('status').textContent=name+' selected in demo';replay()};row.append(title,btn);root.append(row);}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){++epoch;cancelAnimationFrame(request);request=0;canvas.style.opacity='0'}});paint(100);
+</script></body></html>
