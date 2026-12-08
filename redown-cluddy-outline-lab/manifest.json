@@ -1,0 +1,58 @@
+[
+  {
+    "id": "ac6b1290-2c83-4633-ba3f-4b462eb63f50",
+    "name": "ac6b1290-2c83-4633-ba3f-4b462eb63f50.png",
+    "original": "originals/ac6b1290-2c83-4633-ba3f-4b462eb63f50.png",
+    "outline": "outlines/ac6b1290-2c83-4633-ba3f-4b462eb63f50.png",
+    "category": "unclassified",
+    "reviewed": false
+  },
+  {
+    "id": "cute",
+    "name": "cute.png",
+    "original": "originals/cute.png",
+    "outline": "outlines/cute.png",
+    "category": "smiling",
+    "reviewed": false
+  },
+  {
+    "id": "d77ce24d-d003-41d1-9817-69733c75414d",
+    "name": "d77ce24d-d003-41d1-9817-69733c75414d.png",
+    "original": "originals/d77ce24d-d003-41d1-9817-69733c75414d.png",
+    "outline": "outlines/d77ce24d-d003-41d1-9817-69733c75414d.png",
+    "category": "unclassified",
+    "reviewed": false
+  },
+  {
+    "id": "dropbox",
+    "name": "dropbox.png",
+    "original": "originals/dropbox.png",
+    "outline": "outlines/dropbox.png",
+    "category": "other",
+    "reviewed": false
+  },
+  {
+    "id": "dumbface",
+    "name": "dumbface.png",
+    "original": "originals/dumbface.png",
+    "outline": "outlines/dumbface.png",
+    "category": "funny",
+    "reviewed": false
+  },
+  {
+    "id": "fc84912d-defa-4672-b7dd-95e5e5cd81a5",
+    "name": "fc84912d-defa-4672-b7dd-95e5e5cd81a5.png",
+    "original": "originals/fc84912d-defa-4672-b7dd-95e5e5cd81a5.png",
+    "outline": "outlines/fc84912d-defa-4672-b7dd-95e5e5cd81a5.png",
+    "category": "unclassified",
+    "reviewed": false
+  },
+  {
+    "id": "wow",
+    "name": "wow.png",
+    "original": "originals/wow.png",
+    "outline": "outlines/wow.png",
+    "category": "funny",
+    "reviewed": false
+  }
+]
