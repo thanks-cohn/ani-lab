@@ -13,7 +13,7 @@
 <div class="body"><div class="art-track"><img class="art" id="art" width="128" height="128" alt="Cluddy peeking out of a blue Dropbox box" hidden><span class="placeholder" id="placeholder">Dropbox mascot PNG pending</span></div><div class="message"><h2 class="headline" id="headline"><span>Dropbox</span><span class="disconnected">Disconnected</span></h2><button class="reconnect" id="reconnect">Reconnect</button></div></div></section>
 <script>
 (()=>{const $=id=>document.getElementById(id),n=$('notice'),f=$('feedback'),art=$('art'),placeholder=$('placeholder');
-art.onload=()=>{art.hidden=false;placeholder.hidden=true};art.onerror=()=>{art.hidden=true;placeholder.hidden=false};art.src='./dropbox-mascot.png';
+art.onload=()=>{art.hidden=false;placeholder.hidden=true};art.onerror=()=>{art.hidden=true;placeholder.hidden=false};art.src='./dropbox.png';
 function show(){n.hidden=false;n.classList.remove('play');void n.offsetWidth;n.classList.add('play');f.textContent='Preview only — no account connection is attempted.'}
 function hide(){n.classList.remove('play');n.hidden=true}
 $('size').onchange=()=>n.dataset.size=$('size').value;$('position').onchange=()=>n.dataset.position=$('position').value;$('start').onclick=show;$('stop').onclick=()=>{n.classList.remove('play');f.textContent='Animation stopped.'};$('close').onclick=()=>{hide();f.textContent='Notification dismissed.'};
