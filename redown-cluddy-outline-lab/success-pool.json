@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "eligible": [
+    {
+      "id": "994c9229-de35-493c-8382-d9e86b7020ac",
+      "name": "994c9229-de35-493c-8382-d9e86b7020ac.png"
+    },
+    {
+      "id": "ac6b1290-2c83-4633-ba3f-4b462eb63f50",
+      "name": "ac6b1290-2c83-4633-ba3f-4b462eb63f50.png"
+    },
+    {
+      "id": "cloudy-chibi",
+      "name": "cloudy-chibi.png"
+    },
+    {
+      "id": "cute",
+      "name": "cute.png"
+    },
+    {
+      "id": "dumbface",
+      "name": "dumbface.png"
+    },
+    {
+      "id": "fc84912d-defa-4672-b7dd-95e5e5cd81a5",
+      "name": "fc84912d-defa-4672-b7dd-95e5e5cd81a5.png"
+    },
+    {
+      "id": "new-welcome",
+      "name": "new-welcome.png"
+    },
+    {
+      "id": "wow",
+      "name": "wow.png"
+    }
+  ]
+}
