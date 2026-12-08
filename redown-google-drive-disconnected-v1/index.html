@@ -17,6 +17,6 @@ art.onload=()=>{art.hidden=false;placeholder.hidden=true};art.onerror=()=>{art.h
 function show(){n.hidden=false;n.classList.remove('play');void n.offsetWidth;n.classList.add('play');f.textContent='Preview only — no account connection is attempted.'}
 function hide(){n.classList.remove('play');n.hidden=true}
 $('size').onchange=()=>n.dataset.size=$('size').value;$('position').onchange=()=>n.dataset.position=$('position').value;$('start').onclick=show;$('stop').onclick=()=>{n.classList.remove('play');f.textContent='Animation stopped.'};$('close').onclick=()=>{hide();f.textContent='Notification dismissed.'};
-const connectGoogle Drive=()=>{hide();f.textContent='Google Drive Connect requested (simulation only). No OAuth was started.'};$('reconnect').onclick=connectGoogle Drive;document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!n.hidden)hide()});
+const connectGoogleDrive=()=>{hide();f.textContent='Google Drive Connect requested (simulation only). No OAuth was started.'};$('reconnect').onclick=connectGoogleDrive;document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!n.hidden)hide()});
 })();
 </script></body></html>
