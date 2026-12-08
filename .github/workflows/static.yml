@@ -11,7 +11,7 @@ on:
 
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -31,6 +31,19 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Build permanent Cluddy outline assets
+        run: |
+          python -m pip install Pillow==11.3.0
+          python redown-cluddy-outline-lab/build_outlines.py
+      - name: Save generated outlines to repository
+        continue-on-error: true
+        run: |
+          git add redown-cluddy-outline-lab/outlines redown-cluddy-outline-lab/manifest.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Build permanent Cluddy outline masks"
+          git push origin HEAD:main
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
