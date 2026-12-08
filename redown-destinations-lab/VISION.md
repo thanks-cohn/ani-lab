@@ -27,3 +27,6 @@ Use A as reference and B as candidate, compare installed Shelf before promotion.
  
 ## Limitations and handoff
 B is a mock with synthetic data and a simulated native acknowledgement. The direct picker is a fixture-only prototype. A's markup/event logic is extracted, but its CSS/shell and adapter are not bit-identical to installed ReDown. No actual cloud access or production changes were made. Screenshots and full manifest UX remain future lab surfaces. Source comparison, browser rendering, actual Windows PyAutoGUI runs and installed regression evidence remain required before any graft.
+
+
+Reference refinement: Baseline A now loads exact extracted product base, dialog/manager, Depth, scrollbar and select rules in source-reference.css rather than the earlier reconstructed palette. Fixture shell remains synthetic and dynamic product theme initialization is not replicated; the optimized variant retains its candidate palette. Fixture native-ack failure now simulates a persisted configuration and idempotent retry. The original baseline stylesheet is preserved for B. Browser and installed fidelity remain unverified.
