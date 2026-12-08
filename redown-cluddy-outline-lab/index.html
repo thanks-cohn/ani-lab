@@ -9,7 +9,7 @@
 <script>
 const $=id=>document.getElementById(id),library=$('library'),notice=$('notice'),state=$('state'),winner=$('winner');
 let assets=[],lastWinner=null,run=0,selected=new Set(),approved=new Set();
-const poolKey='anilab-cluddy-final-pool-v2-approved';
+const poolKey='anilab-cluddy-final-pool-v3-approved';
 function savePool(){try{localStorage.setItem(poolKey,JSON.stringify([...selected]));}catch(e){notice.textContent='Selection works for this session; browser storage unavailable. Export to preserve it.'}}
 function refreshPool(){let n=assets.filter(a=>selected.has(a.id)).length;$('poolCount').textContent=n+' of '+assets.length+' eligible for final green flash';$('switch').disabled=$('camera').disabled=n===0;}
 function changePool(){++run;clear();winner.classList.remove('on');state.classList.remove('ok');state.textContent=selected.size?'Ready.':'Choose at least one final expression.';savePool();render();}
