@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ReDown — History Preview Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#15151b;color:#e9e8ef;font:14px/1.5 system-ui,sans-serif}button,select,input{font:inherit}button,select{cursor:pointer}button:disabled{cursor:default}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #b6a0ff;outline-offset:3px}header.lab{max-width:1240px;margin:auto;padding:32px 24px 16px}.lab a{color:#aaa0ca;text-decoration:none;font-size:12px}.lab h1{font-size:clamp(23px,4vw,34px);letter-spacing:-.045em;line-height:1.15;margin:14px 0 6px}.lab p{color:#a9a8b5;margin:0}.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:20px}.seg{display:flex;gap:3px;padding:4px;background:#22222c;border:1px solid #383844;border-radius:9px}.seg button{border:0;background:transparent;color:#b6b5c4;padding:7px 12px;border-radius:5px}.seg button[aria-pressed=true]{background:#eeeaf8;color:#211d30}.widthcontrol{display:flex;align-items:center;gap:10px;color:#b6b5c4}.widthcontrol input{width:130px;accent-color:#b4a1fa}.widthcontrol output{font-variant-numeric:tabular-nums;min-width:48px}.stage{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:32px;padding:12px 20px 40px;max-width:1280px;margin:auto}.experiment{width:min(var(--panel-width,360px),100%);min-width:0}.experiment[hidden]{display:none}.experiment .external{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px}.external h2{font-size:13px;letter-spacing:.025em;margin:0;color:#dfdce8}.external select{max-width:100%;background:#262630;color:#eee;border:1px solid #464653;border-radius:6px;padding:7px 8px;font-size:12px}.swatches{display:flex;gap:5px;margin-bottom:14px}.swatches span{height:12px;flex:1;border-radius:2px;border:1px solid #ffffff23}.panel{height:618px;position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;min-width:0}.chrome-strip{height:33px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 10px;font-size:11px;font-weight:800;letter-spacing:.04em}.brand{display:flex;align-items:center;gap:7px}.brandmark{display:grid;place-items:center;width:17px;height:17px;background:#bb2546;color:white;border-radius:4px;font-size:12px;font-weight:900}.backdrop{position:absolute;inset:33px 0 0;display:flex;flex-direction:column;padding:12px;gap:12px;overflow:hidden}.backdrop .tabs{display:flex;gap:4px}.backdrop .tabs span{flex:1;text-align:center;padding:7px 2px;font-size:9px}.historycards{display:grid;gap:10px}.historycard{height:72px;padding:9px;display:flex;gap:9px;align-items:center;font-size:10px}.historycard i{width:50px;height:40px;flex:none;background:currentColor;opacity:.15}.historycard b{display:block;font-size:11px}.shade{position:absolute;inset:33px 0 0;z-index:1;pointer-events:none}.modal{position:absolute;z-index:2;inset:55px 13px 25px;display:flex;flex-direction:column;min-width:0}.modal[hidden],.shade[hidden]{display:none}.modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:15px 13px 13px;min-height:82px}.filename{margin:0;min-width:0;overflow-wrap:anywhere;font-size:16px;line-height:1.22}.close{flex:none}.preview{flex:1;min-height:0;margin:11px 11px 0;display:grid;place-items:center;overflow:hidden;position:relative}.preview .shot{width:100%;max-height:100%;aspect-ratio:1.43;object-fit:contain;display:block}.navigation{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 11px 14px}.navigation button{min-width:34px}.footer{display:flex;justify-content:flex-end;padding:10px 12px 13px}.panel button{white-space:nowrap;font-size:11px;font-weight:700;padding:6px 10px;transition:background .12s,transform .12s,box-shadow .12s}.panel button:disabled{opacity:.35}.reopen{align-self:center;margin:auto;position:relative;z-index:1}.reopen[hidden]{display:none}.immersed{inset:42px 8px 12px}.immersed .preview{margin:8px 7px 0}.immersed .modal-head{min-height:65px}.immersed .filename{font-size:13px}.immersed .shot{max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain}.panel .navigation button:focus-visible,.panel .close:focus-visible,.panel .footer button:focus-visible{outline:2px dashed var(--focus);outline-offset:3px}
+@media(max-width:600px){header.lab{padding:22px 15px 12px}.stage{padding:8px 12px 28px;gap:26px}.widthcontrol input{width:100px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* A: Modern 16-bit arcade. Independent design and tokens. */
+.arcade .panel{background:var(--shell);color:var(--ink);border:1px solid var(--edge);border-radius:10px;box-shadow:0 0 0 1px var(--shadow),0 10px 0 -4px var(--shadow),0 18px 36px #0006}
+.arcade .chrome-strip{background:var(--bar);border-bottom:1px solid var(--edge);color:var(--ink);box-shadow:inset 0 1px var(--light)}
+.arcade .backdrop{background:linear-gradient(160deg,var(--shell),var(--well))}
+.arcade .tabs span,.arcade .historycard{background:var(--surface);border:1px solid var(--edge);border-radius:3px;color:var(--ink);box-shadow:inset 0 1px var(--light)}
+.arcade .tabs span:nth-child(2){color:var(--accent);border-bottom:2px solid var(--accent)}
+.arcade .shade{background:#0005}
+.arcade .modal{background:var(--surface);border:1px solid var(--edge);border-radius:7px;box-shadow:0 0 0 2px var(--shadow),inset 0 1px var(--light),4px 6px 0 var(--shadow),0 12px 20px #0004}
+.arcade .modal-head{border-bottom:1px solid var(--edge);background:linear-gradient(180deg,var(--bar),var(--surface));box-shadow:inset 0 1px var(--light);border-radius:6px 6px 0 0}
+.arcade .filename{font-family:system-ui,sans-serif;font-weight:750;letter-spacing:-.045em;text-shadow:0 1px var(--shadow)}
+.arcade .preview{background:var(--well);border:1px solid var(--edge);border-radius:4px;box-shadow:inset 2px 3px 0 var(--shadow),0 1px var(--light)}
+.arcade .footer{border-top:1px solid var(--edge);box-shadow:inset 0 1px var(--light)}
+.arcade .panel button{color:var(--ink);background:var(--bar);border:1px solid var(--edge);border-radius:4px;box-shadow:inset 0 1px var(--light),0 2px 0 var(--shadow)}
+.arcade .panel button:not(:disabled):hover{background:var(--accent);color:var(--accentink)}
+.arcade .panel button:not(:disabled):active{transform:translateY(2px);box-shadow:inset 0 1px var(--shadow)}
+.arcade .footer button{background:var(--accent);color:var(--accentink);border-color:var(--edge);box-shadow:inset 0 1px var(--light),0 3px 0 var(--shadow)}
+.arcade .footer button:hover{filter:brightness(1.1)}
+/* B: Retro brutalism. No dependency on A's selectors or palette. */
+.brutal .panel{background:var(--shell);color:var(--ink);border:2px solid var(--edge);border-radius:0;box-shadow:7px 7px 0 var(--shadow)}
+.brutal .chrome-strip{background:var(--bar);color:var(--ink);border-bottom:2px solid var(--edge);font-weight:900;letter-spacing:.075em}
+.brutal .backdrop{background:var(--shell)}
+.brutal .tabs span,.brutal .historycard{background:var(--surface);border:2px solid var(--edge);color:var(--ink);box-shadow:2px 2px 0 var(--shadow)}
+.brutal .tabs span:nth-child(2){background:var(--accent);color:var(--accentink)}
+.brutal .shade{background:#0002}
+.brutal .modal{inset:53px 16px 29px 11px;background:var(--surface);border:2px solid var(--edge);box-shadow:7px 7px 0 var(--shadow)}
+.brutal .modal-head{background:var(--bar);border-bottom:2px solid var(--edge);padding:14px 12px}
+.brutal .filename{font-family:system-ui,sans-serif;font-weight:850;letter-spacing:-.055em;line-height:1.18}
+.brutal .preview{background:var(--well);border:2px solid var(--edge);box-shadow:3px 3px 0 var(--shadow);margin:12px 13px 0 10px}
+.brutal .footer{border-top:2px solid var(--edge);background:var(--bar)}
+.brutal .panel button{color:var(--ink);background:var(--surface);border:2px solid var(--edge);border-radius:0;box-shadow:3px 3px 0 var(--shadow);font-weight:850}
+.brutal .panel button:not(:disabled):hover{background:var(--accent);color:var(--accentink);transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--shadow)}
+.brutal .panel button:not(:disabled):active{transform:translate(3px,3px);box-shadow:none}
+.brutal .footer button{background:var(--accent);color:var(--accentink)}
+.brutal .immersed{inset:42px 12px 17px 7px}
+</style></head><body>
+<header class="lab"><a href="../">← Ani-Lab</a><h1>ReDown / History Preview</h1><p>Two independent studies in retro-futuristic interface design.</p><div class="toolbar"><div class="seg" role="group" aria-label="Viewing mode"><button data-mode="both" aria-pressed="true">Compare</button><button data-mode="arcade" aria-pressed="false">Arcade</button><button data-mode="brutal" aria-pressed="false">Brutalism</button></div><label class="widthcontrol" for="width">Panel width <input id="width" type="range" min="280" max="540" step="10" value="360"><output id="widthout" for="width">360 px</output></label></div></header>
+<main class="stage" id="stage" aria-label="History preview experiments"></main>
+<template id="experiment"><section class="experiment"><div class="external"><h2></h2><select aria-label="Color palette"></select></div><div class="swatches" aria-hidden="true"></div><div class="panel"><div class="chrome-strip"><div class="brand"><span class="brandmark">R</span> REDOWN</div><span aria-hidden="true">⌑ &nbsp; ×</span></div><div class="backdrop" aria-hidden="true"><div class="tabs"><span>Providers</span><span>History</span><span>Settings</span><span>More</span></div><div class="historycards"><div class="historycard"><i></i><div><b>Screenshot-03dd5653.png</b>Today · Local</div></div><div class="historycard"><i></i><div><b>Screenshot-8b32c4.png</b>Today · Cloudflare</div></div><div class="historycard"><i></i><div><b>Screenshot-7af114.png</b>Yesterday · Local</div></div></div></div><div class="shade"></div><button class="reopen" hidden>Open preview</button><section class="modal" aria-label="History preview" tabindex="-1"><div class="modal-head"><h3 class="filename" aria-live="polite"></h3><button class="close">Close</button></div><div class="preview"><img class="shot" alt="Synthetic screenshot preview"></div><div class="navigation"><button class="previous" aria-label="Previous screenshot">←</button><button class="next" aria-label="Next screenshot">→</button></div><div class="footer"><button class="immersion" aria-expanded="false">Immersive View</button></div></section></div></section></template>
+<script>
+/* A and B own separate, complete token maps. Shared code below handles only simulation. */
+const keys=['shell','bar','surface','well','ink','edge','shadow','light','accent','accentink','focus'];
+const arcadePalettes={
+'Midnight Violet':['#201a37','#33284e','#27203b','#151121','#f2eaff','#7863a0','#110c20','#9a82c8','#bb9aff','#211238','#e3d0ff'],
+'Graphite & Electric Blue':['#202933','#293c51','#242f3b','#101923','#e8f4ff','#50729a','#101821','#6e92b9','#51a8ff','#071c32','#9ad8ff'],
+'Obsidian & Gold':['#24201a','#3a3020','#29241b','#15120d','#ffeed1','#907849','#110e08','#b29b6b','#e8b95c','#241907','#ffe0a0'],
+'Vintage Console':['#a5a1ad','#d4d1d9','#c3bfca','#55505f','#292338','#6f647e','#51485d','#f4f1f9','#7655ac','#ffffff','#4b2a88'],
+'Neon Arcade':['#251d36','#38234d','#27213c','#140e23','#e7f9ff','#73578e','#100b1b','#bb79bf','#52efd2','#112e30','#affff0'],
+'Cream & Cobalt':['#c4c6bf','#f2e8cf','#e7dfcc','#777c8d','#20365d','#667caa','#424d70','#fff8e4','#315fca','#ffffff','#193d9c'],
+'Crimson & Charcoal':['#30232b','#4b2c38','#30262e','#1a141a','#ffe6e8','#80505d','#130e14','#b76f79','#ec5c72','#290b16','#ffc3cf'],
+'Emerald & Platinum':['#203c37','#34534d','#2a4642','#102c29','#e4f6ee','#698b82','#101d1d','#9ebdb1','#bce6d4','#133c2c','#eafff6'],
+'Kawaii Pink':['#d89bb9','#ffe2f0','#f6c9df','#a55e90','#58294e','#ab6597','#80466e','#fff1fb','#e756aa','#fff7fd','#8f2371']
+};
+const brutalPalettes={
+'Cream & Cobalt':['#e9dfc8','#fff2d3','#fff9e9','#a8b5d1','#182e59','#182e59','#223d90','#ffffff','#315de4','#ffffff','#1c3292'],
+'Midnight Violet':['#3b3155','#655480','#342b4c','#211830','#f9edff','#170f29','#10091c','#bda4e1','#e0b9ff','#251335','#f4dcff'],
+'Graphite & Electric Blue':['#313c4c','#53647a','#3b485a','#172534','#eff6ff','#0c182b','#101a2b','#91afd0','#64caff','#071e34','#b7f1ff'],
+'Obsidian & Gold':['#352d23','#e4b85e','#f0d39b','#655339','#281d11','#261b0c','#0f0c08','#fff2bc','#f9b72f','#281a08','#6f4508'],
+'Vintage Console':['#9e9aa7','#e2dce2','#f4edf1','#878096','#342a42','#342a42','#6b547a','#fff9ff','#9e7dc7','#241633','#4b2d6a'],
+'Neon Arcade':['#3c2857','#ff82c7','#ffe1f3','#1e2545','#2a143d','#24112e','#140c25','#ffffff','#7df7d0','#122a2e','#40105d'],
+'Crimson & Charcoal':['#4b3337','#f47a81','#f4d6ce','#69434b','#301c24','#29161c','#1c1015','#fff0dc','#af253c','#fff0e7','#6d1430'],
+'Emerald & Platinum':['#528079','#cce4d8','#e4efe7','#567c78','#153e36','#153a35','#173f36','#ffffff','#b1ed94','#183a25','#185e43'],
+'Kawaii Pink':['#f4a8ca','#ffcee7','#fff1f8','#d994bd','#592343','#592343','#9d4c80','#ffffff','#ff7fbe','#4b1436','#8d235f']
+};
+const samples=[
+{file:'Screenshot-03dd5653-17ad-4a6a-97c8-9b1cced78e16-1.png',kind:0},
+{file:'Screenshot-8b32c4-collection.png',kind:1},
+{file:'Screenshot-7af114-landscape.png',kind:2}];
+function shot(kind){
+let content='';
+if(kind===0){content='<rect width="600" height="420" fill="#fff"/><rect x="54" y="14" width="410" height="43" rx="22" fill="#fff" stroke="#d5d9df"/><text x="75" y="41" font-size="16" fill="#4285f4" font-weight="bold">G</text><text x="102" y="40" font-size="12" fill="#333">wekjrbqkjwtbkqbwtk</text><text x="67" y="83" font-size="12" fill="#737782">AI Mode    All    Shopping    Images    Videos    News    Forums</text><path d="M0 96H600" stroke="#ddd"/><text x="54" y="127" font-size="15" fill="#4285f4">✦</text><text x="74" y="127" font-size="13">AI Overview</text><text x="54" y="160" font-size="13">It looks like your keyboard might have taken over there!</text><text x="54" y="190" font-size="13">Whenever you’re ready, just let me know what you’d like to talk</text><text x="54" y="207" font-size="13">about or need help with.</text><text x="54" y="238" font-size="13">Could you share what you’re working on or what question</text><text x="54" y="255" font-size="13">you have so I can help you get started?</text><text x="54" y="289" font-size="10" fill="#737782">Try without personalization</text><rect x="54" y="330" width="465" height="67" rx="22" stroke="#d7d9e0" fill="#fff"/><text x="70" y="352" font-size="13" fill="#777">Ask anything</text><text x="72" y="382" font-size="20">+</text>'}
+else if(kind===1){content='<rect width="600" height="420" fill="#e9edf1"/><rect width="600" height="52" fill="#fcfcfd"/><text x="25" y="33" font-size="19" font-weight="bold" fill="#2b3442">Collection</text>'+Array.from({length:6},(_,i)=>'<rect x="'+(25+i%3*187)+'" y="'+(80+Math.floor(i/3)*158)+'" width="165" height="135" rx="5" fill="'+['#a6bfd3','#c6b6cb','#d3a892','#9bb6aa','#b6aeca','#d4c5a4'][i]+'"/>').join('')}
+else{content='<rect width="600" height="420" fill="#bad2df"/><circle cx="450" cy="105" r="49" fill="#fff0c4"/><path d="M0 315L155 115 285 270 390 170 600 340V420H0Z" fill="#697e97"/><path d="M0 350L190 220 310 340 480 235 600 305V420H0Z" fill="#40566f"/><path d="M0 365Q220 310 600 375V420H0Z" fill="#88a9b1"/>'}
+return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" font-family="Arial,sans-serif">'+content+'</svg>');
+}
+const stage=document.querySelector('#stage');
+function mount(type,title,palettes){
+const el=document.querySelector('#experiment').content.firstElementChild.cloneNode(true);el.classList.add(type);el.dataset.type=type;el.querySelector('h2').textContent=title;
+const select=el.querySelector('select'), modal=el.querySelector('.modal'), shade=el.querySelector('.shade'), reopen=el.querySelector('.reopen'), prev=el.querySelector('.previous'), next=el.querySelector('.next'), immerse=el.querySelector('.immersion'), close=el.querySelector('.close');
+let index=0,expanded=false;
+for(const name of Object.keys(palettes))select.add(new Option(name,name));
+function palette(){const values=palettes[select.value];keys.forEach((k,i)=>el.style.setProperty('--'+k,values[i]));el.querySelector('.swatches').replaceChildren(...[0,2,4,5,6,8].map(i=>{const s=document.createElement('span');s.style.background=values[i];return s}))}
+function render(){const sample=samples[index];el.querySelector('.filename').textContent=sample.file;const img=el.querySelector('.shot');img.src=shot(sample.kind);img.alt='Synthetic screenshot '+(index+1)+' of '+samples.length;prev.disabled=index===0;next.disabled=index===samples.length-1;modal.classList.toggle('immersed',expanded);immerse.textContent=expanded?'Exit Immersive View':'Immersive View';immerse.setAttribute('aria-expanded',String(expanded))}
+function move(delta){index=Math.max(0,Math.min(samples.length-1,index+delta));render()}
+select.addEventListener('change',palette);prev.onclick=()=>move(-1);next.onclick=()=>move(1);immerse.onclick=()=>{expanded=!expanded;render()};close.onclick=()=>{expanded=false;render();modal.hidden=true;shade.hidden=true;reopen.hidden=false;reopen.focus()};reopen.onclick=()=>{modal.hidden=false;shade.hidden=false;reopen.hidden=true;modal.focus()};modal.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();move(-1)}else if(e.key==='ArrowRight'){e.preventDefault();move(1)}else if(e.key==='Escape'){e.preventDefault();if(expanded){expanded=false;render()}else close.click()}});
+palette();render();stage.append(el);
+}
+mount('arcade','A / Modern 16-Bit Arcade',arcadePalettes);
+mount('brutal','B / Retro Brutalism',brutalPalettes);
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));stage.querySelectorAll('.experiment').forEach(x=>x.hidden=b.dataset.mode!=='both'&&x.dataset.type!==b.dataset.mode)});
+const slider=document.querySelector('#width');function resize(){stage.style.setProperty('--panel-width',slider.value+'px');document.querySelector('#widthout').textContent=slider.value+' px'}slider.addEventListener('input',resize);resize();
+</script></body></html>
