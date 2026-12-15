@@ -27,3 +27,6 @@ Bottom section: select a notification type and optionally a provider. Provider i
 
 ### Artwork placement
 The Cluddy picker is at the top of the notification controls, uses the same workshop catalog and owner labels, supports original/outline filtering and search, and selects the artwork automatically when replaced. Dashed amber guides identify the image box even when another element is selected. The X/Y fields are CSS offsets from the renderer's original placement; width/height are CSS dimensions, with an optional aspect-ratio lock. Actual card-relative bounds are shown separately, including transparent padding. Placement remains a local visual draft, included in existing element edits and JSON exports. Plain notifications can receive a lab-only added artwork element where an HTML surface exists.
+
+### Independent artwork and copy layout repair
+Neutral and Mini success templates reserve a fixed text area while the mascot is independently positioned, so changing or resizing an image does not reflow the text. Legacy child-index edits are rebound by element identity only when unambiguous; unresolved edits are kept in JSON and a local backup is retained when possible. Reset text position clears only text geometry on these layouts, preserving copy and styling. Historical renderer geometry remains unchanged.
