@@ -24,3 +24,6 @@ Bottom section: select a notification type and optionally a provider. Provider i
 
 ### Mini ReDown success proposal
 `Success · Mini ReDown (new style)` is an additive design fixture, not a Base V4 historical variant. It uses the Shelf's paper (#fffdf6), ink (#202329), pale success green (#e1f1e3), success ink (#145839), and periwinkle (#c9d7ff), with a hard offset shadow, a small check, and replaceable Cluddy art. Provider is initially unassigned; assigning a provider reveals a separate pill without changing the underlying layout. The element editor and JSON export retain the new proposal identity; no real save behavior changes.
+
+### Artwork placement
+The Cluddy picker is at the top of the notification controls, uses the same workshop catalog and owner labels, supports original/outline filtering and search, and selects the artwork automatically when replaced. Dashed amber guides identify the image box even when another element is selected. The X/Y fields are CSS offsets from the renderer's original placement; width/height are CSS dimensions, with an optional aspect-ratio lock. Actual card-relative bounds are shown separately, including transparent padding. Placement remains a local visual draft, included in existing element edits and JSON exports. Plain notifications can receive a lab-only added artwork element where an HTML surface exists.

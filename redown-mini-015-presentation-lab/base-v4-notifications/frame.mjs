@@ -16,7 +16,28 @@ const dismiss=()=>{action.hidden=footer.hidden=true;status.textContent='Dismisse
 footer.querySelector('button').onclick=dismiss;
 const replace=params.get('asset');
 const editing=params.has('edit');
-function substitute(){if(!replace||!/^redown-cluddy-outline-lab\/(originals|outlines)\/[^/]+\.(png|webp|jpe?g)$/i.test(replace))return;const url=new URL('../../'+replace.split('/').map(encodeURIComponent).join('/'),location.href).href;const roots=[document,...Array.from(document.querySelectorAll('[data-notification-sample]')).map(x=>x.shadowRoot).filter(Boolean)];let found=0;for(const root of roots){for(const img of root.querySelectorAll('img,svg image')){const current=img.getAttribute('src')||img.getAttribute('href')||'';if(current.split('/').pop()!==d.asset)continue;if(img.localName==='image')img.setAttribute('href',url);else{img.src=url;img.classList.add('is-loaded');}found++;}}if(!found)status.textContent='Candidate not substituted — original mascot element not found.';}
+function substitute(){
+ const requested=replace&&/^redown-cluddy-outline-lab\/(originals|outlines)\/[^/]+\.(png|webp|jpe?g)$/i.test(replace);
+ const url=requested?new URL('../../'+replace.split('/').map(encodeURIComponent).join('/'),location.href).href:null;
+ const roots=[document,...Array.from(document.querySelectorAll('*')).map(x=>x.shadowRoot).filter(Boolean)];
+ const basename=s=>{try{return decodeURIComponent(new URL(s,location.href).pathname.split('/').pop())}catch{return ''}};
+ let found=0;
+ for(const root of roots)for(const img of root.querySelectorAll('img,svg image')){
+ const current=img.getAttribute('src')||img.getAttribute('href')||img.getAttributeNS('http://www.w3.org/1999/xlink','href')||'';
+ if(!d.asset||basename(current)!==d.asset)continue;
+ img.setAttribute('data-lab-mascot','');found++;
+ if(!url)continue;
+ if(img.localName==='image'){img.setAttribute('href',url);if(img.hasAttributeNS('http://www.w3.org/1999/xlink','href'))img.setAttributeNS('http://www.w3.org/1999/xlink','xlink:href',url);}
+ else{img.src=url;img.classList.add('is-loaded');}
+ }
+ if(!found&&url){
+ let surface=null;
+ for(const r of roots.slice(1)){surface=r.querySelector('.notice,.screen')||[...r.children].find(x=>!['style','link'].includes(x.localName));if(surface)break}
+ surface??=Array.from(document.querySelectorAll('.notice,#true-remote-welcome,[data-notification-sample],#action-feedback,#footer-notice')).find(x=>!x.hidden&&x.getBoundingClientRect().width>1);
+ if(surface&&surface.namespaceURI==='http://www.w3.org/1999/xhtml'){const img=document.createElement('img');img.dataset.labMascot='';img.alt='Cluddy artwork';img.src=url;img.style.cssText='display:block;position:absolute;left:10px;top:10px;width:80px;height:80px;object-fit:contain;z-index:2;';surface.append(img);found++;}
+ }
+ if(!found&&url)status.textContent='Candidate artwork could not be placed in this renderer.';
+}
 async function show(){if(!d)throw Error('Unknown historical notification');let painted=true;switch(d.family){
 case 'mini-success':renderMiniSuccess({provider:d.provider,editing,onDismiss:()=>{status.textContent='Dismissed. Replay in workshop.';}});break;
 case 'plain':{const surface=d.footer?footer:action,text=d.footer?ft:at;surface.hidden=false;text.textContent=d.message;surface.classList.toggle('notice-error',!!d.error);surface.classList.toggle('explorer-mini-toast',!!d.explorer);break;}
