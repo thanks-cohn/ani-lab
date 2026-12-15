@@ -61,3 +61,7 @@ The shared Cluddy alternatives use locally bundled Google Fonts: Mansalva Regula
 
 ### Finger Paint and an additional handwritten option
 The shared Cluddy header now uses Finger Paint Regular for the ReDown title. The provider section heading reads All Your Providers. The Settings typography control is now a three-option dropdown: Standard, Reenie Beanie (existing handwritten value), and Just Me Again Down Here (new default for newly seeded alternatives). Existing explicit font preferences are retained on import and reload. The chosen description font is exported in headerAppearance.providerDescriptionFont and applies only to the provider description text. The two new fonts are bundled with their upstream OFL licenses and verified Git blob identities. Mansalva remains in the workshop font library. No production code is modified. Browser rendering and Pages deployment still require verification.
+
+
+### Foreground typography control
+The Providers workshop now places the three-choice description-font selector immediately below the module heading, above workspace size controls and the live preview. The selector and Settings control use the same preference mutation and readback; changes update the active Cluddy Providers variant immediately and persist/export normally. If a baseline draft is selected, a visible Use Cluddy design button enables the selector without mutating that draft.
