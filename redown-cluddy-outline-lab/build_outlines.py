@@ -55,3 +55,7 @@ for src in sorted((root/"originals").iterdir()):
     manifest.append({"id":src.stem,"name":src.name,"original":"originals/"+src.name,"outline":"outlines/"+target.name,"category":categories.get(src.name,"unclassified"),"reviewed":False})
 (root/"manifest.json").write_text(json.dumps(manifest,indent=2)+"\n")
 print(f"Generated {len(manifest)} outline masks")
+
+# Regenerate the workshop's deployed asset index from the completed library.
+import runpy
+runpy.run_path(str(root.parent / 'redown-mini-015-presentation-lab' / 'build_workshop_catalog.py'), run_name='__main__')
