@@ -49,3 +49,7 @@ The Cluddy day/night proposal normalizes both assets to the same 256×256 transp
 
 ### Shared header and minimal footer
 All four independent previews (Providers, History, Settings, Screenshots) now offer the Cluddy · Sun & Moon alternative, selected by default where no previous variant selection is saved. Each alternative has its own theme preference, retained in its JSON data. All workshop previews use the shared minimal footer: Tinker & Co on the left, the bare version number on the right. Original stored design edits and protected source-reference files are not overwritten. Provider logos and coming-soon removal remain scoped to the Providers alternative. Existing selected variants are respected. Browser and deployed Pages verification remain separate from source publication.
+
+
+### Header startup: no stale icon flash
+The initial HTML reserves the mascot slot without assigning the legacy download icon as an image source. Embedded previews wait for the parent workshop's selected design; only an explicit baseline selection loads the old artwork. The Cluddy alternative waits for normalized images before displaying the selected decoded asset, and revision checks prevent superseded image decodes from revealing stale artwork during rapid theme/variant changes. If normalization fails, the selected original/outline asset is used instead (not the old icon). Failed image loads leave the reserved slot empty. Standalone Shelf previews retain their baseline behavior. Source publication does not substitute for a live browser repaint test.

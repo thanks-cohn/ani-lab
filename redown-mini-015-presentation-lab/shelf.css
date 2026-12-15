@@ -16,7 +16,7 @@ button:disabled { cursor:default; opacity:.56 }
 :focus-visible { outline:3px solid #315de4; outline-offset:2px }
 [hidden] { display:none!important }
 .rail { display:flex; align-items:center; gap:11px; border-bottom:2px solid; padding:9px 13px }
-.brand-art { width:clamp(48px,19vw,70px); height:auto; object-fit:contain; flex:none }
+.brand-art { width:clamp(48px,19vw,70px); height:70px; object-fit:contain; flex:none }
 .rail small { display:block; font-size:.61rem; font-weight:800; color:var(--quiet); letter-spacing:.11em; margin-top:3px }
 .tabs { display:grid; grid-template-columns:1fr .83fr 1.24fr .9fr; gap:6px; padding:12px 9px 6px }
 .tabs button { font-size:.73rem; padding:7px 2px }
