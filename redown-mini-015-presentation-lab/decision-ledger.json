@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "decisions": [
+    {
+      "id": "PRES-001",
+      "module": "providers",
+      "status": "superseded",
+      "decision": "Remove supplemental text from provider cards and communicate exclusively through notifications.",
+      "supersededBy": "PRES-002"
+    },
+    {
+      "id": "PRES-002",
+      "module": "providers",
+      "status": "owner-approved",
+      "decision": "Keep meaningful provider-card status text and machine-readable feedback. Improve presentation rather than hiding it.",
+      "constraints": [
+        "Retain provider identity, status, action, supplemental account/folder readiness and recovery information.",
+        "Preserve stable accessibility labels, status semantics and automation anchors.",
+        "Keep text legible, aligned and contained without overlap or unnecessary layout movement; wrap longer messages instead of clipping them.",
+        "Notifications complement persistent status rather than replacing it.",
+        "Do not change provider logic or invent successful states."
+      ],
+      "implementation": "Existing text retained. Exact typography, spacing and state-specific treatment remain open for owner visual approval."
+    }
+  ]
+}
