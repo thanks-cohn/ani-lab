@@ -1,0 +1,471 @@
+{
+  "schemaVersion": 1,
+  "sourceRepository": "thanks-cohn/ani-lab",
+  "sourceRevision": "f9cbbcdd18a965ca255ede9c3fd8966951f5b329",
+  "assets": [
+    {
+      "id": "originals/08c02edb-f1b7-4f23-b020-9d6b7ffe2074.png",
+      "name": "08c02edb-f1b7-4f23-b020-9d6b7ffe2074",
+      "variant": "originals",
+      "path": "redown-cluddy-outline-lab/originals/08c02edb-f1b7-4f23-b020-9d6b7ffe2074.png",
+      "blob": "5f00c464b4d17ef53100f980dae60df8dce6c9cf",
+      "bytes": 1767412
+    },
+    {
+      "id": "originals/09692cdf-3990-4dd8-902b-d0fb4dd0af20.png",
+      "name": "09692cdf-3990-4dd8-902b-d0fb4dd0af20",
+      "variant": "originals",
+      "path": "redown-cluddy-outline-lab/originals/09692cdf-3990-4dd8-902b-d0fb4dd0af20.png",
+      "blob": "a0cf690946964e84663a0553037a60100f1f3bfe",
+      "bytes": 1918152
+    },
+    {
+      "id": "originals/0a3a5f16-42f6-4b46-90eb-be5dc979c0b7.png",
+      "name": "0a3a5f16-42f6-4b46-90eb-be5dc979c0b7",
+      "variant": "originals",
+      "path": "redown-cluddy-outline-lab/originals/0a3a5f16-42f6-4b46-90eb-be5dc979c0b7.png",
+      "blob": "7aa4e3ca4e54dd45a3cebd046e71617778382dc6",
+      "bytes": 1646422
+    },
+    {
+      "id": "originals/30c7ff4d-12ef-4306-9f5e-7b876a83f08c.png",
+      "name": "30c7ff4d-12ef-4306-9f5e-7b876a83f08c",
+      "variant": "originals",
+      "path": "redown-cluddy-outline-lab/originals/30c7ff4d-12ef-4306-9f5e-7b876a83f08c.png",
+      "blob": "7df7b29abe51d38848cd22e51b2f8b84f2e47683",
+      "bytes": 1950129
+    },
+    {
+      "id": "originals/47631d46-2b5f-481b-94fe-27b6dce855ed.png",
+      "name": "47631d46-2b5f-481b-94fe-27b6dce855ed",
+      "variant": "originals",
+      "path": "redown-cluddy-outline-lab/originals/47631d46-2b5f-481b-94fe-27b6dce855ed.png",
+      "blob": "1e186f7c2130d73af4f76c9bce2a1eb0ad5851ed",
+      "bytes": 1532687
+    },
+    {
+      "id": "originals/57a9642e-72af-4ca9-a010-618feb8d4000.png",
+      "name": "57a9642e-72af-4ca9-a010-618feb8d4000",
+      "variant": "originals",
+      "path": "redown-cluddy-outline-lab/originals/57a9642e-72af-4ca9-a010-618feb8d4000.png",
+      "blob": "c1cf59e58ff37debccdd19975ee70d7a8d4e3d90",
+      "bytes": 2034138
+    },
+    {
+      "id": "originals/64262719-5116-443f-b529-c309855cc9e0.png",
+      "name": "64262719-5116-443f-b529-c309855cc9e0",
+      "variant": "originals",
+      "path": "redown-cluddy-outline-lab/originals/64262719-5116-443f-b529-c309855cc9e0.png",
+      "blob": "4e3ece8dbaace1ea1daef22b6e37db1833db6a66",
+      "bytes": 1780113
+    },
+    {
+      "id": "originals/70b10886-240a-49dc-a2be-1970b0d09936.png",
+      "name": "70b10886-240a-49dc-a2be-1970b0d09936",
+      "variant": "originals",
+      "path": "redown-cluddy-outline-lab/originals/70b10886-240a-49dc-a2be-1970b0d09936.png",
+      "blob": "f8337d8cfefcc1308f61d3d521ddc8603979899e",
+      "bytes": 1529665
+    },
+    {
+      "id": "originals/8cce9728-548a-4541-b57f-d3c34457e3e1.png",
+      "name": "8cce9728-548a-4541-b57f-d3c34457e3e1",
+      "variant": "originals",
+      "path": "redown-cluddy-outline-lab/originals/8cce9728-548a-4541-b57f-d3c34457e3e1.png",
+      "blob": "02c87271eeffafbbcfaadafc2feb9850eaca5927",
+      "bytes": 1864218
+    },
+    {
+      "id": "originals/994c9229-de35-493c-8382-d9e86b7020ac.png",
+      "name": "994c9229-de35-493c-8382-d9e86b7020ac",
+      "variant": "originals",
+      "path": "redown-cluddy-outline-lab/originals/994c9229-de35-493c-8382-d9e86b7020ac.png",
+      "blob": "a90e5aba07bf53cd434d1c55dd3f41a932212b1b",
+      "bytes": 1831477
+    },
+    {
+      "id": "originals/a72bfbf1-0cd1-41e8-acd8-7093d135a142.png",
+      "name": "a72bfbf1-0cd1-41e8-acd8-7093d135a142",
+      "variant": "originals",
+      "path": "redown-cluddy-outline-lab/originals/a72bfbf1-0cd1-41e8-acd8-7093d135a142.png",
+      "blob": "fca69f8c7be833905c2c1e44536a78b9bca9bfe6",
+      "bytes": 1832858
+    },
+    {
+      "id": "originals/ac6b1290-2c83-4633-ba3f-4b462eb63f50.png",
+      "name": "ac6b1290-2c83-4633-ba3f-4b462eb63f50",
+      "variant": "originals",
+      "path": "redown-cluddy-outline-lab/originals/ac6b1290-2c83-4633-ba3f-4b462eb63f50.png",
+      "blob": "5464349646e73d925ef598c13d4b93d1b6f63f87",
+      "bytes": 1619718
+    },
+    {
+      "id": "originals/bacd7b22-8b1d-4fbd-8857-8b05b5ab5512.png",
+      "name": "bacd7b22-8b1d-4fbd-8857-8b05b5ab5512",
+      "variant": "originals",
+      "path": "redown-cluddy-outline-lab/originals/bacd7b22-8b1d-4fbd-8857-8b05b5ab5512.png",
+      "blob": "ad7cb6b29ee887f3b6042c074a3f09a1994895f6",
+      "bytes": 1789748
+    },
+    {
+      "id": "originals/cee81197-334d-4c7e-b3cb-323d7a67bb72.png",
+      "name": "cee81197-334d-4c7e-b3cb-323d7a67bb72",
+      "variant": "originals",
+      "path": "redown-cluddy-outline-lab/originals/cee81197-334d-4c7e-b3cb-323d7a67bb72.png",
+      "blob": "f176bc5454d8c2a809daaee598d65a21c38ef12c",
+      "bytes": 1667332
+    },
+    {
+      "id": "originals/cloudy-chibi.png",
+      "name": "cloudy-chibi",
+      "variant": "originals",
+      "path": "redown-cluddy-outline-lab/originals/cloudy-chibi.png",
+      "blob": "0f44b740ebb498b70d54d85ce62c542ae17cc1f2",
+      "bytes": 2047672
+    },
+    {
+      "id": "originals/cloudy-really (1).png",
+      "name": "cloudy-really (1)",
+      "variant": "originals",
+      "path": "redown-cluddy-outline-lab/originals/cloudy-really (1).png",
+      "blob": "254831e76952fb797447eb68d7ac844d3814876e",
+      "bytes": 1964462
+    },
+    {
+      "id": "originals/cute.png",
+      "name": "cute",
+      "variant": "originals",
+      "path": "redown-cluddy-outline-lab/originals/cute.png",
+      "blob": "503ecf662f1bdad9bc376b653eec35ddf42a25b1",
+      "bytes": 2188328
+    },
+    {
+      "id": "originals/d77ce24d-d003-41d1-9817-69733c75414d.png",
+      "name": "d77ce24d-d003-41d1-9817-69733c75414d",
+      "variant": "originals",
+      "path": "redown-cluddy-outline-lab/originals/d77ce24d-d003-41d1-9817-69733c75414d.png",
+      "blob": "f4f60a191929344b8450b951dc7c3fca00f2e19a",
+      "bytes": 1917613
+    },
+    {
+      "id": "originals/dropbox.png",
+      "name": "dropbox",
+      "variant": "originals",
+      "path": "redown-cluddy-outline-lab/originals/dropbox.png",
+      "blob": "416d7990806b3231095cff7176752e5fcc406ec1",
+      "bytes": 1469639
+    },
+    {
+      "id": "originals/dumbface.png",
+      "name": "dumbface",
+      "variant": "originals",
+      "path": "redown-cluddy-outline-lab/originals/dumbface.png",
+      "blob": "f40f20a9170a1415b4566e8fa53d093ca5dfe659",
+      "bytes": 1650842
+    },
+    {
+      "id": "originals/e449f267-932f-4d7f-b54d-ec28b7637ec4.png",
+      "name": "e449f267-932f-4d7f-b54d-ec28b7637ec4",
+      "variant": "originals",
+      "path": "redown-cluddy-outline-lab/originals/e449f267-932f-4d7f-b54d-ec28b7637ec4.png",
+      "blob": "b43f55c586c692c139882fc7c0048cc903d9b8c1",
+      "bytes": 1866310
+    },
+    {
+      "id": "originals/e572bf76-1d49-4b25-89ac-36d88805d8c5.png",
+      "name": "e572bf76-1d49-4b25-89ac-36d88805d8c5",
+      "variant": "originals",
+      "path": "redown-cluddy-outline-lab/originals/e572bf76-1d49-4b25-89ac-36d88805d8c5.png",
+      "blob": "685758578a6fcf403053d82e169a379ee289ecc2",
+      "bytes": 2163236
+    },
+    {
+      "id": "originals/ef0af1cc-6b8c-4dae-a48a-845864382451.png",
+      "name": "ef0af1cc-6b8c-4dae-a48a-845864382451",
+      "variant": "originals",
+      "path": "redown-cluddy-outline-lab/originals/ef0af1cc-6b8c-4dae-a48a-845864382451.png",
+      "blob": "7e750d18fda8f790b95ea13e4ced7094cd50c3e1",
+      "bytes": 1727165
+    },
+    {
+      "id": "originals/efe1f713-48fb-411d-b5d6-f0bbdeea3fc5.png",
+      "name": "efe1f713-48fb-411d-b5d6-f0bbdeea3fc5",
+      "variant": "originals",
+      "path": "redown-cluddy-outline-lab/originals/efe1f713-48fb-411d-b5d6-f0bbdeea3fc5.png",
+      "blob": "d91fd06ac0157f7bc27d500a2e566fe78994e696",
+      "bytes": 1508071
+    },
+    {
+      "id": "originals/fc100c41-aa9d-44ae-bbb7-e68d04efe55b.png",
+      "name": "fc100c41-aa9d-44ae-bbb7-e68d04efe55b",
+      "variant": "originals",
+      "path": "redown-cluddy-outline-lab/originals/fc100c41-aa9d-44ae-bbb7-e68d04efe55b.png",
+      "blob": "8ab6ec721436d09a366fd55e46d85f4db2485fcd",
+      "bytes": 2158082
+    },
+    {
+      "id": "originals/fc84912d-defa-4672-b7dd-95e5e5cd81a5.png",
+      "name": "fc84912d-defa-4672-b7dd-95e5e5cd81a5",
+      "variant": "originals",
+      "path": "redown-cluddy-outline-lab/originals/fc84912d-defa-4672-b7dd-95e5e5cd81a5.png",
+      "blob": "8a373cfe88539f39d079c062dba7c3be8fc45b8a",
+      "bytes": 1710976
+    },
+    {
+      "id": "originals/new-welcome.png",
+      "name": "new-welcome",
+      "variant": "originals",
+      "path": "redown-cluddy-outline-lab/originals/new-welcome.png",
+      "blob": "32f43dfd51583be00988451f6aa5047489e7dd04",
+      "bytes": 1648604
+    },
+    {
+      "id": "originals/welcome-mascot.png",
+      "name": "welcome-mascot",
+      "variant": "originals",
+      "path": "redown-cluddy-outline-lab/originals/welcome-mascot.png",
+      "blob": "ec565c6fc7ea3c150adc34856658c445d7f49c4e",
+      "bytes": 1788418
+    },
+    {
+      "id": "originals/wow.png",
+      "name": "wow",
+      "variant": "originals",
+      "path": "redown-cluddy-outline-lab/originals/wow.png",
+      "blob": "3fd16d022cbdde68eb1270564bb9d4bc92aad827",
+      "bytes": 1707086
+    },
+    {
+      "id": "outlines/08c02edb-f1b7-4f23-b020-9d6b7ffe2074.png",
+      "name": "08c02edb-f1b7-4f23-b020-9d6b7ffe2074",
+      "variant": "outlines",
+      "path": "redown-cluddy-outline-lab/outlines/08c02edb-f1b7-4f23-b020-9d6b7ffe2074.png",
+      "blob": "25a58aa46f4f01cd5c76dfa6c4937352a09d5119",
+      "bytes": 36707
+    },
+    {
+      "id": "outlines/09692cdf-3990-4dd8-902b-d0fb4dd0af20.png",
+      "name": "09692cdf-3990-4dd8-902b-d0fb4dd0af20",
+      "variant": "outlines",
+      "path": "redown-cluddy-outline-lab/outlines/09692cdf-3990-4dd8-902b-d0fb4dd0af20.png",
+      "blob": "f419e1593933b88273a105035460a2b4d9a4dcc4",
+      "bytes": 24515
+    },
+    {
+      "id": "outlines/0a3a5f16-42f6-4b46-90eb-be5dc979c0b7.png",
+      "name": "0a3a5f16-42f6-4b46-90eb-be5dc979c0b7",
+      "variant": "outlines",
+      "path": "redown-cluddy-outline-lab/outlines/0a3a5f16-42f6-4b46-90eb-be5dc979c0b7.png",
+      "blob": "789fc7280f51e80f8cad0f452ed22c16faee7cc4",
+      "bytes": 44797
+    },
+    {
+      "id": "outlines/30c7ff4d-12ef-4306-9f5e-7b876a83f08c.png",
+      "name": "30c7ff4d-12ef-4306-9f5e-7b876a83f08c",
+      "variant": "outlines",
+      "path": "redown-cluddy-outline-lab/outlines/30c7ff4d-12ef-4306-9f5e-7b876a83f08c.png",
+      "blob": "a5d8a0c12275f2b66dd01bbf4f7bc889a6cad73d",
+      "bytes": 52530
+    },
+    {
+      "id": "outlines/47631d46-2b5f-481b-94fe-27b6dce855ed.png",
+      "name": "47631d46-2b5f-481b-94fe-27b6dce855ed",
+      "variant": "outlines",
+      "path": "redown-cluddy-outline-lab/outlines/47631d46-2b5f-481b-94fe-27b6dce855ed.png",
+      "blob": "46d880e1362c5b04f36acfbca7acb8c9e6e27c43",
+      "bytes": 41482
+    },
+    {
+      "id": "outlines/57a9642e-72af-4ca9-a010-618feb8d4000.png",
+      "name": "57a9642e-72af-4ca9-a010-618feb8d4000",
+      "variant": "outlines",
+      "path": "redown-cluddy-outline-lab/outlines/57a9642e-72af-4ca9-a010-618feb8d4000.png",
+      "blob": "7171d8e5f2eef01911b29b36b659aec3220591db",
+      "bytes": 29471
+    },
+    {
+      "id": "outlines/64262719-5116-443f-b529-c309855cc9e0.png",
+      "name": "64262719-5116-443f-b529-c309855cc9e0",
+      "variant": "outlines",
+      "path": "redown-cluddy-outline-lab/outlines/64262719-5116-443f-b529-c309855cc9e0.png",
+      "blob": "59c57b86a8d8a4166c929d47429219ad82b732b1",
+      "bytes": 44484
+    },
+    {
+      "id": "outlines/70b10886-240a-49dc-a2be-1970b0d09936.png",
+      "name": "70b10886-240a-49dc-a2be-1970b0d09936",
+      "variant": "outlines",
+      "path": "redown-cluddy-outline-lab/outlines/70b10886-240a-49dc-a2be-1970b0d09936.png",
+      "blob": "a80561d97c8fc30d39ea02515e2ab4fa79e6997f",
+      "bytes": 36026
+    },
+    {
+      "id": "outlines/8cce9728-548a-4541-b57f-d3c34457e3e1.png",
+      "name": "8cce9728-548a-4541-b57f-d3c34457e3e1",
+      "variant": "outlines",
+      "path": "redown-cluddy-outline-lab/outlines/8cce9728-548a-4541-b57f-d3c34457e3e1.png",
+      "blob": "7cdd7b47e631a66fcf9b24b08b66bf9526b12e9d",
+      "bytes": 58999
+    },
+    {
+      "id": "outlines/994c9229-de35-493c-8382-d9e86b7020ac.png",
+      "name": "994c9229-de35-493c-8382-d9e86b7020ac",
+      "variant": "outlines",
+      "path": "redown-cluddy-outline-lab/outlines/994c9229-de35-493c-8382-d9e86b7020ac.png",
+      "blob": "134ff67f4571151e6b5a4fce22ae92d411d67a35",
+      "bytes": 42492
+    },
+    {
+      "id": "outlines/a72bfbf1-0cd1-41e8-acd8-7093d135a142.png",
+      "name": "a72bfbf1-0cd1-41e8-acd8-7093d135a142",
+      "variant": "outlines",
+      "path": "redown-cluddy-outline-lab/outlines/a72bfbf1-0cd1-41e8-acd8-7093d135a142.png",
+      "blob": "222ae3a413c6d4311fb5065ed0656d178fd93d48",
+      "bytes": 50328
+    },
+    {
+      "id": "outlines/ac6b1290-2c83-4633-ba3f-4b462eb63f50.png",
+      "name": "ac6b1290-2c83-4633-ba3f-4b462eb63f50",
+      "variant": "outlines",
+      "path": "redown-cluddy-outline-lab/outlines/ac6b1290-2c83-4633-ba3f-4b462eb63f50.png",
+      "blob": "a726c8144ba61835f15ae14f285103fb0d98486e",
+      "bytes": 46080
+    },
+    {
+      "id": "outlines/bacd7b22-8b1d-4fbd-8857-8b05b5ab5512.png",
+      "name": "bacd7b22-8b1d-4fbd-8857-8b05b5ab5512",
+      "variant": "outlines",
+      "path": "redown-cluddy-outline-lab/outlines/bacd7b22-8b1d-4fbd-8857-8b05b5ab5512.png",
+      "blob": "dd3cee509ba0a174324e7148ff5e6646bb2bb9ec",
+      "bytes": 21810
+    },
+    {
+      "id": "outlines/cee81197-334d-4c7e-b3cb-323d7a67bb72.png",
+      "name": "cee81197-334d-4c7e-b3cb-323d7a67bb72",
+      "variant": "outlines",
+      "path": "redown-cluddy-outline-lab/outlines/cee81197-334d-4c7e-b3cb-323d7a67bb72.png",
+      "blob": "60fc039542550c13be41429395184e49e5d58429",
+      "bytes": 43282
+    },
+    {
+      "id": "outlines/cloudy-chibi.png",
+      "name": "cloudy-chibi",
+      "variant": "outlines",
+      "path": "redown-cluddy-outline-lab/outlines/cloudy-chibi.png",
+      "blob": "a5a17302e1465455bf55245625c54c82f26a33e2",
+      "bytes": 28111
+    },
+    {
+      "id": "outlines/cloudy-really (1).png",
+      "name": "cloudy-really (1)",
+      "variant": "outlines",
+      "path": "redown-cluddy-outline-lab/outlines/cloudy-really (1).png",
+      "blob": "6a1300d82c411488db369574015aa3493fc81a56",
+      "bytes": 26787
+    },
+    {
+      "id": "outlines/cute.png",
+      "name": "cute",
+      "variant": "outlines",
+      "path": "redown-cluddy-outline-lab/outlines/cute.png",
+      "blob": "1c18ca552bf2a583243b2ba1f2407266144066b4",
+      "bytes": 47584
+    },
+    {
+      "id": "outlines/d77ce24d-d003-41d1-9817-69733c75414d.png",
+      "name": "d77ce24d-d003-41d1-9817-69733c75414d",
+      "variant": "outlines",
+      "path": "redown-cluddy-outline-lab/outlines/d77ce24d-d003-41d1-9817-69733c75414d.png",
+      "blob": "9c70fda20fad5b114df0056c84e2124f6971e313",
+      "bytes": 23901
+    },
+    {
+      "id": "outlines/dropbox.png",
+      "name": "dropbox",
+      "variant": "outlines",
+      "path": "redown-cluddy-outline-lab/outlines/dropbox.png",
+      "blob": "38bcf2cf4cc554e5b0dfa0f7ba5b32c1dd1e6f4a",
+      "bytes": 40704
+    },
+    {
+      "id": "outlines/dumbface.png",
+      "name": "dumbface",
+      "variant": "outlines",
+      "path": "redown-cluddy-outline-lab/outlines/dumbface.png",
+      "blob": "8694b51df95e098f96514064f935111ecc254def",
+      "bytes": 37153
+    },
+    {
+      "id": "outlines/e449f267-932f-4d7f-b54d-ec28b7637ec4.png",
+      "name": "e449f267-932f-4d7f-b54d-ec28b7637ec4",
+      "variant": "outlines",
+      "path": "redown-cluddy-outline-lab/outlines/e449f267-932f-4d7f-b54d-ec28b7637ec4.png",
+      "blob": "75e338f8d7d4e247122df35b7c3c217e31659d51",
+      "bytes": 42128
+    },
+    {
+      "id": "outlines/e572bf76-1d49-4b25-89ac-36d88805d8c5.png",
+      "name": "e572bf76-1d49-4b25-89ac-36d88805d8c5",
+      "variant": "outlines",
+      "path": "redown-cluddy-outline-lab/outlines/e572bf76-1d49-4b25-89ac-36d88805d8c5.png",
+      "blob": "d9381151ebc52123f34326bd08bee6cbfcc3768b",
+      "bytes": 51212
+    },
+    {
+      "id": "outlines/ef0af1cc-6b8c-4dae-a48a-845864382451.png",
+      "name": "ef0af1cc-6b8c-4dae-a48a-845864382451",
+      "variant": "outlines",
+      "path": "redown-cluddy-outline-lab/outlines/ef0af1cc-6b8c-4dae-a48a-845864382451.png",
+      "blob": "e2484274212877859a6b4baf90c2aca5b4ed1f75",
+      "bytes": 35632
+    },
+    {
+      "id": "outlines/efe1f713-48fb-411d-b5d6-f0bbdeea3fc5.png",
+      "name": "efe1f713-48fb-411d-b5d6-f0bbdeea3fc5",
+      "variant": "outlines",
+      "path": "redown-cluddy-outline-lab/outlines/efe1f713-48fb-411d-b5d6-f0bbdeea3fc5.png",
+      "blob": "f2b24e304a05e7ae36ad1034c48b247504a4ca72",
+      "bytes": 16746
+    },
+    {
+      "id": "outlines/fc100c41-aa9d-44ae-bbb7-e68d04efe55b.png",
+      "name": "fc100c41-aa9d-44ae-bbb7-e68d04efe55b",
+      "variant": "outlines",
+      "path": "redown-cluddy-outline-lab/outlines/fc100c41-aa9d-44ae-bbb7-e68d04efe55b.png",
+      "blob": "48487cc37d88e5e94a574d396f7c83132c9ff92e",
+      "bytes": 45405
+    },
+    {
+      "id": "outlines/fc84912d-defa-4672-b7dd-95e5e5cd81a5.png",
+      "name": "fc84912d-defa-4672-b7dd-95e5e5cd81a5",
+      "variant": "outlines",
+      "path": "redown-cluddy-outline-lab/outlines/fc84912d-defa-4672-b7dd-95e5e5cd81a5.png",
+      "blob": "00c0c1c5156c3d18a6bd383f70242d6b8e2e4024",
+      "bytes": 38201
+    },
+    {
+      "id": "outlines/new-welcome.png",
+      "name": "new-welcome",
+      "variant": "outlines",
+      "path": "redown-cluddy-outline-lab/outlines/new-welcome.png",
+      "blob": "eb6e9751a172239291f0eb551a5d6208a2c57cb9",
+      "bytes": 24875
+    },
+    {
+      "id": "outlines/welcome-mascot.png",
+      "name": "welcome-mascot",
+      "variant": "outlines",
+      "path": "redown-cluddy-outline-lab/outlines/welcome-mascot.png",
+      "blob": "c2903e3c137dd3ac3ff034c54095f7479c15b4cf",
+      "bytes": 23534
+    },
+    {
+      "id": "outlines/wow.png",
+      "name": "wow",
+      "variant": "outlines",
+      "path": "redown-cluddy-outline-lab/outlines/wow.png",
+      "blob": "de74c97fba2d3c69941e81f256531d0ccbeccf78",
+      "bytes": 43153
+    }
+  ]
+}
