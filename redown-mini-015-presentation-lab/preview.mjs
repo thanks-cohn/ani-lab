@@ -61,7 +61,15 @@ async function showHeaderArt(src){if(!src||requestedArt===src)return;const revis
 const originalSubtitle=headerRail.querySelector('small');
 const comingSoon=document.querySelector('#providers .coming');
 const providerMarks=[['drive-card','google-drive'],['dropbox-card','dropbox'],['onedrive-card','onedrive']].map(([id,name])=>{const box=$(id).querySelector('.logo'),original=box.querySelector('svg'),logo=document.createElement('img');logo.src='provider-logos/'+name+'.svg';logo.alt='';logo.className='lab-provider-mark';logo.hidden=true;box.append(logo);return {box,original,logo};});
-function paintProviderMarks(enabled){for(const {box,original,logo} of providerMarks){original.toggleAttribute('hidden',enabled);logo.hidden=!enabled;box.classList.toggle('lab-brand-logo',enabled);}if(comingSoon)comingSoon.hidden=enabled;}
+const localIconBox=$('local-card').querySelector('.local-art'),localIconFallback=localIconBox.querySelector('svg'),localIcon=new Image();
+localIcon.alt='';localIcon.className='lab-local-mark';localIcon.hidden=true;
+let localIconReady=false,localIconEnabled=false;
+function paintLocalIcon(){localIconFallback.toggleAttribute('hidden',localIconEnabled&&localIconReady);localIcon.hidden=!(localIconEnabled&&localIconReady);}
+localIcon.onload=()=>{localIconReady=localIcon.naturalWidth>0;paintLocalIcon();};
+localIcon.onerror=()=>{localIconReady=false;paintLocalIcon();};
+localIconBox.append(localIcon);
+localIcon.src=new URL('theme-icons/local.png',location.href).href;
+function paintProviderMarks(enabled){for(const {box,original,logo} of providerMarks){original.toggleAttribute('hidden',enabled);logo.hidden=!enabled;box.classList.toggle('lab-brand-logo',enabled);}localIconEnabled=enabled;paintLocalIcon();if(comingSoon)comingSoon.hidden=enabled;}
 const splitSubtitle=document.createElement('small');splitSubtitle.id='lab-provider-subtitle';splitSubtitle.hidden=true;
 const cloudSubtitle=document.createElement('span');cloudSubtitle.id='lab-cloud-subtitle';
 const localSubtitle=document.createElement('span');localSubtitle.id='lab-local-subtitle';
@@ -93,6 +101,8 @@ html[data-cluddy-theme=night] #lab-local-subtitle { color:#f6cf72; }
 html[data-cluddy-header] .brand-art { width:64px; height:64px; object-fit:contain; object-position:center; flex:0 0 64px; }
 .lab-brand-logo { background:#fff; color:#202329; }
 .lab-provider-mark { width:78%; height:78%; object-fit:contain; }
+.lab-local-mark { width:100%; height:100%; object-fit:contain; display:block; }
+.lab-local-mark[hidden],.local-art svg[hidden] { display:none!important; }
 html[data-cluddy-header] #local-card { margin-bottom:0; }
 #lab-theme-toggle { margin-left:auto; flex:none; align-self:flex-start; display:grid; place-items:center; width:34px; height:34px; padding:5px; border-radius:9px; }
 #lab-theme-toggle svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
