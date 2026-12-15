@@ -1,0 +1,57 @@
+{
+  "repository": "thanks-cohn/Click2Cloud",
+  "revision": "fd22de6fd0573eeca6cdcff5d2dfd4112d146cc4",
+  "sourceFiles": [
+    {
+      "path": "extension/attention-notification.mjs",
+      "blob": "b68a3955cf1cfa91a23eeab9c310cbca345c41b9"
+    },
+    {
+      "path": "extension/first-cloud-notification.mjs",
+      "blob": "d773b632a8784541de5ccd16a5e1e560dbf96277"
+    },
+    {
+      "path": "extension/oh-cloud-notification.mjs",
+      "blob": "530825560d2d83c3bd8827660bb1bb898f3bf5b8"
+    },
+    {
+      "path": "extension/provider-hello-notification.mjs",
+      "blob": "7a2fcb0b9ad420ce91151035cead17f5f2807ee3"
+    },
+    {
+      "path": "extension/welcome-home-notification.mjs",
+      "blob": "5fa1ec2a16845bf0e764fd032282379116b9a97e"
+    },
+    {
+      "path": "extension/welcome-notification.mjs",
+      "blob": "16161e14db0cba7fe06e388bc958f28790e648a7"
+    },
+    {
+      "path": "extension/storage-full-notification.mjs",
+      "blob": "043ea9ee2c3043a9afb5c5c35a56832f24e281d1"
+    },
+    {
+      "path": "extension/screenshot-quotes.mjs",
+      "blob": "c96554f768c67712419f9ed3ec947ccee6bec365"
+    },
+    {
+      "path": "extension/screenshot-quotes.json",
+      "blob": "d3e985069a6f249cda196d244a886475f49ae5af"
+    },
+    {
+      "path": "extension/welcome-home-quotes.json",
+      "blob": "76a3e5e14a1b972c8f4b00ff74102bdb22edc34a"
+    },
+    {
+      "path": "extension/console-save-notice.js",
+      "blob": "4f85a4350cadd552001e55bc0d88d36f885815a7"
+    }
+  ],
+  "adaptations": [
+    "Original renderers only, no live mounts",
+    "Shadow roots opened for lab-only asset substitution",
+    "First cloud labels copied from first-cloud-state.mjs",
+    "Quote data inlined",
+    "Success/upload reveal extracted, preview forced, Chrome messaging removed"
+  ]
+}

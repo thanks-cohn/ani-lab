@@ -1,0 +1,37 @@
+
+// Same Shelf feedback stack and approved theme surfaces; no timeout.
+export function renderFirstCloud({provider='google',onDismiss=()=>{},onFailure=()=>{},document=globalThis.document,preview=false}={}){
+ const label=firstCloudLabels[provider];
+ if(!label)return null;
+ const stack=document.getElementById('feedback-stack');
+ if(!stack||preview&&stack.querySelector('[data-first-cloud-live]'))return null;
+ const node=(tag,cls,value)=>{const el=document.createElement(tag);el.className=cls;if(value!==undefined)el.textContent=value;return el;};
+ const host=node('section','attention-notice first-cloud-notice');
+ if(!preview)host.setAttribute('data-first-cloud-live','');
+ else host.dataset.notificationSample='';
+ host.setAttribute('aria-label','First cloud connected — screenshot shortcut tutorial');
+ const content=node('div','attention-content');
+ const art=node('div','first-cloud-art');art.setAttribute('aria-hidden','true');
+ const image=node('img','first-cloud-mascot');image.alt='';
+ image.src=new URL('./icons/cluddy-first-cloud.png',import.meta.url).href;
+ image.addEventListener('error',()=>{if(host.isConnected){host.remove();onFailure();}},{once:true});art.append(image);
+ const copy=node('div','attention-copy');
+ const keys=node('div','first-cloud-keys');keys.setAttribute('aria-label','Alt plus Q');
+ const plus=node('span','first-cloud-plus','+');plus.setAttribute('aria-hidden','true');
+ keys.append(node('kbd','','Alt'),plus,node('kbd','','Q'));
+ const body=node('p','attention-body');
+ body.append(document.createTextNode(label+' connected! Press '),node('span','first-cloud-shortcut','Alt + Q'),document.createTextNode(' in Chrome to capture a screenshot.'));
+ copy.append(node('h2','attention-title',preview?'Sample · Your First Cloud!':'Your First Cloud!'),body,keys);
+ content.append(art,copy);
+ const close=node('button','first-cloud-close','×');close.type='button';close.setAttribute('aria-label','Dismiss first cloud tutorial');
+ const error=node('p','first-cloud-error');error.hidden=true;error.setAttribute('role','status');copy.append(error);
+ close.onclick=async()=>{
+  if(close.disabled)return;close.disabled=true;
+  try{await onDismiss();host.remove();}
+  catch{error.textContent='Could not dismiss. Try again.';error.hidden=false;close.disabled=false;}
+ };
+ host.append(content,close);stack.prepend(host);
+ return host;
+}
+
+const firstCloudLabels=Object.freeze({google:'Google Drive',dropbox:'Dropbox',onedrive:'OneDrive',cloudflare:'Cloudflare R2'});
