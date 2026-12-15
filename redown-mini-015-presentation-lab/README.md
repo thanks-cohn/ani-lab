@@ -65,3 +65,7 @@ The shared Cluddy header now uses Finger Paint Regular for the ReDown title. The
 
 ### Foreground typography control
 The Providers workshop now places the three-choice description-font selector immediately below the module heading, above workspace size controls and the live preview. The selector and Settings control use the same preference mutation and readback; changes update the active Cluddy Providers variant immediately and persist/export normally. If a baseline draft is selected, a visible Use Cluddy design button enables the selector without mutating that draft.
+
+
+### Additional handwritten comparisons
+Both provider typography dropdowns now include Schoolbell and Finger Paint in addition to Standard, Reenie Beanie and Just Me Again Down Here. Schoolbell is bundled with its upstream Apache license and verified blob identity; Finger Paint reuses the existing local font. Choices are persisted and exported with the active Providers variant. Existing selections and the Finger Paint ReDown title are unchanged.
