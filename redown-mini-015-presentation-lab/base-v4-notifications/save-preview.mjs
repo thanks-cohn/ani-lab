@@ -1,6 +1,6 @@
 // Extracted Base V4 reveal renderer. Lab entry point forces preview mode; no message listeners or Chrome APIs.
 const providers={dropbox:['Dropbox','#ffe097',91],google:['Google Drive','#b9ee71',115],onedrive:['OneDrive','#71caff',85],cloudflare:['Cloudflare R2','#ffb85d',125],local:['Local','#cbd8ef',63]};
-const duration=10000,isApp=false;let current;const assets={classic:new URL('./icons/redown-console-r.png',import.meta.url).href,cloud:new URL('./icons/success-cloud-mascot.png',import.meta.url).href,upload:new URL('./icons/wow.png',import.meta.url).href};
+const duration=10000,isApp=false,editing=new URLSearchParams(location.search).has('edit');let current;const assets={classic:new URL('./icons/redown-console-r.png',import.meta.url).href,cloud:new URL('./icons/success-cloud-mascot.png',import.meta.url).href,upload:new URL('./icons/wow.png',import.meta.url).href};
   function reveal({id,provider,token,position,size,hover,windowId,preview=false,style='classic'}) {
     preview=true;
     let previewCurrent=true;
@@ -149,11 +149,11 @@ const duration=10000,isApp=false;let current;const assets={classic:new URL('./ic
       if(!preview){current=undefined;document.dispatchEvent(new CustomEvent('redown-priority-notice',{detail:false}));}
       document.removeEventListener('visibilitychange',checkExpiry);
     }
-    function checkExpiry(){if(Date.now()>=expiresAt)dispose();}
+    function checkExpiry(){if(!editing&&Date.now()>=expiresAt)dispose();}
     if(!preview){current=dispose;document.dispatchEvent(new CustomEvent('redown-priority-notice',{detail:true}));}
     dispose.id = id;
     dispose.token = token;
-    const expiry = setTimeout(dispose,duration);
+    const expiry = editing ? undefined : setTimeout(dispose,duration);
     function dismiss(){
       dispose();
       // Lab-only dismissal.
@@ -171,7 +171,7 @@ const duration=10000,isApp=false;let current;const assets={classic:new URL('./ic
     }
     document.addEventListener('visibilitychange',checkExpiry);
     try {
-      if (!reduced) {
+      if (!reduced&&!editing) {
         if(upload){
           play(reward,[{opacity:0,transform:'translate(12px,16px) scale(.85)'},{opacity:1,transform:'translate(-2px,-3px) scale(1.015)',offset:.65},{opacity:1,transform:'none'}],{duration:420,fill:'both',easing:'cubic-bezier(.18,.82,.3,1)'});
           play(logo,[{transform:'scale(.85)'},{transform:'translateY(-6px) scale(1.05)',offset:.36},{transform:'translateY(2px) scale(.97)',offset:.65},{transform:'none'}],{delay:100,duration:680,fill:'both'});
@@ -196,7 +196,7 @@ const duration=10000,isApp=false;let current;const assets={classic:new URL('./ic
         play(tag,[{opacity:0,clipPath:'inset(0 100% 0 0)'},{opacity:1,clipPath:'inset(0 0 0 0)'}],{delay:1250,duration:240,fill:'both'});
         if(!upload)play(reward,[{opacity:1},{opacity:0}],{delay:9200,duration:800,fill:'forwards',easing:'ease-in-out'});
       }
-      if(!upload)play(timer,[{transform:'scaleX(1)'},{transform:'scaleX(0)'}],{duration,fill:'forwards'});
+      if(!upload&&!editing)play(timer,[{transform:'scaleX(1)'},{transform:'scaleX(0)'}],{duration,fill:'forwards'});
     } catch {
       dispose();
       return false;
