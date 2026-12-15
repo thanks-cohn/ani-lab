@@ -53,11 +53,21 @@ let scheduled=false;new MutationObserver(()=>{if(scheduled)return;scheduled=true
 // baseline shelf.css remain unchanged when the proposal is not selected.
 const headerArt=document.querySelector('.brand-art'),headerRail=document.querySelector('.rail');
 const originalHeaderSrc=headerArt.getAttribute('src'),originalHeaderAlt=headerArt.getAttribute('alt');
+const originalSubtitle=headerRail.querySelector('small');
+const splitSubtitle=document.createElement('small');splitSubtitle.id='lab-provider-subtitle';splitSubtitle.hidden=true;
+const cloudSubtitle=document.createElement('span');cloudSubtitle.id='lab-cloud-subtitle';
+const localSubtitle=document.createElement('span');localSubtitle.id='lab-local-subtitle';
+splitSubtitle.append(cloudSubtitle,localSubtitle);originalSubtitle.after(splitSubtitle);
 const headerThemeStyle=document.createElement('style');headerThemeStyle.id='lab-header-theme-style';document.head.append(headerThemeStyle);
 headerThemeStyle.textContent=`
 html[data-cluddy-header] .rail { position:relative; gap:8px; padding-right:10px; }
 html[data-cluddy-header] .rail > div { flex:1; min-width:0; }
 html[data-cluddy-header] .rail small { font-size:.56rem; overflow-wrap:anywhere; }
+#lab-provider-subtitle span { display:block; line-height:1.45; letter-spacing:.07em; }
+#lab-cloud-subtitle { color:#315188; }
+#lab-local-subtitle { color:#916014; margin-top:2px; }
+html[data-cluddy-theme=night] #lab-cloud-subtitle { color:#aec8ff; }
+html[data-cluddy-theme=night] #lab-local-subtitle { color:#f6cf72; }
 html[data-cluddy-header] .brand-art { width:clamp(48px,17vw,64px); height:64px; object-fit:contain; }
 #lab-theme-toggle { margin-left:auto; flex:none; align-self:flex-start; display:grid; place-items:center; width:34px; height:34px; padding:5px; border-radius:9px; }
 #lab-theme-toggle svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
@@ -82,7 +92,7 @@ headerRail.append(themeButton);
 const sun='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></svg>';
 const moon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 15.3A9 9 0 0 1 8.7 3.3 9 9 0 1 0 20.7 15.3Z"/><path d="M18 3v4m-2-2h4"/></svg>';
 let headerConfig=null;
-function paintHeader(){const enabled=fixed==='providers'&&headerConfig?.artwork==='originals/success-cloud-mascot.png'&&headerConfig?.outline==='outlines/success-cloud-mascot.png';const night=enabled&&headerConfig.theme==='night';if(!enabled){delete document.documentElement.dataset.cluddyHeader;delete document.documentElement.dataset.cluddyTheme;headerArt.setAttribute('src',originalHeaderSrc);headerArt.setAttribute('alt',originalHeaderAlt||'');themeButton.hidden=true;return;}document.documentElement.dataset.cluddyHeader='';document.documentElement.dataset.cluddyTheme=night?'night':'day';headerArt.src='../redown-cluddy-outline-lab/'+(night?headerConfig.outline:headerConfig.artwork);headerArt.alt='Cluddy';themeButton.hidden=false;themeButton.innerHTML=night?sun:moon;themeButton.setAttribute('aria-label',night?'Switch to day theme':'Switch to night theme');themeButton.title=night?'Day theme':'Night theme';themeButton.setAttribute('aria-pressed',String(night));}
+function paintHeader(){const enabled=fixed==='providers'&&headerConfig?.artwork==='originals/success-cloud-mascot.png'&&headerConfig?.outline==='outlines/success-cloud-mascot.png';const night=enabled&&headerConfig.theme==='night';if(!enabled){delete document.documentElement.dataset.cluddyHeader;delete document.documentElement.dataset.cluddyTheme;headerArt.setAttribute('src',originalHeaderSrc);headerArt.setAttribute('alt',originalHeaderAlt||'');themeButton.hidden=true;originalSubtitle.hidden=false;splitSubtitle.hidden=true;return;}originalSubtitle.hidden=true;splitSubtitle.hidden=false;cloudSubtitle.textContent=headerConfig.cloudSubtitle||'DRIVE + DROPBOX + ONEDRIVE';localSubtitle.textContent=headerConfig.localSubtitle||'+ LOCAL';document.documentElement.dataset.cluddyHeader='';document.documentElement.dataset.cluddyTheme=night?'night':'day';headerArt.src='../redown-cluddy-outline-lab/'+(night?headerConfig.outline:headerConfig.artwork);headerArt.alt='Cluddy';themeButton.hidden=false;themeButton.innerHTML=night?sun:moon;themeButton.setAttribute('aria-label',night?'Switch to day theme':'Switch to night theme');themeButton.title=night?'Day theme':'Night theme';themeButton.setAttribute('aria-pressed',String(night));}
 window.lab.headerAppearance=value=>{headerConfig=value?{...value}:null;paintHeader();};
 themeButton.onclick=()=>{if(!headerConfig)return;headerConfig.theme=headerConfig.theme==='night'?'day':'night';paintHeader();parent.postMessage({type:'redown-lab-header-theme',theme:headerConfig.theme},location.origin);};
-const oldAnchors=window.lab.anchors;window.lab.anchors=()=>[...oldAnchors(),...(themeButton.hidden?[]:[{selector:'.brand-art',text:'Cluddy header artwork'},{selector:'#lab-theme-toggle',text:'Day / night theme toggle'}])];
+const oldAnchors=window.lab.anchors;window.lab.anchors=()=>[...oldAnchors(),...(themeButton.hidden?[]:[{selector:'.brand-art',text:'Cluddy header artwork'},{selector:'#lab-theme-toggle',text:'Day / night theme toggle'},{selector:'#lab-cloud-subtitle',text:'Cloud providers subtitle'},{selector:'#lab-local-subtitle',text:'Local subtitle'}])];
