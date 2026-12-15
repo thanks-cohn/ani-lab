@@ -33,6 +33,18 @@
         "Workspace sizing is a lab preference, not a production override."
       ],
       "implementation": "76% viewport-height target, adjustable height and preview width per module, reset sizing and quick access to visual editor."
+    },
+    {
+      "id": "PRES-004",
+      "module": "providers",
+      "status": "owner-approved",
+      "decision": "Use Finger Paint for the ReDown heading and Schoolbell for the descriptive text below provider names. Replace the day/night toggle artwork with the owner's hand-painted sun.png and moon.png.",
+      "constraints": [
+        "Retain the typography dropdown for alternatives.",
+        "Retain functional toggle semantics and accessibility labels.",
+        "Keep uploaded icons separate from the Cluddy expression library."
+      ],
+      "implementation": "Default font choices updated; PNG slots configured with SVG fallbacks until uploaded."
     }
   ]
 }
