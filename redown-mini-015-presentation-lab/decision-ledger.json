@@ -21,6 +21,18 @@
         "Do not change provider logic or invent successful states."
       ],
       "implementation": "Existing text retained. Exact typography, spacing and state-specific treatment remain open for owner visual approval."
+    },
+    {
+      "id": "LAB-003",
+      "module": "workshop",
+      "status": "owner-approved",
+      "decision": "Keep the stacked module workspaces screen-sized and adjustable.",
+      "constraints": [
+        "Independent preview and editor scroll regions.",
+        "Preserve the original Shelf CSS.",
+        "Workspace sizing is a lab preference, not a production override."
+      ],
+      "implementation": "76% viewport-height target, adjustable height and preview width per module, reset sizing and quick access to visual editor."
     }
   ]
 }
