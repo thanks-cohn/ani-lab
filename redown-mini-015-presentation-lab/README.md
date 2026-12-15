@@ -11,3 +11,6 @@ Use Inspect element or choose an anchor, then Visual editor. Direct text nodes a
 
 ## Owner decision ledger
 `decision-ledger.json` records approved and superseded decisions. PRES-002 supersedes removal of provider-card notes. Preserve visible feedback and recovery actions; improve their presentation. Exact styling remains owner-controlled. Ledger entries accompany full and relevant module JSON exports.
+
+## Session workflow and full mascot preview
+The gallery uses content-sized rows and contained images; the selected Cluddy has a larger side-panel preview with editable metadata. White outline variants use a dark preview backing only. Save Cluddy and the sticky Save session both persist the entire working design locally; ordinary valid visual edits and element notes autosave, and invalid CSS input is retained as a draft until corrected. Finalize & download JSON validates pending visual drafts and exports owner-finalized design intent, not runtime approval. The browser-local working copy is retained. Draft export remains available as a backup. Local storage is specific to the browser/profile/origin; downloaded JSON is the portable backup. No image pixels or original extension code are changed.
