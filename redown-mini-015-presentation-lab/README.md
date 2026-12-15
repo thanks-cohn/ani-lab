@@ -21,3 +21,6 @@ Upload original PNG, JPEG or WebP artwork to [the permanent originals folder](ht
 
 ## Base V4 Notification Design Lab
 Bottom section: select a notification type and optionally a provider. Provider is unassigned by default; provider-specific types use a clearly labeled neutral proposal until a historical provider variant is chosen. Each provider and neutral proposal has its own local draft. Select body/text/artwork, drag, resize, edit CSS, choose a style preset, replace Cluddy, add tags/notes, and export one/all JSON or the full workshop design. The pinned Base V4 renderers and stable presentation types are retained; diagnostics use representative messages rather than all dynamic strings. SVG text can be selected individually; canvas artwork is not decomposed. No live cloud or extension operations occur.
+
+### Mini ReDown success proposal
+`Success · Mini ReDown (new style)` is an additive design fixture, not a Base V4 historical variant. It uses the Shelf's paper (#fffdf6), ink (#202329), pale success green (#e1f1e3), success ink (#145839), and periwinkle (#c9d7ff), with a hard offset shadow, a small check, and replaceable Cluddy art. Provider is initially unassigned; assigning a provider reveals a separate pill without changing the underlying layout. The element editor and JSON export retain the new proposal identity; no real save behavior changes.
