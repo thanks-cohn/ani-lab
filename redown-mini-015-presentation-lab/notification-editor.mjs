@@ -11,7 +11,103 @@ const sections=[
  ['Surface and light',[['background-color','Background color','color'],['background-image','Gradient (CSS)'],['box-shadow','Shadow (CSS)'],['backdrop-filter','Glass blur'],['opacity','Opacity'],['overflow','Overflow',['','visible','hidden','clip','auto']]]],
  ['Typography',[['font-family','Font',['','system-ui','Arial, sans-serif','Arial Black, sans-serif','Impact, sans-serif','Verdana, sans-serif','Georgia, serif','Times New Roman, serif','Trebuchet MS, sans-serif','Courier New, monospace','monospace']],['font-size','Font size'],['font-weight','Weight',['','300','400','500','600','700','800','900']],['font-style','Style',['','normal','italic']],['color','Text color','color'],['fill','SVG fill','color'],['stroke','SVG stroke','color'],['stroke-width','SVG stroke width'],['letter-spacing','Letter spacing'],['line-height','Line height'],['text-align','Alignment',['','left','center','right','justify']],['text-shadow','Text shadow']]]
 ];
-const allowed=new Set(sections.flatMap(x=>x[1].map(y=>y[0])).concat(['max-width','max-height','min-width','min-height','box-sizing','flex-shrink','background']));
+
+// Explicit, safe CSS controls. Values are declarations on the selected element,
+// never arbitrary selectors, scripts, network URLs, or production behavior.
+const advancedSections=[
+ ['Layout & dimensions',[
+ ['display','Display',['block','inline-block','flex','inline-flex','grid','inline-grid','contents','none']],
+ ['position','Position mode',['static','relative','absolute','fixed','sticky']],
+ ['top','Top'],['right','Right'],['bottom','Bottom'],['left','Left'],['z-index','Layer order',['auto','0','1','2','5','10','20','100']],
+ ['min-width','Minimum width'],['max-width','Maximum width',['none','100%','90%','320px','420px','600px']],
+ ['min-height','Minimum height'],['max-height','Maximum height',['none','100%','150px','250px','400px']],
+ ['aspect-ratio','Aspect ratio',['auto','1 / 1','4 / 3','3 / 2','16 / 9','2 / 1']],
+ ['box-sizing','Box sizing',['border-box','content-box']],
+ ['margin','Margin'],['margin-top','Margin top'],['margin-right','Margin right'],['margin-bottom','Margin bottom'],['margin-left','Margin left'],
+ ['padding-top','Padding top'],['padding-right','Padding right'],['padding-bottom','Padding bottom'],['padding-left','Padding left'],
+ ['gap','Gap'],['row-gap','Row gap'],['column-gap','Column gap'],
+ ['flex-direction','Flex direction',['row','row-reverse','column','column-reverse']],['flex-wrap','Flex wrapping',['nowrap','wrap','wrap-reverse']],
+ ['align-items','Align items',['normal','start','center','end','stretch','baseline']],['align-self','Align self',['auto','start','center','end','stretch','baseline']],
+ ['justify-content','Justify content',['normal','start','center','end','space-between','space-around','space-evenly']],
+ ['justify-items','Justify items',['normal','start','center','end','stretch']],['justify-self','Justify self',['auto','start','center','end','stretch']],
+ ['align-content','Align content',['normal','start','center','end','stretch','space-between','space-around','space-evenly']],
+ ['flex-grow','Flex grow',['0','1','2','3']],['flex-shrink','Flex shrink',['0','1','2']],['flex-basis','Flex basis'],['order','Flex/grid order'],
+ ['grid-template-columns','Grid columns',['none','1fr','1fr 1fr','1fr 2fr','2fr 1fr','repeat(3, 1fr)','auto 1fr']],
+ ['grid-template-rows','Grid rows'],['grid-column','Grid column'],['grid-row','Grid row'],
+ ['overflow-x','Horizontal overflow',['visible','hidden','clip','auto','scroll']],['overflow-y','Vertical overflow',['visible','hidden','clip','auto','scroll']]
+ ]],
+ ['Artwork & transforms',[
+ ['object-fit','Image fit',['contain','cover','fill','none','scale-down']],
+ ['object-position','Image alignment',['center','top','bottom','left','right','left top','right bottom','50% 50%']],
+ ['rotate','Rotation',['none','-30deg','-15deg','-5deg','0deg','5deg','15deg','30deg','90deg','180deg']],
+ ['scale','Scale / flip',['none','0.5','0.75','1','1.25','1.5','2','-1 1','1 -1']],
+ ['transform','Custom transform',['none','skewX(-10deg)','skewX(10deg)','perspective(400px) rotateY(15deg)']],
+ ['transform-origin','Transform origin',['center','top left','top center','top right','center left','center right','bottom left','bottom center','bottom right']],
+ ['transform-box','SVG transform reference',['fill-box','stroke-box','view-box','border-box','content-box']],
+ ['image-rendering','Image rendering',['auto','pixelated','crisp-edges']],
+ ['filter','Image effects',['none','grayscale(1)','sepia(1)','saturate(1.5)','brightness(1.2)','contrast(1.3)','hue-rotate(90deg)','blur(2px)','drop-shadow(3px 3px 0 #202329)']],
+ ['mix-blend-mode','Blend mode',['normal','multiply','screen','overlay','darken','lighten','difference','luminosity']],
+ ['clip-path','Shape / clipping',['none','circle(50%)','ellipse(50% 40%)','inset(0 round 12px)','polygon(50% 0,100% 50%,50% 100%,0 50%)']],
+ ['visibility','Visibility',['visible','hidden']],['isolation','Isolate stacking',['auto','isolate']]
+ ]],
+ ['Borders, materials & decoration',[
+ ['background','Background preset',['transparent','#fffdf6','#e1f1e3','#c9d7ff','#fff0c9','#ffcbb8','#202329','linear-gradient(135deg,#fffdf6,#c9d7ff)','linear-gradient(135deg,#e1f1e3,#fffdf6)','radial-gradient(circle,#fffdf6,#c9d7ff)','repeating-linear-gradient(45deg,#fffdf6 0 8px,#eee9dd 8px 16px)']],
+ ['background-size','Background sizing',['auto','cover','contain','100% 100%','12px 12px']],
+ ['background-position','Background position',['center','top','bottom','left','right']],
+ ['background-repeat','Background repeat',['no-repeat','repeat','repeat-x','repeat-y','round','space']],
+ ['background-clip','Background clipping',['border-box','padding-box','content-box','text']],
+ ['background-blend-mode','Background blending',['normal','multiply','screen','overlay','soft-light']],
+ ['border','Complete border',['none','1px solid #202329','2px solid #202329','3px solid #202329','2px dashed #202329']],
+ ['border-top','Top border'],['border-right','Right border'],['border-bottom','Bottom border'],['border-left','Left border'],
+ ['border-radius','All corners',['0px','4px','8px','12px','16px','24px','50%','999px']],
+ ['outline','Outline',['none','1px solid #202329','2px solid #315de4','3px dashed #315de4']],['outline-offset','Outline offset'],
+ ['box-shadow','Shadow recipes',['none','2px 2px 0 #202329','4px 4px 0 #202329','6px 6px 0 #202329','0 8px 24px #0004','inset 0 0 12px #0003','0 0 18px #315de4']],
+ ['backdrop-filter','Glass effects',['none','blur(4px)','blur(8px)','blur(16px)','blur(24px) saturate(140%)']],
+ ['opacity','Opacity',['0','0.15','0.25','0.5','0.75','0.9','1']]
+ ]],
+ ['Detailed text & SVG',[
+ ['text-decoration-line','Decoration',['none','underline','overline','line-through']],
+ ['text-decoration-style','Decoration style',['solid','double','dotted','dashed','wavy']],['text-decoration-color','Decoration color','color'],
+ ['text-decoration-thickness','Decoration thickness'],['text-underline-offset','Underline offset'],
+ ['text-transform','Case',['none','uppercase','lowercase','capitalize']],
+ ['white-space','Whitespace',['normal','nowrap','pre','pre-wrap','pre-line','break-spaces']],
+ ['overflow-wrap','Long text wrapping',['normal','break-word','anywhere']],['word-break','Word breaking',['normal','break-all','keep-all']],
+ ['text-overflow','Overflow text',['clip','ellipsis']],['text-wrap','Text balance',['wrap','nowrap','balance','pretty']],
+ ['word-spacing','Word spacing'],['text-indent','First line indent'],
+ ['font-variant','Font variant',['normal','small-caps']],['font-variant-numeric','Numeric style',['normal','tabular-nums','proportional-nums','lining-nums','oldstyle-nums']],
+ ['font-stretch','Font stretch',['normal','condensed','expanded']],['font-kerning','Font kerning',['auto','normal','none']],
+ ['vertical-align','Vertical alignment',['baseline','middle','top','bottom','text-top','text-bottom','sub','super']],
+ ['-webkit-text-stroke-width','Text stroke width'],['-webkit-text-stroke-color','Text stroke color','color'],
+ ['paint-order','SVG paint order',['normal','stroke fill','fill stroke']],
+ ['stroke-linecap','SVG stroke cap',['butt','round','square']],['stroke-linejoin','SVG stroke join',['miter','round','bevel']],
+ ['stroke-dasharray','SVG dash pattern'],['fill-opacity','SVG fill opacity',['0','0.25','0.5','0.75','1']],['stroke-opacity','SVG stroke opacity',['0','0.25','0.5','0.75','1']]
+ ]],
+ ['Motion proposal',[
+ ['transition-property','Transition property',['none','all','opacity','transform','translate','scale','background-color','box-shadow']],
+ ['transition-duration','Transition duration',['0ms','100ms','150ms','220ms','350ms','500ms','800ms']],
+ ['transition-delay','Transition delay',['0ms','100ms','250ms','500ms']],
+ ['transition-timing-function','Transition easing',['linear','ease','ease-in','ease-out','ease-in-out','cubic-bezier(.22,1,.36,1)']],
+ ['animation-name','Motion preset',['none','nl-fade','nl-rise','nl-pop','nl-slide','nl-bounce','nl-wiggle']],
+ ['animation-duration','Animation duration',['150ms','220ms','350ms','500ms','800ms','1200ms','2000ms']],
+ ['animation-delay','Animation delay',['0ms','100ms','250ms','500ms','1000ms']],
+ ['animation-timing-function','Animation easing',['linear','ease','ease-in','ease-out','ease-in-out','cubic-bezier(.22,1,.36,1)']],
+ ['animation-iteration-count','Repetitions',['1','2','3','5','infinite']],
+ ['animation-direction','Animation direction',['normal','reverse','alternate','alternate-reverse']],
+ ['animation-fill-mode','Animation fill',['none','forwards','backwards','both']]
+ ]]
+];
+const motionProps=new Set(advancedSections.at(-1)[1].map(x=>x[0]));
+const motionFrames={
+ 'nl-fade':[{opacity:0},{opacity:1}],
+ 'nl-rise':[{opacity:0,translate:'0 18px'},{opacity:1,translate:'0 0'}],
+ 'nl-pop':[{opacity:0,scale:'.75'},{opacity:1,scale:'1.06',offset:.72},{opacity:1,scale:'1'}],
+ 'nl-slide':[{opacity:0,translate:'-30px 0'},{opacity:1,translate:'0 0'}],
+ 'nl-bounce':[{translate:'0 0'},{translate:'0 -12px',offset:.4},{translate:'0 0'}],
+ 'nl-wiggle':[{rotate:'0deg'},{rotate:'-8deg',offset:.25},{rotate:'8deg',offset:.75},{rotate:'0deg'}]
+};
+const advancedKeys=[...new Set(advancedSections.flatMap(x=>x[1].map(y=>y[0])))];
+
+const allowed=new Set(sections.flatMap(x=>x[1].map(y=>y[0])).concat(advancedKeys).concat(['max-width','max-height','min-width','min-height','box-sizing','flex-shrink','background']));
 const valid=(k,v)=>allowed.has(k)&&typeof v==='string'&&v.length<600&&!/url\s*\(|expression\s*\(|[;{}]/i.test(v)&&CSS.supports(k,v);
 const str=(v,max=4000)=>typeof v==='string'?v.slice(0,max):'';
 function cleanEdits(raw){const out={};for(const [p,e] of Object.entries(raw||{})){if(!/^root(?:\/\d{1,4}){0,20}$/.test(p)||!e)continue;out[p]={label:str(e.label,300),styles:Object.fromEntries(Object.entries(e.styles||{}).filter(([k,v])=>valid(k,v))),...(typeof e.text==='string'?{text:str(e.text)}:{})};}return out;}
@@ -34,7 +130,7 @@ export function exportNotificationDesign(){return {schemaVersion:1,kind:'redown-
 export function importNotificationDesign(d){if(!d||d.baseV4!==baseV4||d.schemaVersion!==1)return;Object.assign(drafts,clean(d.designs));persist();imported();}
 export function mountNotificationLab({assets,extensionBase,assetSource,assetLabel=a=>a.name,notify=()=>{}}){
 const panel=document.getElementById('notification-lab');if(!panel)return;
-panel.innerHTML='<div class="top"><div><h2>07 · Base V4 Notification Design Lab</h2><p>Historical renderers and provider-neutral proposals. Edits never perform extension actions.</p></div><button data-nl="all">Download all notification JSON</button></div><div class="nl-bar"><label>Notification type <select data-nl="type"></select></label><label>Provider (optional) <select data-nl="provider"></select></label><label>Preview backdrop <select data-nl="bg"><option value="#12151b">Dark</option><option value="#eeeeee">Light</option><option value="#45638a">Blue</option></select></label><button data-nl="replay">Replay animation</button><button data-nl="edit">Return to editor</button><button data-nl="basis">Start from original layout</button></div><p data-nl="source" class="muted"></p><div class="nl-layout"><div class="nl-preview"><iframe data-nl="frame" title="Editable V4 notification"></iframe><p data-nl="status" role="status"></p><p data-nl="geometry" class="nl-geometry" aria-live="off">Select an element to inspect its position.</p><label class="nl-guide-toggle"><input data-nl="guides" type="checkbox" checked> Show Cluddy position guides</label><p class="muted">Click text, mascot, button or body to select. Drag to move; use eight blue handles to resize. Use the element dropdown for precision.</p></div><div class="nl-tools"><section class="nl-artwork"><h3>Cluddy artwork &amp; placement</h3><label>Search the upper Cluddy library <input type="search" data-nl="asset-search" placeholder="Name or filename"></label><label>Artwork variant <select data-nl="asset-variant"><option value="all">All artwork</option><option value="originals">Original PNGs</option><option value="outlines">Outline masks</option></select></label><label>Cluddy from the shared library <select data-nl="asset"></select></label><div class="nl-art-info"><img class="nl-thumb" data-nl="thumb" alt="Selected Cluddy" hidden><p data-nl="art-info" class="muted"></p></div><div class="nl-bar"><button data-nl="select-art">Select / move Cluddy</button><button data-nl="reset-art">Reset Cluddy position</button></div><div class="nl-grid nl-art-pos"><label>X offset (px)<input data-nl="art-x" type="number" step="1"></label><label>Y offset (px)<input data-nl="art-y" type="number" step="1"></label><label>Width (px)<input data-nl="art-w" type="number" min="1" step="1"></label><label>Height (px)<input data-nl="art-h" type="number" min="1" step="1"></label></div><p data-nl="art-geometry" class="muted"></p><label class="nl-guide-toggle"><input data-nl="art-ratio" type="checkbox" checked> Keep image proportions</label></section><label>Element <select data-nl="target"></select></label><div class="nl-bar"><button data-nl="root">Select body</button><button data-nl="reset">Reset element</button><button data-nl="reset-all">Reset proposal</button><button data-nl="reset-text-pos">Reset text position</button></div><label>Style preset <select data-nl="preset"><option value="">Choose…</option><option value="brutal">Neo-brutalism</option><option value="arcade">Retro arcade</option><option value="glass">Frosted glass</option><option value="gradient">Gradient</option><option value="flat">Minimal flat</option></select></label><div data-nl="fields"></div><label>Text <textarea data-nl="text"></textarea></label><button data-nl="apply-text">Apply text</button><label>Tags <input data-nl="tags" placeholder="glass, reconnect"></label><label>Proposal notes <textarea data-nl="notes"></textarea></label><div class="nl-bar"><button data-nl="save">Save proposal</button><button data-nl="one">Download this notification JSON</button><label>Import notification JSON <input data-nl="import" type="file" accept=".json,application/json"></label></div></div></div>';
+panel.innerHTML='<div class="top"><div><h2>07 · Base V4 Notification Design Lab</h2><p>Historical renderers and provider-neutral proposals. Edits never perform extension actions.</p></div><button data-nl="all">Download all notification JSON</button></div><div class="nl-bar"><label>Notification type <select data-nl="type"></select></label><label>Provider (optional) <select data-nl="provider"></select></label><label>Preview backdrop <select data-nl="bg"><option value="#12151b">Dark</option><option value="#eeeeee">Light</option><option value="#45638a">Blue</option></select></label><button data-nl="replay">Replay animation</button><button data-nl="edit">Return to editor</button><button data-nl="basis">Start from original layout</button></div><p data-nl="source" class="muted"></p><div class="nl-layout"><div class="nl-preview"><iframe data-nl="frame" title="Editable V4 notification"></iframe><p data-nl="status" role="status"></p><p data-nl="geometry" class="nl-geometry" aria-live="off">Select an element to inspect its position.</p><label class="nl-guide-toggle"><input data-nl="guides" type="checkbox" checked> Show Cluddy position guides</label><p class="muted">Click text, mascot, button or body to select. Drag to move; use eight blue handles to resize. Use the element dropdown for precision.</p></div><div class="nl-tools"><section class="nl-artwork"><h3>Cluddy artwork &amp; placement</h3><label>Search the upper Cluddy library <input type="search" data-nl="asset-search" placeholder="Name or filename"></label><label>Artwork variant <select data-nl="asset-variant"><option value="all">All artwork</option><option value="originals">Original PNGs</option><option value="outlines">Outline masks</option></select></label><label>Cluddy from the shared library <select data-nl="asset"></select></label><div class="nl-art-info"><img class="nl-thumb" data-nl="thumb" alt="Selected Cluddy" hidden><p data-nl="art-info" class="muted"></p></div><div class="nl-bar"><button data-nl="select-art">Select / move Cluddy</button><button data-nl="reset-art">Reset Cluddy position</button></div><div class="nl-grid nl-art-pos"><label>X offset (px)<input data-nl="art-x" type="number" step="1"></label><label>Y offset (px)<input data-nl="art-y" type="number" step="1"></label><label>Width (px)<input data-nl="art-w" type="number" min="1" step="1"></label><label>Height (px)<input data-nl="art-h" type="number" min="1" step="1"></label></div><p data-nl="art-geometry" class="muted"></p><label class="nl-guide-toggle"><input data-nl="art-ratio" type="checkbox" checked> Keep image proportions</label></section><label>Element <select data-nl="target"></select></label><div class="nl-bar"><button data-nl="root">Select body</button><button data-nl="reset">Reset element</button><button data-nl="reset-all">Reset proposal</button><button data-nl="reset-text-pos">Reset text position</button></div><label>Style preset <select data-nl="preset"><option value="">Choose…</option><option value="brutal">Neo-brutalism</option><option value="arcade">Retro arcade</option><option value="glass">Frosted glass</option><option value="gradient">Gradient</option><option value="flat">Minimal flat</option></select></label><div data-nl="fields"></div><details class="nl-advanced" data-nl="advanced"><summary>Advanced · complete element styling</summary><p class="muted">Choose an element above. These controls change only that element. Dropdowns offer presets and custom CSS values; motion is previewed on demand.</p><label>Advanced category <select data-nl="advanced-category"></select></label><div data-nl="advanced-fields"></div><div class="nl-bar"><button data-nl="motion-preview">Preview selected motion</button><button data-nl="advanced-reset">Reset advanced styles</button></div><p class="muted" data-nl="advanced-status"></p><details><summary>CSS property inspector</summary><label>Find a property <select data-nl="css-property"></select></label><p data-nl="css-computed" class="muted"></p><label>Custom CSS value <input type="text" data-nl="css-value"></label><div class="nl-bar"><button data-nl="css-apply">Apply property</button><button data-nl="css-clear">Restore original property</button></div><label>Selected element overrides <textarea readonly data-nl="css-list"></textarea></label></details></details><label>Text <textarea data-nl="text"></textarea></label><button data-nl="apply-text">Apply text</button><label>Tags <input data-nl="tags" placeholder="glass, reconnect"></label><label>Proposal notes <textarea data-nl="notes"></textarea></label><div class="nl-bar"><button data-nl="save">Save proposal</button><button data-nl="one">Download this notification JSON</button><label>Import notification JSON <input data-nl="import" type="file" accept=".json,application/json"></label></div></div></div>';
 const q=k=>panel.querySelector('[data-nl="'+k+'"]'),frame=q('frame'),byAsset=new Map(assets.map(a=>[a.id,a]));let type=[...grouped.keys()][0],provider='',selected='root',targets=new Map(),root,doc,win,overlay,artGuide,drag,token=0,raf=0,editing=true,selectArtAfterLoad=false;
 const group=()=>grouped.get(type),draftKey=()=>type+'|'+provider;
 const state=()=>drafts[draftKey()]??={basis:type!=='success-mini'&&!provider&&group().variants.some(v=>v.provider)?'neutral':'original',asset:'',notes:'',tags:'',edits:{}};
@@ -52,16 +148,73 @@ function hasWork(d){return !!d&&(Object.keys(d.edits||{}).length>0||Object.keys(
 function safeText(el,text){el.textContent=text;}
 const neutralHTML='<!doctype html><html><head><style>*{box-sizing:border-box}body{margin:0;display:grid;place-items:center;min-height:100vh;font:15px system-ui;background:#12151b}.notice{position:relative;width:min(422px,calc(100% - 36px));min-height:140px;display:flex;gap:12px;align-items:center;padding:18px;border:2px solid #79a9df;border-radius:14px;color:#f7fbff;background:linear-gradient(135deg,#243d65,#18273b);box-shadow:0 8px 24px #0005}.notice img.mascot{position:absolute;left:18px;top:calc(50% - 50px);width:100px;height:100px;max-width:none;max-height:none;object-fit:contain;z-index:2;touch-action:none}.copy{flex:1;min-width:0;margin-left:112px;position:relative;text-align:center}h2{margin:0 0 8px;font-size:24px}p{margin:0 0 6px}button{padding:7px 12px;border:1px solid #8fb3d6;border-radius:6px;background:#e5eef8;color:#192c48}.close{position:absolute;right:4px;top:4px;padding:2px 7px}.provider{font-size:12px;font-weight:700;margin-bottom:6px}[hidden]{display:none!important}</style></head><body><section class="notice"><img class="mascot" hidden alt="Cluddy"><div class="copy"><h2></h2><p></p><button class="action" hidden>Reconnect</button><div class="provider" hidden></div></div><button class="close" aria-label="Dismiss">×</button></section></body></html>';
 function neutralPreview(){const d=source(),asset=byAsset.get(state().asset),card=doc.querySelector('.notice');if(!card)return;safeText(card.querySelector('h2'),group().title);const descriptions={attention:'Approve this provider, then retry the save.','still-open':'Close the previous sign-in window, then try again.',capture:'Screenshot captured. Saving…',first:'Connected! Press Alt + Q to capture a screenshot.',hello:'Ready to save.',reconnect:'Reconnect to continue saving.','reconnect-sad':'Connection unavailable.','success-classic':'File saved.','success-cloud':'File saved.','success-upload':'Files uploaded!'};safeText(card.querySelector('p'),descriptions[type]||d.message||'Notification proposal');const art=asset?file(asset):(['attention','still-open','capture','first','success-cloud','success-classic','success-upload'].includes(type)&&d.asset?'base-v4-notifications/icons/'+encodeURIComponent(d.asset):'');const img=card.querySelector('.mascot');img.dataset.labMascot='';img.hidden=!art;if(art)img.src=new URL(art,location.href).href;card.querySelector('.action').hidden=!type.startsWith('reconnect');const tag=card.querySelector('.provider');tag.hidden=!provider;tag.textContent=providerNames[provider]||'';}
-function reload(isEdit=true){editing=isEdit;const t=++token;cancelAnimationFrame(raf);root=overlay=artGuide=null;targets.clear();drag=null;q('target').replaceChildren();for(const input of fields.values())input.disabled=true;q('text').disabled=q('apply-text').disabled=true;const a=byAsset.get(state().asset),useNeutral=isEdit&&neutral();refreshAssetPicker();q('thumb').hidden=!a;if(a)q('thumb').src=file(a);else q('thumb').removeAttribute('src');q('art-geometry').textContent='Loading artwork placement…';for(const k of ['art-x','art-y','art-w','art-h','select-art','reset-art'])q(k).disabled=true;q('tags').value=state().tags;q('notes').value=state().notes;q('basis').hidden=!provider||type==='success-mini';q('basis').textContent=neutral()?'Start from original layout':'Use neutral layout';q('source').textContent=useNeutral?(provider?'Neutral design assigned to '+providerNames[provider]+' · original renderer available via Replay.':'Provider-neutral draft · select a provider to assign this layout.'):source().source+(type==='success-mini'?' · new design proposal':' · Base V4 '+baseV4.slice(0,8));
+function reload(isEdit=true){editing=isEdit;const t=++token;cancelAnimationFrame(raf);root=overlay=artGuide=null;targets.clear();drag=null;q('target').replaceChildren();for(const input of fields.values())input.disabled=true;for(const input of advancedInputs.values())input.disabled=true;stopMotion();q('text').disabled=q('apply-text').disabled=true;const a=byAsset.get(state().asset),useNeutral=isEdit&&neutral();refreshAssetPicker();q('thumb').hidden=!a;if(a)q('thumb').src=file(a);else q('thumb').removeAttribute('src');q('art-geometry').textContent='Loading artwork placement…';for(const k of ['art-x','art-y','art-w','art-h','select-art','reset-art'])q(k).disabled=true;q('tags').value=state().tags;q('notes').value=state().notes;q('basis').hidden=!provider||type==='success-mini';q('basis').textContent=neutral()?'Start from original layout':'Use neutral layout';q('source').textContent=useNeutral?(provider?'Neutral design assigned to '+providerNames[provider]+' · original renderer available via Replay.':'Provider-neutral draft · select a provider to assign this layout.'):source().source+(type==='success-mini'?' · new design proposal':' · Base V4 '+baseV4.slice(0,8));
 status('Loading preview…');frame.onload=()=>{if(t!==token)return;doc=frame.contentDocument;win=frame.contentWindow;if(!doc?.body)return;if(useNeutral){if(!doc.querySelector('.notice'))return;neutralPreview();doc.body.style.background=q('bg').value;setup();return;}doc.body.style.background=q('bg').value;if(!isEdit){status('Original animation replay. Return to editor for your draft.');return;}let count=0;const wait=()=>{if(t!==token)return;if(doc.documentElement.dataset.labReady==='true'){setup();return;}if(++count<100)setTimeout(wait,100);else status('Renderer unavailable. Select another notification or retry.');};wait();};
 if(useNeutral){frame.srcdoc=neutralHTML;return}const p=new URLSearchParams({event:source().id});if(isEdit)p.set('edit','1');if(a&&isEdit)p.set('asset',a.path);frame.src='base-v4-notifications/index.html?'+p.toString();frame.removeAttribute('srcdoc');}
 function visible(e){const b=e.getBoundingClientRect(),s=win.getComputedStyle(e);return b.width>1&&b.height>1&&s.visibility!=='hidden'&&s.display!=='none'&&!e.closest('[hidden]')}
 function findRoot(){for(const h of doc.querySelectorAll('*'))if(h.shadowRoot){const r=h.shadowRoot.querySelector('.notice,.screen')||[...h.shadowRoot.children].find(x=>!['style','link'].includes(x.localName));if(r&&visible(r))return r}return [...doc.querySelectorAll('.notice,#true-remote-welcome,[data-notification-sample],#action-feedback,#footer-notice')].find(visible);}
 function label(e){return (e.hasAttribute('data-lab-mascot')?'Cluddy artwork · ':'')+e.localName+(e.id?'#'+e.id:'')+(typeof e.className==='string'&&e.className?'.'+e.className.trim().split(/\s+/).slice(0,2).join('.'):'')+(!e.children.length&&e.textContent.trim()?' · '+e.textContent.trim().slice(0,45):'')}
-function apply(p){const e=targets.get(p)?.el,d=state().edits[p];if(!e||!d)return;if((neutral()||type==='success-mini')&&p!=='root'&&elementIdentity(d.label)!==elementIdentity(targets.get(p).label))return;for(const [k,v] of Object.entries(d.styles))if(valid(k,v))e.style.setProperty(k,v,'important');if(typeof d.text==='string'&&!e.children.length&&!['img','image','canvas'].includes(e.localName))e.textContent=d.text}
-const fields=new Map();
+function apply(p){const e=targets.get(p)?.el,d=state().edits[p];if(!e||!d)return;if((neutral()||type==='success-mini')&&p!=='root'&&elementIdentity(d.label)!==elementIdentity(targets.get(p).label))return;for(const [k,v] of Object.entries(d.styles))if(!motionProps.has(k)&&valid(k,v))e.style.setProperty(k,v,'important');if(typeof d.text==='string'&&!e.children.length&&!['img','image','canvas'].includes(e.localName))e.textContent=d.text}
+const fields=new Map(),advancedInputs=new Map();let motionPreview=null;function stopMotion(){motionPreview?.cancel();motionPreview=null;}
 for(const [title,list] of sections){const box=document.createElement('details');box.open=true;const head=document.createElement('summary');head.textContent=title;const grid=document.createElement('div');grid.className='nl-grid';box.append(head,grid);for(const [k,name,options] of list){const l=document.createElement('label');l.textContent=name;const input=document.createElement(Array.isArray(options)?'select':'input');if(Array.isArray(options))for(const v of options)input.append(new Option(v||'Original',v));else input.type='text';input.disabled=true;input.onchange=()=>{if(!targets.has(selected))return;let v=input.value.trim();if(!v){delete edit(selected).styles[k];save();reload();return}if(/^(width|height|padding|border-width|border-.*-radius|font-size|letter-spacing|stroke-width)$/.test(k)&&/^-?\d+(\.\d+)?$/.test(v))v+='px';if(!valid(k,v)){status('Invalid '+k+'; enter a CSS value.');return}edit(selected).styles[k]=v;apply(selected);save();select(selected)};l.append(input);if(options==='color'){const pick=document.createElement('input');pick.type='color';pick.value='#ffffff';pick.oninput=()=>{input.value=pick.value;input.onchange()};l.append(pick)}grid.append(l);fields.set(k,input)}q('fields').append(box)}
-function select(p){selected=targets.has(p)?p:'root';q('target').value=selected;const e=targets.get(selected)?.el;if(!e)return;const s=win.getComputedStyle(e),d=state().edits[selected];for(const [k,input] of fields){input.disabled=false;input.value=d?.styles?.[k]||'';input.placeholder=s.getPropertyValue(k)||'Original'}const can=!e.children.length&&!['img','image','canvas'].includes(e.localName);q('text').disabled=q('apply-text').disabled=!can;q('text').value=can?e.textContent:'';draw();}
+
+function commitAdvanced(k,value){
+ if(!targets.has(selected)){q('advanced-status').textContent='Select a visible element first.';return false;}
+ let v=value.trim();
+ if(v&&!valid(k,v)){if(/^-?\d+(\.\d+)?$/.test(v)&&/^(top|right|bottom|left|width|height|min-|max-|margin|padding|gap|row-gap|column-gap|border.*width|border.*radius|outline-offset|word-spacing|text-indent|text-underline-offset|text-decoration-thickness|.*stroke-width)/.test(k))v+='px';}
+ if(v&&!valid(k,v)){q('advanced-status').textContent='Invalid CSS value for '+k+'. Nothing changed.';return false;}
+ const e=edit(selected);
+ if(v)e.styles[k]=v;else delete e.styles[k];
+ save();q('advanced-status').textContent=(v?'Applied '+k+': '+v:'Restored '+k)+' · draft only.';
+ if(!v){reload();return true}
+ apply(selected);select(selected);return true;
+}
+function addAdvancedField(grid,k,name,options){
+ const wrap=document.createElement('label');wrap.textContent=name;
+ const computed=document.createElement('small');computed.className='nl-computed';
+ const input=document.createElement('input');input.type='text';input.disabled=true;input.setAttribute('aria-label',name+' custom value');
+ input.onchange=()=>commitAdvanced(k,input.value);
+ let menu;
+ if(Array.isArray(options)){
+ menu=document.createElement('select');menu.setAttribute('aria-label',name+' preset');
+ menu.append(new Option('Original',''),...options.map(v=>new Option(v,v)),new Option('Custom…','__custom__'));
+ menu.onchange=()=>{if(menu.value==='__custom__'){input.hidden=false;input.focus();return}input.hidden=true;commitAdvanced(k,menu.value)};
+ wrap.append(menu);
+ }
+ wrap.append(input);if(options==='color'){const picker=document.createElement('input');picker.type='color';picker.setAttribute('aria-label',name+' color picker');picker.oninput=()=>{input.value=picker.value;commitAdvanced(k,picker.value)};wrap.append(picker)}
+ wrap.append(computed);grid.append(wrap);advancedInputs.set(k,input);input._menu=menu;input._computed=computed;
+}
+function buildAdvanced(){
+ advancedInputs.clear();const category=advancedSections[Number(q('advanced-category').value)||0];const grid=document.createElement('div');grid.className='nl-grid';
+ for(const [k,name,options] of category[1])addAdvancedField(grid,k,name,options);q('advanced-fields').replaceChildren(grid);syncAdvanced();
+}
+function syncAdvanced(){
+ const el=targets.get(selected)?.el;if(!el)return;
+ const style=win.getComputedStyle(el),values=state().edits[selected]?.styles||{};
+ for(const [k,input] of advancedInputs){const v=values[k]||'';input.disabled=false;input.value=v;input.placeholder=style.getPropertyValue(k)||'Original';input._computed.textContent='Current: '+(style.getPropertyValue(k)||'not applicable');if(input._menu){const menu=input._menu;const standard=[...menu.options].some(o=>o.value===v);menu.value=standard?v:'__custom__';input.hidden=menu.value!=='__custom__';}}
+ const key=q('css-property').value;if(key){q('css-computed').textContent='Current: '+(style.getPropertyValue(key)||'not applicable');q('css-value').value=values[key]||'';}
+ q('css-list').value=Object.entries(values).map(([k,v])=>k+': '+v+';').join('\n');
+}
+for(const [i,group] of advancedSections.entries())q('advanced-category').append(new Option(group[0],String(i)));
+for(const k of [...allowed].sort())q('css-property').append(new Option(k,k));
+q('advanced-category').onchange=buildAdvanced;q('css-property').onchange=syncAdvanced;
+q('css-apply').onclick=()=>commitAdvanced(q('css-property').value,q('css-value').value);
+q('css-clear').onclick=()=>commitAdvanced(q('css-property').value,'');
+q('advanced-reset').onclick=()=>{if(!targets.has(selected))return;const e=state().edits[selected];if(!e)return;if(!confirm('Restore advanced properties on this element only?'))return;for(const k of advancedKeys)if(!sections.some(g=>g[1].some(f=>f[0]===k)))delete e.styles[k];save();reload()};
+q('motion-preview').onclick=()=>{
+ const el=targets.get(selected)?.el;if(!el)return;const v=state().edits[selected]?.styles||{},frames=motionFrames[v['animation-name']];
+ if(!frames){q('advanced-status').textContent='Choose a motion preset in the Motion proposal category first.';return;}
+ stopMotion();
+ const ms=(x,fallback)=>{const n=parseFloat(x);return Number.isFinite(n)?Math.max(0,n*(String(x).endsWith('ms')?1:1000)):fallback};
+ const iterations=v['animation-iteration-count']==='infinite'?3:Math.max(1,Math.min(5,Number(v['animation-iteration-count'])||1));
+ try{
+ if(win.matchMedia('(prefers-reduced-motion: reduce)').matches){q('advanced-status').textContent='Motion preview disabled by reduced-motion preference. Settings saved.';return;}
+ motionPreview=el.animate(frames,{duration:Math.min(5000,ms(v['animation-duration'],350)),delay:Math.min(3000,ms(v['animation-delay'],0)),iterations,direction:v['animation-direction']||'normal',easing:v['animation-timing-function']||'ease-out',fill:'none',composite:'add'});
+ q('advanced-status').textContent='Temporary motion preview · restores the static editing position when finished.';motionPreview.onfinish=()=>stopMotion();
+ }catch(e){q('advanced-status').textContent='Motion preview unavailable: '+e.message;}
+};
+buildAdvanced();
+function select(p){stopMotion();selected=targets.has(p)?p:'root';q('target').value=selected;const e=targets.get(selected)?.el;if(!e)return;const s=win.getComputedStyle(e),d=state().edits[selected];for(const [k,input] of fields){input.disabled=false;input.value=d?.styles?.[k]||'';input.placeholder=s.getPropertyValue(k)||'Original'}const can=!e.children.length&&!['img','image','canvas'].includes(e.localName);q('text').disabled=q('apply-text').disabled=!can;q('text').value=can?e.textContent:'';syncAdvanced();draw();}
 function artworkPath(){return [...targets].find(([p,v])=>v.el.hasAttribute('data-lab-mascot'))?.[0]||[...targets].find(([p,v])=>['img','image'].includes(v.el.localName)&&/mascot|cluddy|mini-art/i.test(v.label))?.[0]||[...targets].find(([p,v])=>['img','image'].includes(v.el.localName))?.[0]}
 function geometry(el){const b=el.getBoundingClientRect(),r=root.getBoundingClientRect(),cs=win.getComputedStyle(el),t=cs.translate.split(/\s+/);return {left:b.left-r.left,top:b.top-r.top,w:b.width,h:b.height,x:parseFloat(t[0])||0,y:parseFloat(t[1])||0,cssW:parseFloat(cs.width)||b.width,cssH:parseFloat(cs.height)||b.height}}
 const round=n=>Math.round(n*10)/10;
@@ -72,7 +225,7 @@ overlay=doc.createElement('div');overlay.style.cssText='position:fixed;z-index:2
 doc.addEventListener('pointerdown',e=>{if(e.button!==0||overlay.contains(e.target))return;const path=e.composedPath(),m=[...targets].filter(([p,v])=>path.includes(v.el)).sort((a,b)=>b[0].length-a[0].length)[0];if(!m)return;e.preventDefault();e.stopPropagation();select(m[0]);begin(e,'move')},true);
 doc.addEventListener('click',e=>{if(e.composedPath().includes(root)){e.preventDefault();e.stopImmediatePropagation()}},true);
 doc.addEventListener('pointermove',move,true);doc.addEventListener('pointerup',end,true);doc.addEventListener('pointercancel',end,true);if(selectArtAfterLoad){selected=artworkPath()||'root';selectArtAfterLoad=false;}select(selected);status('Editing '+targets.size+' elements · saved locally.'+(Object.keys(state().unresolvedEdits||{}).length?' Unmatched legacy edits preserved in JSON, not applied.':''));const loop=()=>{if(overlay?.isConnected){draw();raf=requestAnimationFrame(loop)}};loop();}
-function begin(e,mode){const el=targets.get(selected)?.el;if(!el)return;const b=el.getBoundingClientRect(),s=win.getComputedStyle(el),parts=s.translate.split(/\s+/);drag={mode,path:selected,x:e.clientX,y:e.clientY,w:b.width,h:b.height,tx:parseFloat(parts[0])||0,ty:parseFloat(parts[1])||0,fs:parseFloat(s.fontSize)||14,id:e.pointerId,changed:false};try{e.target.setPointerCapture(e.pointerId)}catch{}}
+function begin(e,mode){stopMotion();const el=targets.get(selected)?.el;if(!el)return;const b=el.getBoundingClientRect(),s=win.getComputedStyle(el),parts=s.translate.split(/\s+/);drag={mode,path:selected,x:e.clientX,y:e.clientY,w:b.width,h:b.height,tx:parseFloat(parts[0])||0,ty:parseFloat(parts[1])||0,fs:parseFloat(s.fontSize)||14,id:e.pointerId,changed:false};try{e.target.setPointerCapture(e.pointerId)}catch{}}
 function move(e){if(!drag||e.pointerId!==drag.id)return;const d=drag,dx=e.clientX-d.x,dy=e.clientY-d.y;if(!d.changed&&Math.abs(dx)+Math.abs(dy)<3)return;d.changed=true;e.preventDefault();const st=edit(d.path).styles,el=targets.get(d.path).el;if(d.mode==='move')st.translate=(d.tx+dx)+'px '+(d.ty+dy)+'px';else{const left=d.mode.includes('w'),right=d.mode.includes('e'),top=d.mode.includes('n'),bottom=d.mode.includes('s'),w=Math.max(12,d.w+(right?dx:left?-dx:0)),h=Math.max(12,d.h+(bottom?dy:top?-dy:0));if(el.localName==='text'){st['font-size']=Math.max(6,d.fs*(h/d.h))+'px'}else{if(left||right)Object.assign(st,{width:w+'px','max-width':'none','min-width':'0px'});if(top||bottom)Object.assign(st,{height:h+'px','max-height':'none','min-height':'0px'});Object.assign(st,{'box-sizing':'border-box','flex-shrink':'0'});}if(left||top)st.translate=(d.tx+(left?d.w-w:0))+'px '+(d.ty+(top?d.h-h:0))+'px'}apply(d.path);draw()}
 function end(e){if(!drag||drag.id!==e.pointerId)return;const changed=drag.changed;drag=null;if(changed){save();select(selected)}}
 const presets={brutal:{background:'#ffe78a',color:'#171717','border-color':'#171717','border-width':'3px','border-style':'solid','box-shadow':'6px 6px 0 #171717'},arcade:{background:'#15172a',color:'#f6edbc','border-color':'#71ddff','border-width':'3px','border-style':'solid','box-shadow':'0 0 16px #29e1ff','font-family':'monospace'},glass:{background:'linear-gradient(135deg,rgba(255,255,255,.30),rgba(255,255,255,.08))','backdrop-filter':'blur(18px) saturate(140%)','border-color':'#b9dbff','border-width':'1px','border-style':'solid','box-shadow':'0 12px 30px #0005'},gradient:{background:'linear-gradient(135deg,#12285b,#347dcc,#8ad9f9)'},flat:{background:'#f5f5f5',color:'#171717','box-shadow':'none','border-width':'0px'}};

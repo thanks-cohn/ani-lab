@@ -19,3 +19,13 @@
 #notification-lab .nl-artwork .nl-guide-toggle,#notification-lab .nl-guide-toggle{display:flex;gap:6px;align-items:center;font-size:12px;margin:7px 0}
 #notification-lab .nl-geometry{font:12px/1.4 ui-monospace,monospace;overflow-wrap:anywhere;padding:7px;background:#e3ebff;border:1px solid #202329;border-radius:4px;margin-top:8px}
 #notification-lab .nl-artwork select{max-width:100%}
+
+#notification-lab .nl-advanced{background:#f5f1e7;border:2px solid #202329;box-shadow:2px 2px #202329;scroll-margin-top:16px}
+#notification-lab .nl-advanced>summary{font-weight:900;font-size:15px}
+#notification-lab .nl-advanced label{display:block;font-size:12px;font-weight:750;min-width:0}
+#notification-lab .nl-advanced .nl-grid label{display:flex;flex-direction:column}
+#notification-lab .nl-advanced select,#notification-lab .nl-advanced input[type=text]{width:100%;margin:3px 0;min-width:0}
+#notification-lab .nl-advanced .nl-computed{display:block;color:#4d525e;font-size:10px;font-weight:500;overflow-wrap:anywhere}
+#notification-lab .nl-advanced [hidden]{display:none!important}
+#notification-lab .nl-advanced [data-nl=css-list]{font:11px/1.5 ui-monospace,monospace;min-height:120px}
+#notification-lab .nl-advanced [data-nl=advanced-status]{overflow-wrap:anywhere}
