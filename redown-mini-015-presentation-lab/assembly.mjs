@@ -92,4 +92,4 @@ $('save-session').onclick=()=>{if(saveSession()){sessionStatus('Session saved ·
 $('finalize-session').onclick=finalizeSession;
 sessionStatus('Session loaded · changes autosave locally.');
 
-mountNotificationLab({assets,extensionBase:pin,assetSource:{repository:catalog.sourceRepository,revision:catalog.sourceRevision},notify});
+mountNotificationLab({assets,assetLabel:a=>design.library.annotations[a.id]?.label||a.name,extensionBase:pin,assetSource:{repository:catalog.sourceRepository,revision:catalog.sourceRevision},notify});

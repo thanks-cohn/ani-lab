@@ -11,3 +11,11 @@
 #notification-lab textarea{width:100%;min-height:70px}
 #notification-lab .nl-thumb{width:80px;height:80px;object-fit:contain;background:#ddd;border-radius:5px}
 @media(max-width:850px){#notification-lab .nl-layout{grid-template-columns:1fr}#notification-lab .nl-preview{position:static}#notification-lab .nl-tools{max-height:none}}
+
+#notification-lab .nl-artwork{border:2px solid #202329;border-radius:8px;padding:10px;background:#fffdf6;box-shadow:2px 2px 0 #202329}
+#notification-lab .nl-artwork h3{margin:0 0 8px}#notification-lab .nl-artwork label{display:block;font-size:12px;font-weight:750}
+#notification-lab .nl-art-info{display:flex;gap:8px;align-items:center;min-height:30px}
+#notification-lab .nl-art-pos input{width:100%;padding:6px;border:1.5px solid #202329;border-radius:4px;font:13px system-ui}
+#notification-lab .nl-artwork .nl-guide-toggle,#notification-lab .nl-guide-toggle{display:flex;gap:6px;align-items:center;font-size:12px;margin:7px 0}
+#notification-lab .nl-geometry{font:12px/1.4 ui-monospace,monospace;overflow-wrap:anywhere;padding:7px;background:#e3ebff;border:1px solid #202329;border-radius:4px;margin-top:8px}
+#notification-lab .nl-artwork select{max-width:100%}
