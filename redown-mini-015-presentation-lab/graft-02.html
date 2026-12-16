@@ -1,0 +1,61 @@
+<!doctype html><html lang="en" data-appearance="cluddy" data-edition="day"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cluddy Edition · Graft 02</title><link rel="stylesheet" href="graft-02.css"><style>:root{--p-title:"Finger Paint",system-ui;--p-description:"Schoolbell",system-ui}.review{max-width:392px;margin:12px auto;font:13px system-ui;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.review select{max-width:100%}.review p{width:100%;margin:0}.review button{padding:5px 8px}.review a{color:inherit}body{height:auto;min-height:100vh}#providers{min-height:450px}.freemium-content{max-height:var(--allowance-room,420px)}.review-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px;width:100%}.review-grid label{display:grid;gap:3px}.review-grid select{width:100%;font:inherit}.shell .logo img{display:block}.shell .logo svg[hidden]{display:none}.preview-status{font-size:12px;margin:3px 0}.review-note{font-size:12px}</style></head><body><div class="review"><p><strong>Cluddy Edition — Graft 02</strong> · visual only</p><p class="review-note">Change sample states to review the grey text and allowance card. No login, licensing, or cloud access.</p><div class="review-grid"><label>Google Drive<select id="sample-drive"></select></label><label>Dropbox<select id="sample-dropbox"></select></label><label>OneDrive<select id="sample-onedrive"></select></label><label>Allowance<select id="sample-allowance"><option value="fresh">Free · 10/10</option><option value="partial" selected>Free · partial use</option><option value="empty">Free · exhausted</option><option value="unknown">Recovering balance</option><option value="premium">Verified Premium</option></select></label></div><button id="sample-reopen">Reopen allowance</button><a href="index.html">Workshop</a></div><main class="shell">  <header class="rail">
+    <span class="brand-frame" aria-hidden="true"><img src="../redown-cluddy-outline-lab/originals/success-cloud-mascot.png" class="brand-art brand-day" width="70" height="70" alt=""><img src="../redown-cluddy-outline-lab/outlines/success-cloud-mascot.png" class="brand-art brand-night" width="70" height="70" alt=""></span>
+    <div class="brand-copy"><h1>ReDown</h1><small class="brand-subtitle"><span>GOOGLE + DROPBOX + ONEDRIVE</span><span>+ Local</span></small></div>
+    <button id="visual-palette" type="button" aria-label="Switch to night"><img src="theme-icons/moon.png" alt=""></button>
+  </header>
+<nav class="tabs"><button aria-selected="true">Providers</button><button disabled>History</button><button disabled>Settings</button><button disabled>Screenshots</button></nav>  <section id="providers" class="page" role="tabpanel" aria-labelledby="t-providers">
+    <p class="provider-tagline">All Your Locations</p>
+    <article class="provider drive disconnected" id="drive-card">
+      <div class="heading">
+        <span class="logo drive-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M7 10h7l3 3h8v12H7Z"/><path d="M7 10V7h7l3 3h8v3"/></svg></span>
+        <div class="provider-copy"><h2>Google Drive</h2><span class="state" id="drive-state">Not connected</span></div>
+        <button class="action" id="connect" type="button">Connect</button>
+      </div>
+      <p class="subtle" role="status" id="drive-note"></p>
+      <button type="button" id="prepare-folder" hidden>Retry folder preparation</button>
+    </article>
+    <article class="provider drive disconnected" id="dropbox-card">
+      <div class="heading">
+        <span class="logo drive-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M7 10h7l3 3h8v12H7Z"/><path d="M7 10V7h7l3 3h8v3"/></svg></span>
+        <div class="provider-copy"><h2>Dropbox</h2><span class="state" id="dropbox-state">Not connected</span></div>
+        <button class="action" id="dropbox-connect" type="button">Connect</button>
+      </div>
+      <p class="subtle" role="status" id="dropbox-note"></p>
+      <button type="button" id="dropbox-prepare" hidden>Retry folder preparation</button>
+      <button type="button" id="dropbox-forget" hidden>Forget saved Dropbox session</button>
+    </article>
+    <article class="provider drive disconnected" id="onedrive-card">
+      <div class="heading">
+        <span class="logo drive-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M7 10h7l3 3h8v12H7Z"/><path d="M7 10V7h7l3 3h8v3"/></svg></span>
+        <div class="provider-copy"><h2>OneDrive</h2><span class="state" id="onedrive-state">Not connected</span></div>
+        <button class="action" id="onedrive-connect" type="button">Connect</button>
+      </div>
+      <p class="subtle" role="status" id="onedrive-note"></p>
+      <button type="button" id="onedrive-prepare" hidden>Retry folder preparation</button>
+      <button type="button" id="onedrive-forget" hidden>Forget saved OneDrive session</button>
+    </article>
+    <article class="provider local" id="local-card">
+      <div class="heading">
+        <span class="logo local-art" aria-hidden="true"><svg viewBox="0 0 40 40" class="cat"><path d="M8 24V9l9 6h6l9-6v15c0 7-6 11-12 11S8 31 8 24Z"/><path d="M15 24h1m8 0h1m-7 4 2 2 2-2M6 28h7m14 0h7"/></svg></span>
+        <div class="provider-copy"><h2>Local</h2><span class="state ready">Available</span></div>
+      </div>
+      <p class="subtle">Files go to your Chrome downloads directory.</p>
+    </article>
+    <aside class="freemium-card" aria-label="ReDown free allowances">
+      <div id="freemium-content" class="freemium-content" hidden>
+        <p class="freemium-note" role="status">Accounting not connected in this development preview.</p>
+        <table class="freemium-pools">
+          <thead><tr><th scope="col">Provider</th><th scope="col">Right-click</th><th scope="col">Screenshots</th></tr></thead>
+          <tbody>
+            <tr data-provider="google"><th scope="row">Google Drive</th><td data-pool="right-click"><span aria-label="Remaining unknown, monthly limit 10">—/10</span><span class="freemium-track" aria-hidden="true"></span></td><td data-pool="screenshot"><span aria-label="Remaining unknown, monthly limit 10">—/10</span><span class="freemium-track" aria-hidden="true"></span></td></tr>
+            <tr data-provider="dropbox"><th scope="row">Dropbox</th><td data-pool="right-click"><span aria-label="Remaining unknown, monthly limit 10">—/10</span><span class="freemium-track" aria-hidden="true"></span></td><td data-pool="screenshot"><span aria-label="Remaining unknown, monthly limit 10">—/10</span><span class="freemium-track" aria-hidden="true"></span></td></tr>
+            <tr data-provider="onedrive"><th scope="row">OneDrive</th><td data-pool="right-click"><span aria-label="Remaining unknown, monthly limit 10">—/10</span><span class="freemium-track" aria-hidden="true"></span></td><td data-pool="screenshot"><span aria-label="Remaining unknown, monthly limit 10">—/10</span><span class="freemium-track" aria-hidden="true"></span></td></tr>
+          </tbody>
+        </table>
+        <p class="freemium-note">Local saves are unlimited.</p>
+        <div class="freemium-actions"><button type="button" id="visual-unlock">Unlock Premium</button><button type="button" id="visual-license">Enter License Key</button></div><p class="freemium-note" id="visual-license-note" hidden role="status">Design preview only — use the real licensing controls in the integrated build.</p>
+      </div>
+      <div class="freemium-bar"><strong>Remaining Saves</strong><span class="freemium-summary" id="visual-total">—/60</span><button id="freemium-minimize" type="button" aria-label="Minimize Remaining Saves" aria-controls="freemium-content"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 11h10"/></svg></button><button id="freemium-expand" type="button" aria-label="Expand Remaining Saves" aria-expanded="false" aria-controls="freemium-content"><svg class="maximize-icon" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="3" width="10" height="10"/></svg><svg class="restore-icon" viewBox="0 0 16 16" aria-hidden="true" hidden><path d="M6 5V2h8v8h-3"/><rect x="2" y="5" width="9" height="9"/></svg></button><button id="freemium-close" type="button" aria-label="Close allowance drawer for this shelf opening">×</button></div>
+    </aside>
+  </section>
+<footer class="foot"><span>Tinker &amp; Co.</span><span>Design preview</span></footer></main><script type="module" src="graft-02-preview.mjs"></script></body></html>
